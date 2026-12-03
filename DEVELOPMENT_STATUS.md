@@ -34,6 +34,11 @@ It retains the graphics session's Linux software-GPU QA fixes and uses the same
 bounded 800×450 desktop viewport for software-only gameplay checks. Hardware and
 mobile coverage, models, interactions and assertions remain present. The earlier
 preflight at `57c79b5` used the older `a649a66` Linux fixtures and is superseded.
+The gameplay browser fixture waits for Continue to finish before measuring input
+or advancing its clock, polls completed IndexedDB metadata explicitly, and stops
+rendering before closing each test context. Per-check logs identify slow steps;
+the assertions and production behavior are unchanged. This fixture passed again
+locally, including actual autosave completion and mobile touch cancellation.
 
 Reproduce with `npm ci` when dependencies are missing, `npm run check`,
 `npm run build`, and `npm run test:original`. The original regression command
