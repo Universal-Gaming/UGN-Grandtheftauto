@@ -43,7 +43,7 @@ Their architectural placement is estimated and does not establish a verified
 reconstruction of a particular real façade.
 
 NYC geography is separate from the CC0 media list above. NYC Building Footprints,
-Citywide Street Centerline and Department of City Planning borough boundaries
+Citywide Street Centerline, official Roadbed/Sidewalk polygons and Department of City Planning borough boundaries
 retain their NYC Open Data terms and source notices. USGS 3DEP terrain uses the
 USGS public-domain policy. Exact queries, access times, versions, original units,
 transformations, source licenses and hashes are recorded in

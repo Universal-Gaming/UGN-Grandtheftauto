@@ -1,5 +1,6 @@
 // Deterministic, worker-safe geometry preparation. Geographic coordinates are
 // never rounded until they have been made local to a 256 m tile.
+import { createGroundSupport, surfaceCoverage, surfaceLift } from './surfaces.mjs';
 const normal = (x, z) => { const n = Math.hypot(x, z) || 1; return [x / n, z / n]; };
 const number = value => Number.isFinite(value) ? value : 0;
 const polygonArea = ring => ring.reduce((sum, p, i) => { const q = ring[(i + 1) % ring.length]; return sum + p[0] * q[1] - q[0] * p[1]; }, 0) / 2;
@@ -34,8 +35,9 @@ function clipToTriangle(polygon, triangle) {
 
 // Cut road/sidewalk ribbons at the actual DEM triangle boundaries. Merely
 // draping the centreline lets sloping terrain cut through the ribbon edges.
-function terrainSurface(target, polygon, terrain, tileE, tileN, originY, lift, uv) {
-  if (!terrain?.heights) return;
+function terrainSurface(target, polygon, terrain, tileE, tileN, originY, lift, uv, supported = null) {
+  const stats = { omittedSupportTriangles: 0 };
+  if (!terrain?.heights) return stats;
   const cols = terrain.columns ?? terrain.cols, rows = terrain.rows, sx = Array.isArray(terrain.spacing) ? terrain.spacing[0] : terrain.spacing, sz = Array.isArray(terrain.spacing) ? terrain.spacing[1] : terrain.spacing;
   const ox = terrain.origin[0] - tileE, oz = tileN - terrain.origin[1];
   const minX = Math.max(0, Math.floor((Math.min(...polygon.map(p => p[0])) - ox) / sx)), maxX = Math.min(cols - 2, Math.floor((Math.max(...polygon.map(p => p[0])) - ox) / sx));
@@ -50,14 +52,27 @@ function terrainSurface(target, polygon, terrain, tileE, tileN, originY, lift, u
       const determinant = (b[1] - c[1]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[1] - c[1]);
       const height = p => { const u = ((b[1] - c[1]) * (p[0] - c[0]) + (c[0] - b[0]) * (p[1] - c[1])) / determinant, v = ((c[1] - a[1]) * (p[0] - c[0]) + (a[0] - c[0]) * (p[1] - c[1])) / determinant; return u * heights[0] + v * heights[1] + (1 - u - v) * heights[2]; };
       const v1 = [b[0] - a[0], heights[1] - heights[0], b[1] - a[1]], v2 = [c[0] - a[0], heights[2] - heights[0], c[1] - a[1]], n = [v1[1] * v2[2] - v1[2] * v2[1], v1[2] * v2[0] - v1[0] * v2[2], v1[0] * v2[1] - v1[1] * v2[0]], magnitude = Math.hypot(...n);
-      const start = target.positions.length / 3;
-      clipped.forEach(p => vertex(target, [p[0], height(p), p[1]], n.map(value => value / magnitude), uv(p)));
+      const emit = (a, b, c) => {
+        const area = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]); if (Math.abs(area) < 1e-8) return;
+        if (supported) {
+          const center = [(a[0] + b[0] + c[0]) / 3, (a[1] + b[1] + c[1]) / 3], points = [a, b, c], lengths = points.map((p, i) => (p[0] - points[(i + 1) % 3][0]) ** 2 + (p[1] - points[(i + 1) % 3][1]) ** 2), longest = Math.max(...lengths);
+          if (!points.every(p => supported(p)) || !supported(center)) {
+            const radius = Math.max(...points.map(p => Math.hypot(p[0] - center[0], p[1] - center[1])));
+            if (longest <= 16 || !supported(center, radius)) { stats.omittedSupportTriangles++; return; }
+            const edge = lengths.indexOf(longest), p = points[edge], q = points[(edge + 1) % 3], r = points[(edge + 2) % 3], mid = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+            emit(p, mid, r); emit(mid, q, r); return;
+          }
+        }
+        const start = target.positions.length / 3;
+        for (const p of [a, b, c]) vertex(target, [p[0], height(p), p[1]], n.map(value => value / magnitude), uv(p));
+        target.indices.push(...(area < 0 ? [start, start + 1, start + 2] : [start, start + 2, start + 1]));
+      };
       for (let i = 1; i < clipped.length - 1; i++) {
-        const signed = (clipped[i][0] - clipped[0][0]) * (clipped[i + 1][1] - clipped[0][1]) - (clipped[i][1] - clipped[0][1]) * (clipped[i + 1][0] - clipped[0][0]);
-        if (Math.abs(signed) > 1e-8) target.indices.push(...(signed < 0 ? [start, start + i, start + i + 1] : [start, start + i + 1, start + i]));
+        emit(clipped[0], clipped[i], clipped[i + 1]);
       }
     }
   }
+  return stats;
 }
 
 export function sampleTerrain(terrain, easting, northing) {
@@ -161,7 +176,27 @@ export function compileTile(data, worldOrigin, triangulate) {
       }
     }
   }
+  const authoritative = surfaceCoverage(data.surfaces), surfaceRanges = [], groundSupport = createGroundSupport(data.surfaces, tileE, tileN);
+  for (const surface of data.surfaces?.surfaces ?? []) {
+    if (surface.groundSurfaceEligible === false) continue;
+    const rings = surface.polygon?.map(ring => cleanRing(ring.map(local))).filter(ring => ring.length >= 3);
+    if (!surface.mesh && !rings?.length) continue;
+    const flat = surface.mesh ? Array.from({ length: surface.mesh.positions.length / 2 }, (_, i) => local(surface.mesh.positions.slice(i * 2, i * 2 + 2))) : rings.flat();
+    const triangles = surface.mesh ? function* () { for (let i = 0; i < surface.mesh.indices.length; i += 3) yield surface.mesh.indices.slice(i, i + 3); }() : triangulate(rings[0], rings.slice(1));
+    const target = buckets[surface.kind === 'roadbed' ? 'road' : 'sidewalk'], startIndex = target.indices.length; let omittedSupportTriangles = 0;
+    const uv = p => [(p[0] + tileE - worldOrigin.easting) / 4, (p[1] + worldOrigin.northing - tileN) / 4];
+    for (const triangle of triangles) {
+      const polygon = triangle.map(i => flat[i]);
+      if (polygon.some(p => !p)) throw new Error(`Invalid authoritative surface triangulation for ${surface.id}`);
+      // Source polygons are repeated intact in intersecting tile sidecars.
+      // Clip only rendered triangles to this tile's supported DEM; this keeps
+      // holes and avoids double-rendered surfaces at adjacent tile boundaries.
+      const stats = terrainSurface(target, polygon, terrain, tileE, tileN, originY, surfaceLift[surface.kind], uv, (p, extra) => groundSupport.test(p, surface.kind, extra)); omittedSupportTriangles += stats.omittedSupportTriangles;
+    }
+    surfaceRanges.push({ id: surface.id, sourceId: surface.sourceId, sourceRecordId: surface.sourceRecordId, sourceVersion: surface.sourceVersion, kind: surface.kind, material: surface.kind === 'roadbed' ? 'road' : 'sidewalk', startIndex, endIndex: target.indices.length, omittedSupportTriangles, horizontalGeometry: 'authoritative-source-polygon', verticalGeometryVerified: false, verticalPlacement: 'estimated-dem-drape' });
+  }
   for (const road of data.roads ?? []) {
+    if (authoritative.roadbed && authoritative.sidewalk) break;
     if (!road.points?.length || road.drivable === false && !(road.verticalGeometryVerified && road.hasCompleteElevationProfile && road.oneway === 'NV')) continue;
     const width = Number(road.width) > 0 ? Number(road.width) : 8;
     for (let i = 1; i < road.points.length; i++) {
@@ -174,11 +209,12 @@ export function compileTile(data, worldOrigin, triangulate) {
       if (!Number.isFinite(groundA) || !Number.isFinite(groundB)) continue;
       const half = width / 2, surfaceTerrain = data.terrainContext ?? terrain;
       const uv = p => [((p[0] - a[0]) * (b[0] - a[0]) + (p[1] - a[1]) * (b[1] - a[1])) / length / 4, ((p[0] - a[0]) * nx + (p[1] - a[1]) * nz) / 4];
-      terrainSurface(buckets.road, [[a[0] - nx * half, a[1] - nz * half], [b[0] - nx * half, b[1] - nz * half], [b[0] + nx * half, b[1] + nz * half], [a[0] + nx * half, a[1] + nz * half]], surfaceTerrain, tileE, tileN, originY, .055, uv);
+      if (!authoritative.roadbed) terrainSurface(buckets.road, [[a[0] - nx * half, a[1] - nz * half], [b[0] - nx * half, b[1] - nz * half], [b[0] + nx * half, b[1] + nz * half], [a[0] + nx * half, a[1] + nz * half]], surfaceTerrain, tileE, tileN, originY, .055, uv);
+      if (authoritative.sidewalk) continue;
       for (const sign of [-1, 1]) {
         const inner = sign * half, outer = sign * (half + 2.2);
         terrainSurface(buckets.sidewalk, [[a[0] + nx * inner, a[1] + nz * inner], [b[0] + nx * inner, b[1] + nz * inner], [b[0] + nx * outer, b[1] + nz * outer], [a[0] + nx * outer, a[1] + nz * outer]], surfaceTerrain, tileE, tileN, originY, .18, uv);
-        for (let j = 0, steps = Math.ceil(length / 2); j < steps; j++) {
+        for (let j = 0, steps = authoritative.roadbed ? 0 : Math.ceil(length / 2); j < steps; j++) {
           const t0 = j / steps, t1 = (j + 1) / steps, x0 = a[0] + (b[0] - a[0]) * t0 + nx * inner, z0 = a[1] + (b[1] - a[1]) * t0 + nz * inner, x1 = a[0] + (b[0] - a[0]) * t1 + nx * inner, z1 = a[1] + (b[1] - a[1]) * t1 + nz * inner;
           const y0 = sampleTerrain(surfaceTerrain, tileE + x0, tileN - z0), y1 = sampleTerrain(surfaceTerrain, tileE + x1, tileN - z1); if (y0 === null || y1 === null) continue;
           quad(buckets.trim, [[x0, y0 - originY + .055, z0], [x1, y1 - originY + .055, z1], [x1, y1 - originY + .18, z1], [x0, y0 - originY + .18, z0]], [-nx * sign, 0, -nz * sign]);
@@ -187,7 +223,7 @@ export function compileTile(data, worldOrigin, triangulate) {
     }
   }
   const meshes = Object.fromEntries(Object.entries(buckets).map(([name, b]) => [name, finish(b)]));
-  return { id: data.id, meshes, panes: new Float32Array(panes), frames: new Float32Array(frames), railings: new Float32Array(railings), doors: new Float32Array(doors), featureRanges, facadeWindows, terrainVerified: !!terrain?.heights, origin: [tileE, tileN] };
+  return { id: data.id, meshes, panes: new Float32Array(panes), frames: new Float32Array(frames), railings: new Float32Array(railings), doors: new Float32Array(doors), featureRanges, surfaceRanges, surfaceCoverage: authoritative, facadeWindows, terrainVerified: !!terrain?.heights, origin: [tileE, tileN] };
 }
 
 export function transferables(compiled) {

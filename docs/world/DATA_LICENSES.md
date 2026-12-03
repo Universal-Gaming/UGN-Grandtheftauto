@@ -4,6 +4,7 @@ The code's repository license does not replace dataset terms. `assets/world/prov
 
 | Included data | Author/source | Reuse record |
 | --- | --- | --- |
+| Roadbed and sidewalk polygon rings, holes and source identifiers | NYC Office of Technology and Innovation; [Roadbed](https://data.cityofnewyork.us/d/i36f-5ih7), [Sidewalk](https://data.cityofnewyork.us/d/52n9-sdep) | NYC Open Data terms; 2022 capture, geometry updates in 2024; [surface provenance](surfaces.md) |
 | Building footprint rings, identifiers, roof/ground heights and attributes | NYC Office of Technology and Innovation; [official dataset](https://data.cityofnewyork.us/City-Government/Building-Footprints/5zhs-2jue),[metadata](https://github.com/CityOfNewYork/nyc-geo-metadata/blob/main/Metadata/Metadata_BuildingFootprints.md) | NYC Open Data program terms |
 | Street centerline geometry and attributes | NYC Office of Technology and Innovation; [official dataset](https://data.cityofnewyork.us/City-Government/NYC-Street-Centerline-CSCL-/inkn-q76z),[metadata](https://github.com/CityOfNewYork/nyc-geo-metadata/blob/main/Metadata/Metadata_StreetCenterline.md) | NYC Open Data program terms |
 | Land borough/coastline polygons | NYC Department of City Planning; [release 26c water-excluded dataset](https://data.cityofnewyork.us/City-Government/Borough-Boundaries/gthc-hcne) | NYC Open Data program terms |

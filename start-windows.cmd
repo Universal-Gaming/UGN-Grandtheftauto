@@ -19,8 +19,7 @@ node tools\windows-build.mjs
 if errorlevel 1 goto :failed
 echo Open http://127.0.0.1:4174/ in your browser.
 echo Keep this window open while playing. Press Ctrl+C to stop the server.
-if not defined UGN_NO_BROWSER start "" "http://127.0.0.1:4174/"
-node node_modules\http-server\bin\http-server public -a 127.0.0.1 -p 4174 -c-1
+node tools\serve-windows.mjs
 if errorlevel 1 goto :failed
 exit /b 0
 :failed

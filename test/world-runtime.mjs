@@ -17,6 +17,8 @@ assert.ok(snapshot.residentTiles >= 9); assert.ok(snapshot.residentBuildings > 1
 assert.equal(snapshot.geometryWorkers, 0); assert.equal(snapshot.coverage.boundaryBoroughs, 5); assert.equal(snapshot.coverage.generatedBoroughs, 1);
 assert.equal(world.blocked(spawn.player.x, spawn.player.z), false); assert.equal(world.blocked(spawn.car.x, spawn.car.z, 1.1), false);
 assert.ok(Math.hypot(spawn.player.x - spawn.car.x, spawn.player.z - spawn.car.z) < 4.5, 'Initial car must remain reachable from safe sidewalk spawn.');
+if (world.surfaceCoverageAt(spawn.player).sidewalk) assert.equal(world.surfaceAt(spawn.player)?.kind, 'sidewalk', 'Initial player prefers the mapped supported sidewalk.');
+if (world.surfaceCoverageAt(spawn.car).roadbed) assert.equal(world.surfaceAt(spawn.car)?.kind, 'roadbed', 'Initial car stays on a mapped supported roadbed.');
 assert.ok(world.groundHeight(spawn.player.x, spawn.player.z) > 0); assert.equal(world.groundHeight(20000, 20000), null);
 assert.equal(world.blocked(20000, 20000), true); assert.ok(world.collisionMeshes.length > 0);
 assert.ok(world.boroughMap.boroughs.length === 5); assert.equal(world.boroughMap.contains(world.initialSpawn), true);
@@ -50,7 +52,7 @@ assert.equal(world.groundHeight(world.initialSpawn.x, world.initialSpawn.z), sou
 assert.equal(world.blocked(world.initialSpawn.x, world.initialSpawn.z), false); failTileId = null;
 const residentBuilding = [...world.collisionMeshes][0].userData.featureRanges[0]; assert.equal(residentBuilding.estimatedFacade, true);
 let population = 0;
-for (let i = 0; i < 16; i++) { const p = world.stepPopulation({}, .016, i, i % 2 ? 'pedestrian' : 'vehicle'); if (p) { assert.ok(Number.isFinite(p.y)); population++; } }
+for (let i = 0; i < 16; i++) { const p = world.stepPopulation({}, .016, i, i % 2 ? 'pedestrian' : 'vehicle'); if (p) { assert.ok(Number.isFinite(p.y)); if (i % 2 && world.surfaceCoverageAt(p).sidewalk) { assert.equal(world.surfaceAt(p)?.kind, 'sidewalk'); assert.equal(world.surfaceAt(p)?.pedestrianAccessVerified, false); } population++; } }
 assert.ok(population > 10);
 const before = world.snapshot().residentBytes; assert.ok(before > 0);
 world.dispose(); assert.equal(scene.children.length, 0); assert.equal(world.collisionMeshes.length, 0); assert.equal(world.snapshot().residentBytes, 0);

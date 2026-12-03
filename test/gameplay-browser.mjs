@@ -32,7 +32,18 @@ async function saveTimestamp(page,slot,previous){
   assert.fail(`IndexedDB slot ${slot} did not contain ${previous?'a new':'an actual'} save within 30000ms.`);
 }
 const state=page=>page.evaluate(()=>structuredClone(ugnGameplay.game.state));
-async function ready(page){await page.waitForFunction(()=>globalThis.ugnGameplay?.ready,null,{timeout:120000});}
+async function ready(page){
+  await page.waitForFunction(()=>globalThis.ugnGameplay?.ready,null,{timeout:120000});
+  const fixture=await page.evaluate(()=>{
+    const host=document.querySelector('#world').contentWindow.ugnCity;if(!host.softwareRenderer)return null;
+    const target={preset:'low',weather:'clear',hour:16,fpsLimit:30},current=ugnGameplay.adapter.rendererSettings();
+    if(Object.entries(target).some(([key,value])=>current[key]!==value)){
+      const result=ugnGameplay.adapter.request('settings',target);if(!result.ok)throw new Error(result.message);
+    }
+    const {preset,weather,hour,fpsLimit}=ugnGameplay.adapter.rendererSettings();return {preset,weather,hour,fpsLimit};
+  });
+  if(fixture){assert.deepEqual(fixture,{preset:'low',weather:'clear',hour:16,fpsLimit:30});(evidence.softwareFixtures??=[]).push(fixture);}
+}
 try{
   browser=await chromium.launch(options);const page=await browser.newPage({viewport:{width:1440,height:900}});observe(page,'desktop');page.setDefaultTimeout(30000);await page.addInitScript(()=>{if(!localStorage.getItem('ugn-save'))localStorage.setItem('ugn-save','legacy-original-save-preserved');});await page.goto(new URL('../',server.url).href);await page.locator('a[href="./gameplay/"]').first().click();await ready(page);evidence.browser=await browser.version();evidence.renderer=await page.evaluate(()=>{const host=document.querySelector('#world').contentWindow.ugnCity;return {assets:!!host.assets,world:!!host.world,gpu:host.gpuName??null,softwareRenderer:host.softwareRenderer,embedded:host.embeddedGameplay};});if(evidence.renderer.softwareRenderer)await page.setViewportSize({width:640,height:360});evidence.viewport=page.viewportSize();assert(evidence.renderer.assets&&evidence.renderer.world&&evidence.renderer.embedded,'Production gameplay must use the licensed renderer and explicit embedded input contract.');await screenshot(page,'main-menu');assert(await page.getByRole('button',{name:'Continue game',exact:true}).isDisabled());
   await uiClick(page,page.getByRole('button',{name:'New game',exact:true}));await uiClick(page,page.getByRole('button',{name:'Begin new game',exact:true}));await page.waitForFunction(()=>!ugnGameplay.game.state.paused);await screenshot(page,'hud');

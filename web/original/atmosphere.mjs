@@ -38,6 +38,7 @@ export function createAtmosphere(scene, renderer, camera, sun, ambient, settings
   puddle.name = 'Estimated road puddle · planar scene reflection'; puddle.rotation.x = -Math.PI / 2;
   puddle.material.transparent = true; puddle.material.depthWrite = false; puddle.visible = false; scene.add(puddle);
   const clearFog = new T.Color(0xb0bdc8), wetFog = new T.Color(0x788691), darkFog = new T.Color(0x101c2a);
+  const warmSun=new T.Color(0xffe3c5),cloudSun=new T.Color(0xd5e0eb);
   let state = clock.snapshot();
   return {
     clock, sky, rain, puddle,
@@ -58,7 +59,8 @@ export function createAtmosphere(scene, renderer, camera, sun, ambient, settings
       scene.fog.color.copy(clearFog).lerp(wetFog, s.clouds).lerp(darkFog, 1 - daylight);
       scene.background.copy(scene.fog.color);
       scene.fog.density = s.fog * (1 + .25 * (1 - daylight));
-      sun.intensity = s.sunlight * daylight;
+      sun.intensity = s.sunlight * daylight * (1-s.clouds*.9);
+      sun.color.copy(warmSun).lerp(cloudSun,s.clouds);
       sun.position.set(renderPosition.x + s.sun.x * 110, renderPosition.y + Math.max(8, s.sun.y * 110), renderPosition.z + s.sun.z * 110);
       sun.target.position.set(renderPosition.x, renderPosition.y, renderPosition.z);
       ambient.intensity = .28 + s.ambient * daylight;
@@ -77,7 +79,9 @@ export function createAtmosphere(scene, renderer, camera, sun, ambient, settings
       }
       geometry.attributes.position.needsUpdate = activeCount > 0;
       const road = world.nearestRoad?.(position);
-      puddle.visible = !!(quality.reflections && s.wetness > .12 && road && road.drivable !== false && !paused);
+      const roadbedKnown=road && world.surfaceCoverageAt?.(road)?.roadbed;
+      const roadbedSupported=!roadbedKnown || world.surfaceAt?.(road)?.kind==='roadbed';
+      puddle.visible = !!(quality.reflections && s.wetness > .12 && road && road.drivable !== false && roadbedSupported && !paused);
       if (puddle.visible) {
         const local = world.toRender({ x: road.x, y: road.y ?? world.groundHeight(road.x, road.z), z: road.z });
         puddle.position.set(local.x, local.y + .026, local.z);

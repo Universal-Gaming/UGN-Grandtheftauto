@@ -1,4 +1,5 @@
 import { worldToProjected } from './coordinates.mjs';
+import { validateSurfaceLayer } from './surfaces.mjs';
 
 export class TileStream {
   constructor(manifest, { manifestUrl, assetBaseUrl, fetcher = globalThis.fetch, onLoad = async tile => ({ tile }), onUnload = () => {}, onState = () => {}, concurrency = 3, maxResidentTiles = 25, memoryBudgetBytes = 128 * 1024 ** 2 } = {}) {
@@ -51,13 +52,11 @@ export class TileStream {
       });
     }
   }
-  async _load(record) {
-    record.status = 'loading'; record.error = null; record.controller = new AbortController(); this.onState(record);
-    try {
-      const compressed = typeof DecompressionStream === 'function' && record.metadata.compressed?.encoding === 'gzip' ? record.metadata.compressed : null;
-      const url = new URL(compressed?.url ?? record.metadata.url, this.baseUrl);
+  async _readAsset(metadata, signal) {
+      const compressed = typeof DecompressionStream === 'function' && metadata.compressed?.encoding === 'gzip' ? metadata.compressed : null;
+      const url = new URL(compressed?.url ?? metadata.url, this.baseUrl);
       if (!['https:', 'http:'].includes(url.protocol)) throw new Error('Tile hosting must use HTTP or HTTPS.');
-      const response = await this.fetcher(url.href, { signal: record.controller.signal });
+      const response = await this.fetcher(url.href, { signal });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       let buffer = await response.arrayBuffer();
       this.downloadedBytes += buffer.byteLength;
@@ -69,21 +68,30 @@ export class TileStream {
         }
         buffer = await new Response(new Blob([buffer]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
       }
-      if (record.metadata.bytes && buffer.byteLength !== record.metadata.bytes) throw new Error('Tile byte length differs from its manifest.');
-      if (record.metadata.sha256) {
+      if (metadata.bytes && buffer.byteLength !== metadata.bytes) throw new Error('Tile byte length differs from its manifest.');
+      if (metadata.sha256) {
         const hash = [...new Uint8Array(await crypto.subtle.digest('SHA-256', buffer))].map(v => v.toString(16).padStart(2, '0')).join('');
-        if (hash !== record.metadata.sha256) throw new Error('Tile SHA-256 differs from its manifest.');
+        if (hash !== metadata.sha256) throw new Error('Tile SHA-256 differs from its manifest.');
       }
-      const tile = JSON.parse(new TextDecoder().decode(buffer));
+      return { data: JSON.parse(new TextDecoder().decode(buffer)), bytes: buffer.byteLength };
+  }
+  async _load(record) {
+    record.status = 'loading'; record.error = null; record.controller = new AbortController(); this.onState(record);
+    try {
+      const signal = record.controller.signal;
+      const [primary, surfaceAsset] = await Promise.all([this._readAsset(record.metadata, signal), record.metadata.surfaces ? this._readAsset(record.metadata.surfaces, signal) : null]);
+      const tile = primary.data;
       if (tile.id !== record.metadata.id) throw new Error('Tile identifier differs from its manifest.');
+      if (surfaceAsset) tile.surfaces = validateSurfaceLayer(surfaceAsset.data, tile.id);
       const value = await this.onLoad(tile, record.metadata);
       if (this.disposed) { this.onUnload(value, record.metadata); throw new Error('World stream was disposed.'); }
-      record.value = value; record.data = tile; record.bytes = buffer.byteLength + (value.estimatedBytes || 0);
+      record.value = value; record.data = tile; record.bytes = primary.bytes + (surfaceAsset?.bytes ?? 0) + (value.estimatedBytes || 0);
       record.lastResidentBytes = record.bytes;
       this.residentBytes += record.bytes; record.status = 'ready'; record.lastUsed = Date.now(); this.onState(record);
       this.residents.add(record);
       return value;
     } catch (error) {
+      record.controller?.abort();
       record.status = error.name === 'AbortError' ? 'unloaded' : 'error';
       record.error = `${record.metadata.id}: ${error.message}`;
       if (record.status === 'error') this.errors.push({ id: record.metadata.id, message: record.error, at: new Date().toISOString() });
@@ -112,7 +120,7 @@ export class TileStream {
     sorted.sort((a, b) => Number(b.record === current) - Number(a.record === current) || a.priority - b.priority);
     const chosen = []; let budget = 0;
     for (const item of sorted) {
-      const estimated = item.record.lastResidentBytes || item.record.metadata.estimatedResidentBytes || Math.max(65536, (item.record.metadata.bytes || 65536) * 12);
+      const estimated = item.record.lastResidentBytes || item.record.metadata.estimatedResidentBytes || Math.max(65536, ((item.record.metadata.bytes || 65536) + (item.record.metadata.surfaces?.bytes ?? 0)) * 12);
       if (chosen.length && budget + estimated > this.memoryBudgetBytes || chosen.length >= this.maxResidentTiles) continue;
       chosen.push(item); budget += estimated;
     }

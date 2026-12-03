@@ -8,8 +8,10 @@ directed navigation edges. Exactly 35 official placeholder footprints were
 excluded. Accuracy tiers: C=1,082,188; D=691; A/B=0. Verified connected bridges,
 tunnels and completed landmark models remain zero.
 
-`artifacts/nyc-citywide/compiled/` is 1,644,643,225 bytes including its manifest.
-Master SHA256: `e7b45f0961db5a50a522e45ccffe9e871a211f0e617ebed11d974588553e4029`.
+The complete local world now includes authoritative planimetric surfaces as well.
+Its advertised files total 4,444,967,455 bytes including the manifest; base
+footprint/road tile bytes remain unchanged.
+Master SHA256: `b5711c6416dc0a0ae0d3222a81ae82e44dcc28dfddf7eaaccf6f7178f33238bb`.
 Full validation covers canonical/gzip hashes, every retained footprint/road,
 heights/units and 602,793 shared DEM samples. Large-world coastline checks sample
 1/257 vertices deterministically; mask generation also passed 4,096 independent
@@ -46,11 +48,45 @@ unchanged verified build. `npm run build` always performs full validation.
 GitHub has source, tools, branding and the verified 25-tile region; large exports
 stay local. No new public release or large-data hosting has been performed.
 
-Next visual work: authoritative planimetric road/sidewalk junction surfaces,
-architectural assets/landmarks, water/land-use surfaces, detailed streetscape and
+Next visual work: architectural assets/landmarks, water/land-use surfaces, detailed streetscape and
 verified crossings. Reference-quality graphics and inter-borough driving remain
 incomplete. The earlier code checkpoint below is retained as an implementation
 record.
+
+## Authoritative surface layer
+
+All 104,961 Roadbed and 50,865 Sidewalk originals are now preserved, including
+34,739 holes and original WGS84/projected rings. These derive from 2022 imagery
+published as geometry updates in 2024; their age remains explicit alongside the
+2026 CSCL snapshot. Complete originals occur once in 156 lossless gzip packs.
+Indexed display meshes contain 31,204,292 positive-area triangles, clipped to
+the 33,672 cells without simplifying the source rings. Full validation passed
+42,685,159 hole-exclusion checks. One rounding-generated zero-area face was
+removed from one derived sidecar; no positive area or original was removed.
+The real numerical case is a permanent regression fixture.
+
+Runtime surfaces drape only on real land DEM triangles near verified-at-grade
+CSCL support. Unsupported regions are omitted and counted. This adds no bridge
+deck, tunnel profile or navigation connectivity. Physical official sidewalks
+support ambient actors, while unknown pedestrian-access metadata stays unknown;
+actors stop at missing sidewalks and unverified crossings.
+
+The committed 25-tile pilot contains 417 roadbed/187 sidewalk originals with
+168 holes and 95,308 display triangles. Combined base/surface variants are
+16,774,053 bytes, under 20 MiB. Pilot master SHA256:
+`642c1bf103b884c5fde2a5d14cc24c3d9d1b4c042837911d2d3a1f72e234901e`.
+Actual browser checks verify an official Wall Street intersection, curved
+sidewalk corners without the former crossing ribbon, DEM offsets, source hashes,
+capture vintage, original holes, omitted unsupported surfaces and day/rain.
+Normal errors/failed requests: zero. Source/format/license and resume details
+are in [surfaces](docs/world/surfaces.md) and
+[planimetric acquisition](docs/world/planimetric-surfaces.md).
+
+Windows local builds serve the verified large dataset directly rather than
+copying it again. The manifest is pinned by hash, live source changes return an
+actionable restart response, and unchanged clean builds are reused. Static
+exports still copy their assets normally. Local HTTP/Chromium checks cover both
+root and GitHub Pages prefixes, mapped folders with spaces and gzip integrity.
 
 ## First code checkpoint
 

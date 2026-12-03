@@ -1,5 +1,10 @@
 # Citywide NYC acquisition and local compilation
 
+The figures below retain the verified building/street/terrain foundation
+checkpoint. The completed authoritative roadbed/sidewalk augmentation is recorded
+in [surfaces](surfaces.md): current full master `b5711c6416dc0a0ae0d3222a81ae82e44dcc28dfddf7eaaccf6f7178f33238bb`,
+4,444,967,455 advertised bytes including its manifest.
+
 The citywide pipeline acquires actual geometry for all five boroughs. It keeps
 large source exports and compiled city tiles in ignored `artifacts/nyc-citywide/`;
 the normal Git checkout contains the reproducible tools and the small public

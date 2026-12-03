@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict';
-import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readFile, readdir, rm, writeFile, realpath } from 'node:fs/promises';
 import { dirname, resolve, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { validateAssets } from './check-assets.mjs';
 import { validateBranding } from './check-branding.mjs';
+import { withinDirectory } from './path-boundary.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const output = resolve(root, 'public');
@@ -12,8 +14,16 @@ assert.equal(dirname(output), root, 'Build output must be directly inside the re
 const manifest = await validateAssets();
 await validateBranding();
 const worldSource = resolve(root, process.env.UGN_WORLD_SOURCE_DIR || 'assets/world');
-assert(worldSource.startsWith(root + sep), 'World source must stay inside this checkout.');
+assert(withinDirectory(root,worldSource), 'World source must stay inside this checkout.');
+const [realRoot,realSource]=await Promise.all([realpath(root),realpath(worldSource)]);
+const realOutput=await realpath(output).catch(error=>{if(error.code==='ENOENT')return output;throw error;});
+assert(withinDirectory(realRoot,realSource),'World source must resolve inside this checkout.');
+assert(!withinDirectory(realOutput,realSource,true),'World source cannot be inside the build output.');
 execFileSync(process.execPath, [join(root, 'tools/world-builder/validate-world.mjs'), '--world', worldSource, ...(process.env.UGN_WORLD_SOURCE_DIR ? ['--allow-large'] : [])], { stdio: 'inherit' });
+const selectedWorld=JSON.parse(await readFile(join(worldSource,'manifest.json'),'utf8'));
+if(selectedWorld.tiles.some(tile=>tile.surfaces)) {
+  execFileSync(process.execPath,[join(root,'tools/world-builder/surfaces-validate.mjs'),'--world',worldSource,...(process.env.UGN_WORLD_SOURCE_DIR?['--allow-large']:[])],{stdio:'inherit'});
+}
 const threeRoot = resolve(root, 'node_modules/three');
 const threePackage = JSON.parse(await readFile(join(threeRoot, 'package.json'), 'utf8'));
 const project = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'));
@@ -33,10 +43,19 @@ for (const entry of await readdir(original, { withFileTypes: true })) {
 }
 await cp(join(original, 'nyc'), join(output, 'original/nyc'), { recursive: true });
 await cp(join(original, 'branding'), join(output, 'original/branding'), { recursive: true });
-await cp(worldSource, join(output, 'world'), { recursive: true, filter: source => !source.split(sep).includes('.cache') });
+if(process.env.UGN_LOCAL_WORLD==='1') {
+  // Windows serves the already validated large dataset directly. Normal static
+  // builds still copy every world asset and are self-contained for hosting.
+  await mkdir(join(output,'world'),{recursive:true});
+  for(const entry of ['manifest.json','boroughs.json','navigation.json','coverage.json','provenance.json'])await cp(join(worldSource,entry),join(output,'world',entry));
+  const manifestSha256=createHash('sha256').update(await readFile(join(worldSource,'manifest.json'))).digest('hex');
+  await writeFile(join(output,'local-world.json'),JSON.stringify({schemaVersion:1,directory:relative(root,worldSource).split(sep).join('/'),manifestSha256}));
+} else await cp(worldSource, join(output, 'world'), { recursive: true, filter: source => !source.split(sep).some(part=>['.cache','integration-backups'].includes(part)) });
 await cp(join(root,'docs/world'), join(output,'docs/world'), {recursive:true});
-const geographicDocs=join(output,'docs/world/README.md');
-await writeFile(geographicDocs,(await readFile(geographicDocs,'utf8')).replaceAll('../../assets/world/','../../world/'));
+for(const file of await readdir(join(output,'docs/world')))if(file.endsWith('.md')) {
+  const geographicDocs=join(output,'docs/world',file);
+  await writeFile(geographicDocs,(await readFile(geographicDocs,'utf8')).replaceAll('../../assets/world/','../../world/'));
+}
 await mkdir(join(output,'assets/world'), {recursive:true});
 await cp(join(worldSource,'provenance.json'),join(output,'assets/world/provenance.json'));
 for (const asset of manifest.assets) {
@@ -105,7 +124,6 @@ assert.notEqual(embeddedPage, originalPage, 'The original page needs a head elem
 await writeFile(join(output, 'gameplay/world.html'), embeddedPage);
 await writeFile(join(output, 'version.json'), JSON.stringify({ commit, gameplayVersion: 2, builtAt: new Date().toISOString() }));
 let menu = await readFile(join(root, 'web/menu.html'), 'utf8');
-const selectedWorld=JSON.parse(await readFile(join(worldSource,'manifest.json'),'utf8'));
 if(selectedWorld.coverage.generatedBoroughs===5) menu=menu.replace('Explore the current Lower Manhattan build, with real footprints and terrain, changing weather, and a full five-borough overview.','Explore geographic tiles across all five boroughs, with real footprints and terrain, changing weather, and estimated façades. Detailed reconstruction and connected crossings are in development.');
 menu = menu.replace(/<a\b(?=[^>]*(?:data-classic-link|href=["']\.\/index\.html["']))[^>]*>[\s\S]*?<\/a>/gi, '<p>Classic Map Viewer is available from the Windows checkout with your own legally installed game assets.</p>');
 await writeFile(join(output, 'menu.html'), menu);

@@ -98,6 +98,7 @@ export function createTileVisual(compiled, shared) {
     for (const buffer of Object.values(buffers)) estimatedBytes += buffer.byteLength;
     const mesh = new T.Mesh(geometry, shared.materials[name]); mesh.receiveShadow = true; mesh.castShadow = !['road', 'terrain', 'sidewalk'].includes(name);
     mesh.userData.geographicTile = compiled.id; mesh.userData.featureRanges = compiled.featureRanges.filter(feature => feature.material === name);
+    mesh.userData.surfaceRanges = (compiled.surfaceRanges ?? []).filter(surface => surface.material === name);
     if (['brick', 'stone', 'glass'].includes(name)) collisionMeshes.push(mesh);
     group.add(mesh); owned.push(geometry);
   }
@@ -137,7 +138,7 @@ export function createTileVisual(compiled, shared) {
     escapes.instanceMatrix.needsUpdate = true; escapes.computeBoundingSphere(); instanced.push(escapes); estimatedBytes += escapes.count * 64;
   }
   return {
-    group, detail, collisionMeshes, estimatedBytes, featureRanges: compiled.featureRanges, facadeWindows: compiled.facadeWindows,
+    group, detail, collisionMeshes, estimatedBytes, featureRanges: compiled.featureRanges, surfaceRanges: compiled.surfaceRanges ?? [], surfaceCoverage: compiled.surfaceCoverage, facadeWindows: compiled.facadeWindows,
     dispose() { group.removeFromParent(); owned.forEach(geometry => geometry.dispose()); instanced.forEach(mesh => mesh.dispose()); group.clear(); }
   };
 }

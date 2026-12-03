@@ -22,10 +22,15 @@ world override is set. It validates the full dataset before replacing the build.
 An existing build from the same commit is reused when the checkout is clean,
 the selected world manifest matches, and the renderer source is unchanged.
 `npm.cmd run build` always performs the complete validation and rebuild.
+The Windows launcher serves a large validated world directly from its compiled
+folder, avoiding another multi-gigabyte copy. `public/local-world.json` records
+the exact source manifest hash; the local server rejects changed manifests until
+rebuilt. Normal static builds remain self-contained and use no local mapping.
 To build an already compiled local world, set its directory before building:
 
 ```powershell
 $env:UGN_WORLD_SOURCE_DIR = 'artifacts/nyc-citywide/compiled'
+$env:UGN_LOCAL_WORLD = '1'
 npm.cmd run build
 ```
 
@@ -35,6 +40,8 @@ the variable to return to the tracked region. Source pipeline and resume command
 are documented in [docs/world](docs/world/README.md). GitHub receives source,
 tools and the reviewed small dataset; large artifacts require a separately
 authorized hosting decision. No new public release or paid services are enabled.
+Serve a mapped Windows build with `node tools/serve-windows.mjs`, or use
+`start-windows.cmd`. Remove `UGN_LOCAL_WORLD` for a fully copied static export.
 
 This folder is the working Git checkout of
 [Universal-Gaming/UGN-Grandtheftauto](https://github.com/Universal-Gaming/UGN-Grandtheftauto).

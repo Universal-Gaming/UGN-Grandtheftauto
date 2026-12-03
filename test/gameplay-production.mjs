@@ -53,7 +53,7 @@ async function hostState(page) {
   });
 }
 
-async function movementSample(page, modifier) {
+async function movementSample(page, modifier, sampleFrames) {
   await page.evaluate(() => {
     const host = document.querySelector('#world').contentWindow.ugnCity;
     const result = host.gameplayRestore({ position: { x: 0, y: 0, z: 0 }, heading: 0 });
@@ -62,7 +62,7 @@ async function movementSample(page, modifier) {
   if (modifier) await page.keyboard.down(modifier);
   const before = await hostState(page);
   await page.keyboard.down('w');
-  await page.waitForFunction(frame => document.querySelector('#world').contentWindow.ugnCity.metrics.renderedFrames >= frame + 12, before.frames);
+  await page.waitForFunction(({ frame, count }) => document.querySelector('#world').contentWindow.ugnCity.metrics.renderedFrames >= frame + count, { frame: before.frames, count: sampleFrames });
   await page.keyboard.up('w');
   if (modifier) await page.keyboard.up(modifier);
   const after = await hostState(page);
@@ -93,7 +93,17 @@ try {
     return { embedded: host.embeddedGameplay, character: host.assets.character, vehicle: host.assets.vehicle, skinnedMeshes: host.assets.skinnedMeshes, animations: [...host.assets.animations], renderedFrames: host.metrics.renderedFrames, gpu: host.gpuName, softwareRenderer:host.softwareRenderer, sharedPad: navigator.getGamepads() === world.navigator.getGamepads() };
   });
   assert(evidence.renderer.embedded && evidence.renderer.character && evidence.renderer.vehicle && evidence.renderer.skinnedMeshes > 0 && evidence.renderer.animations.length > 0 && evidence.renderer.renderedFrames > 0 && evidence.renderer.sharedPad);
-  if(evidence.renderer.softwareRenderer)await page.setViewportSize({width:640,height:360});
+  if(evidence.renderer.softwareRenderer){
+    await page.setViewportSize({width:640,height:360});
+    evidence.softwareFixture=await page.evaluate(()=>{
+      const target={preset:'low',weather:'clear',hour:16,fpsLimit:30},current=ugnGameplay.adapter.rendererSettings();
+      if(Object.entries(target).some(([key,value])=>current[key]!==value)){
+        const result=ugnGameplay.adapter.request('settings',target);if(!result.ok)throw new Error(result.message);
+      }
+      const {preset,weather,hour,fpsLimit}=ugnGameplay.adapter.rendererSettings();return {preset,weather,hour,fpsLimit};
+    });
+    assert.deepEqual(evidence.softwareFixture,{preset:'low',weather:'clear',hour:16,fpsLimit:30});
+  }
   evidence.viewport=page.viewportSize();
   await screenshot(page, 'main-menu');
   evidence.checks.push('public primary link, actual rig and embedded renderer with shared gamepad');
@@ -129,7 +139,8 @@ try {
   await page.waitForFunction(before => document.querySelector('#world').contentWindow.ugnCity.settings.firstPerson !== before, firstPerson);
   await page.keyboard.press('v');
   await page.waitForFunction(before => document.querySelector('#world').contentWindow.ugnCity.settings.firstPerson === before, firstPerson);
-  evidence.movement = { regular: await movementSample(page), walk: await movementSample(page, 'Alt'), slow: await movementSample(page, 'Control') };
+  evidence.sampleFrames = evidence.renderer.softwareRenderer ? 6 : 12;
+  evidence.movement = { regular: await movementSample(page, null, evidence.sampleFrames), walk: await movementSample(page, 'Alt', evidence.sampleFrames), slow: await movementSample(page, 'Control', evidence.sampleFrames) };
   for (const name of ['walk', 'slow']) assert(evidence.movement[name].distance > 0 && evidence.movement[name].distance < evidence.movement.regular.distance * .8, `${name} modifier must reach the renderer and slow movement.`);
   evidence.checks.push('V view, Alt walk and Control slow movement retain native behavior');
 

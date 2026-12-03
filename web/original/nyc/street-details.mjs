@@ -10,14 +10,17 @@ export async function createStreetDetails(scene, assets, world) {
   banner.colorSpace = T.SRGBColorSpace;
   const bannerGeometry = new T.PlaneGeometry(.72, 1.45), bannerMaterial = new T.MeshStandardMaterial({ map: banner, transparent: true, alphaTest: .1, side: T.DoubleSide, roughness: .7 });
   const items = [], positions = [], cameraMeshes = [], spawn = world.initialSpawn;
-  for (let i = 0; i < 120 && items.length < 8; i++) {
-    const route = world.navigation.seed(i * 7 + 2, 'pedestrian', spawn); if (!route) continue;
-    if (Math.hypot(route.x - spawn.x, route.z - spawn.z) > 230 || positions.some(p => Math.hypot(p.x - route.x, p.z - route.z) < 28)) continue;
+  const actualSidewalk = world.surfaceCoverageAt(spawn.x, spawn.z).sidewalk, candidates = actualSidewalk ? world.surfaceCandidates('sidewalk', spawn, 230, 180) : [];
+  for (let i = 0; i < (actualSidewalk ? candidates.length : 120) && items.length < 8; i++) {
+    const candidate = candidates[i], route = actualSidewalk ? candidate && { ...candidate, heading: world.nearestRoad(candidate)?.heading ?? 0 } : world.navigation.seed(i * 7 + 2, 'pedestrian', spawn); if (!route) continue;
+    if (world.surfaceCoverageAt(route.x, route.z).sidewalk && world.surfaceAt(route.x, route.z)?.kind !== 'sidewalk') continue;
+    const distance = Math.hypot(route.x - spawn.x, route.z - spawn.z);
+    if (distance < 12 || distance > 230 || positions.some(p => Math.hypot(p.x - route.x, p.z - route.z) < 28)) continue;
     const kind = items.length % 3, radius = kind === 1 ? .9 : .4;
     if (world.blocked(route.x, route.z, radius)) continue;
     const ground = world.groundHeight(route.x, route.z); if (ground === null) continue;
     const model = assets.instance([lampAsset, benchAsset, hydrantAsset][kind], [6.2, .9, .85][kind]);
-    const root = new T.Group(); root.name = `Estimated streetscape ${['lamp', 'bench', 'hydrant'][kind]}`; root.userData.estimated = true; root.userData.placementSource = 'Collision-checked offset from verified CSCL street'; root.add(model); root.rotation.y = route.heading;
+    const root = new T.Group(); root.name = `Estimated streetscape ${['lamp', 'bench', 'hydrant'][kind]}`; root.userData.estimated = true; root.userData.placementSource = actualSidewalk ? 'Collision-checked point inside authoritative sidewalk polygon with estimated DEM elevation' : 'Collision-checked offset from verified CSCL street'; root.add(model); root.rotation.y = route.heading;
     if (kind === 0) { const sign = new T.Mesh(bannerGeometry, bannerMaterial); sign.position.set(.42, 4.2, 0); root.add(sign); }
     const position = { x: route.x, y: ground, z: route.z }, item = { root, position, radius };
     root.traverse(object => { if (object.isMesh && object.geometry !== bannerGeometry) cameraMeshes.push(object); });

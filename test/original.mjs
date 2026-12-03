@@ -53,7 +53,7 @@ try {
   await screenshot(page, 'menu');
   await page.locator('a[href="./original/"]').first().click();
   await ready(page);
-  const gameplayViewport = await page.evaluate(() => ugnCity.softwareRenderer) ? { width: 800, height: 450 } : { width: 1280, height: 720 };
+  const gameplayViewport = await page.evaluate(() => ugnCity.softwareRenderer) ? { width: 640, height: 360 } : { width: 1280, height: 720 };
   await page.setViewportSize(gameplayViewport);
   evidence.gameplayViewport = gameplayViewport;
   evidence.checks.push('public menu and GitHub Pages subpath load');
@@ -172,6 +172,9 @@ try {
   await page.waitForFunction(() => ugnCity.scene.background.getHex() === 0x101c2c);
   await screenshot(page, 'night');
   await page.evaluate(() => ugnCity.applySettings({ weather: 'clear', hour: 16 }));
+  // CPU rendering checks compatibility. Restore its actual Low preset after
+  // verifying Medium weather and the High/Ultra effect shaders above.
+  await page.evaluate(() => { if(ugnCity.softwareRenderer)ugnCity.applySettings({preset:'low'}); });
   evidence.checks.push('graphics settings, resolution scale, shadow toggle, rain and night lighting');
   await page.keyboard.press('Escape');
   await page.getByRole('button', { name: 'Save game', exact: true }).focus();

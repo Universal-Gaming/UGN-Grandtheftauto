@@ -322,8 +322,10 @@ function drawMap(position) {
 }
 function updateInspector(position) {
   const output=$('#geo-readout'); if(!output || !nycMode || !output.closest('details').open)return;
-  const geo=world.worldToGeographic(position), info=world.snapshot(), feature=world.inspectAt(position).building;
+  const geo=world.worldToGeographic(position), info=world.snapshot(), inspected=world.inspectAt(position), feature=inspected.building;
   output.textContent=`${geo.latitude.toFixed(6)}, ${geo.longitude.toFixed(6)}\nElevation ${(groundHeight(position.x,position.z)??0).toFixed(2)} m NAVD88 · EPSG:32618\n${JSON.stringify(info,null,2)}\n${feature ? `Nearest building ${feature.sourceId || feature.id} · Tier ${feature.tier}\nHeight ${feature.height} m · façade estimated` : 'No imported building near this position'}`;
+  if(inspected.surface) output.textContent+=`\nSurface ${inspected.surface.kind} · ${inspected.surface.sourceRecordId}\nCapture ${inspected.surface.captureYear} · source version ${inspected.surface.sourceVersion}\nVertical placement: estimated DEM drape; no verified bridge deck\nOriginal geometry: ${JSON.stringify(inspected.surface.sourceGeometry)}`;
+  else if(inspected.sourceSurface) output.textContent+='\nOfficial 2D surface exists here; verified ground support is unavailable.';
 }
 $('#geo-teleport')?.addEventListener('submit',async event=>{
   event.preventDefault(); if(!nycMode || !api.ready)return;
