@@ -9,6 +9,9 @@ The public menu now opens `./gameplay/`; the existing `./original/` mode and its
 saved progress remain available. The public builder uses the same 17 reviewed
 assets, bundled runtime, decoder notices and MIT attribution for both entries.
 No extracted Rockstar files, local evidence or test adapter enters the package.
+The embedded renderer entry carries the release revision in its URL, so a cached
+standalone renderer cannot bypass the new input/save hooks. `version.json`
+records the deployed commit for post-publication verification.
 
 The optional `?gameplay=1` renderer contract gives the gameplay shell ownership
 of input and IndexedDB saves. Native physics, animation, camera and assets remain

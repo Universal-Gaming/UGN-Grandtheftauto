@@ -75,11 +75,13 @@ async function copyGameplay(directory, destination) {
   }
 }
 await copyGameplay(join(root, 'web/gameplay'), join(output, 'gameplay'));
+const commit = process.env.GITHUB_SHA || execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();
 const originalPage = await readFile(join(output, 'original/index.html'), 'utf8');
-const embeddedPage = originalPage.replace('<head>', '<head><base href="../original/"><script src="../gameplay/bridge.js"></script><style>body #hud,body #touch-controls,body #settings{display:none!important}</style>');
+const embeddedPage = originalPage.replace('<head>', '<head><base href="../original/"><script src="../gameplay/bridge.js"></script><style>body #hud,body #touch-controls,body #settings{display:none!important}</style>')
+  // Existing standalone players may still have the old renderer in cache.
+  .replace('src="./render.mjs"', `src="./render.mjs?v=${commit}"`);
 assert.notEqual(embeddedPage, originalPage, 'The original page needs a head element for gameplay integration.');
 await writeFile(join(output, 'gameplay/world.html'), embeddedPage);
-const commit = process.env.GITHUB_SHA || execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();
 await writeFile(join(output, 'version.json'), JSON.stringify({ commit, gameplayVersion: 2, builtAt: new Date().toISOString() }));
 let menu = await readFile(join(root, 'web/menu.html'), 'utf8');
 menu = menu.replace(/<a\b(?=[^>]*(?:data-classic-link|href=["']\.\/index\.html["']))[^>]*>[\s\S]*?<\/a>/gi, '<p>Classic Map Viewer is available from the Windows checkout with your own legally installed game assets.</p>');
