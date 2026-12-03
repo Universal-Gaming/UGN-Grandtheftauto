@@ -43,10 +43,36 @@ The classic extraction setup requires GTAIV.exe in the parent folder and cannot 
 - `node test/original-physics.mjs`: passed swept movement/wall bounds, distant interaction rejection, moving-car exit rejection, acceleration/braking, safe exits, wet grip, jump landing and stamina behavior.
 - `node test/original.mjs`: passed actual Chromium-based Edge 158 at the `/UGN-Grandtheftauto/` deployment prefix. Checked menu/loading, rig movement, walking, orbit camera, vehicle entry/displacement/steering/braking/exit, ambient movement, all four presets, rain/night, persisted save/continue/load, emulated gamepad, held touch movement, mobile interaction, and injected missing-model failure. Normal pages produced zero console/page/network errors and no external runtime requests.
 - Screenshots in ignored `artifacts/original/`: menu, street, driving, rain, night, mobile and missing-asset error. They were visually inspected. Models clearly improve on the primitive baseline, but the face, sidewalks, environmental variety and skyline remain below the master visual target.
-- Desktop final sample: 40 **actual rendered-frame** intervals, Medium, 1280×720 headless Edge 158: mean 19.56 ms, p50 20.0 ms, p95 20.2 ms, about 51.1 FPS. Initial compilation/loading frames and mobile were slower; this brief sample is not a hardware benchmark or guarantee. Raw requestAnimationFrame callbacks are excluded when no game frame rendered.
+- Desktop final sample after frame-limiter correction: 40 **actual rendered-frame** intervals, Medium, 1280×720 headless Edge 158 on RTX 4060 Laptop / D3D11: mean 16.35 ms, p50 20.0 ms, p95 20.2 ms, about 61.2 FPS over this short sample (target 60). Initial compilation/loading frames and mobile were slower; the rolling in-game average still included startup stalls (88.24 ms). This short warmed sample is not a hardware benchmark or guarantee. Raw requestAnimationFrame callbacks are excluded when no game frame rendered.
 - `npm audit`: zero vulnerabilities after the narrowly scoped glob 15.0.0 / minimatch 11.0.10 override. Real glTF CLI inspect and bench optimization passed without downgrading CLI 4.5.0. Evidence is in ignored `artifacts/security-*`; rationale in [SECURITY.md](SECURITY.md).
 - Windows launcher smoke: menu, original game page, sedan GLB, bundled Three.js and Basis WASM returned HTTP 200. Safe sync refused a dirty checkout as intended. The temporary test server was stopped.
 - Real `sync-windows.ps1` run passed repository/remote/upstream validation and safe fast-forward handling against GitHub; it correctly retained and reported the verified local commit while it was ahead of remote main.
+
+### CI portability correction
+
+The first pushed Windows CI passed, including .NET compilation, but the Linux
+software GPU stalled browser screenshots while continuous WebGL rendering kept
+submitting work. Pages correctly refused deployment. The renderer now detects
+SwiftShader/llvmpipe and selects Low/30 FPS by default on a new device, while
+respecting saved choices. Screenshot QA explicitly holds the last rendered frame
+until capture completes. High/Ultra shader checks use a bounded viewport, and
+normal captures retain full resolution. Tests now close the desktop context
+before mobile QA and wait for preset residency changes to reach the next frame.
+
+The complete browser suite passed locally with **forced SwiftShader**, including
+all screenshots and missing-model handling, with zero normal-page errors.
+Forced software rendering is functional but slow: the measured sample was
+8 rendered intervals over about 15 seconds, mean 1,932.9 ms (about 0.5 FPS) on
+this Windows SwiftShader/Vulkan driver. This is explicitly not a playable
+performance claim. The hardware/browser path measured above is separate.
+The HUD now records uncapped wall-clock frame times; simulation delta remains
+bounded for collision stability. Renderer identity accompanies performance
+evidence in `artifacts/software-renderer-results.json`.
+
+The fractional frame-limit timing now carries forward instead of resetting to
+the current display tick, preventing a 60 FPS limit from becoming 50 FPS on a
+100 Hz display. The full hardware browser suite passed again after this fix;
+its evidence is preserved in `artifacts/hardware-renderer-results.json`.
 
 ## Known limits and next executable task
 

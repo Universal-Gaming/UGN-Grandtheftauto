@@ -6,6 +6,7 @@ import { chromium } from 'playwright-core';
 
 export async function launchBrowser() {
   const options = { headless: true, args: ['--no-sandbox', '--enable-unsafe-swiftshader'] };
+  if (process.env.UGN_TEST_SOFTWARE === '1') options.args.push('--use-gl=angle', '--use-angle=swiftshader');
   if (!existsSync(chromium.executablePath()) && process.platform === 'win32') options.channel = 'msedge';
   return chromium.launch(options);
 }

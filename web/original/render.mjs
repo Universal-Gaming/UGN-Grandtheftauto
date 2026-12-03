@@ -31,6 +31,10 @@ try {
 renderer.setSize(innerWidth, innerHeight); renderer.shadowMap.type = T.PCFSoftShadowMap;
 renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
 renderer.outputColorSpace = T.SRGBColorSpace; document.body.prepend(renderer.domElement);
+const gl = renderer.getContext(), debugRenderer = gl.getExtension('WEBGL_debug_renderer_info');
+const gpuName = debugRenderer ? gl.getParameter(debugRenderer.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
+const softwareRenderer = /swiftshader|llvmpipe|software|microsoft basic render|mesa offscreen/i.test(gpuName);
+if (softwareRenderer && !storage.get('ugn-settings')) { settings.preset = 'low'; settings.fpsLimit = 30; }
 renderer.domElement.setAttribute('aria-label', 'Port Meridian game world');
 renderer.domElement.addEventListener('webglcontextlost', event => { event.preventDefault(); $('#loading').hidden = false; $('#loading-message').textContent = 'Graphics context lost. Reload to restore your last saved game.'; });
 const scene = new T.Scene(); scene.background = new T.Color(0x9eaeb9); scene.fog = new T.FogExp2(0x9eaeb9, .004);
@@ -147,7 +151,7 @@ function pollGamepad(dt) {
   if (Math.abs(pad.axes[2] || 0) > .12) state.orbit -= pad.axes[2] * dt * 2 * settings.sensitivity;
   if (Math.abs(pad.axes[3] || 0) > .12) state.pitch = Math.max(-.2, Math.min(.9, state.pitch + pad.axes[3] * dt));
 }
-const api = window.ugnCity = { state, renderer, scene, camera, traffic, pedestrians, settings, assets: assetState, metrics, save, load, applySettings, setPaused: pause };
+const api = window.ugnCity = { state, renderer, scene, camera, traffic, pedestrians, settings, assets: assetState, metrics, gpuName, softwareRenderer, save, load, applySettings, setPaused: pause, captureFrame: false };
 async function initialize() {
   const [human, vehicle, humanLod, carLod, taxi, environment, district] = await Promise.all([
     assets.gltf('player.glb'), assets.gltf('car.glb'), assets.gltf('player-lod1.glb'), assets.gltf('car-lod1.glb'), assets.gltf('taxi.glb'), assets.hdr('environment.hdr'), createWorld(scene, assets)
@@ -214,8 +218,15 @@ function wheels(model, distance, steering, speed) {
 let last = performance.now(), lastRender = 0, lastHud = 0, elapsed = 0, lastSave = 0;
 function frame(now) {
   requestAnimationFrame(frame);
-  if (now - lastRender < 1000 / settings.fpsLimit - .5) return;
-  const rawDt = Math.min(.25, (now - last) / 1000), dt = Math.min(.05, rawDt); last = now; lastRender = now;
+  // QA can hold the last fully rendered frame while the browser captures it.
+  // Pausing only simulation still floods software GPUs with render commands.
+  if (api.captureFrame) { last = now; return; }
+  const frameInterval = 1000 / settings.fpsLimit, sinceRender = now - lastRender;
+  if (sinceRender < frameInterval - .5) return;
+  const rawDt = (now - last) / 1000, dt = Math.min(.05, rawDt); last = now;
+  // Carry fractional timing forward: resetting to now under-delivers 60 FPS
+  // on displays whose refresh interval does not divide evenly into 60.
+  lastRender = now - sinceRender % frameInterval;
   if (!loaded) return;
   const beforeX = state.player.x, beforeZ = state.player.z;
   if (!state.paused && !document.hidden) {

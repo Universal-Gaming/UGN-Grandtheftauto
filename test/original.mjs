@@ -23,7 +23,15 @@ async function ready(page) {
   await page.waitForFunction(() => window.ugnCity?.ready === true && ugnCity.renderer.info.render.calls > 0, null, { timeout: 120000 });
 }
 
-const screenshot = (page, name) => page.screenshot({ path: `artifacts/original/${name}.png` });
+async function screenshot(page, name) {
+  await page.evaluate(async () => {
+    if (!window.ugnCity?.ready) return;
+    ugnCity.captureFrame = true;
+    await new Promise(resolve => requestAnimationFrame(resolve));
+  });
+  try { return await page.screenshot({ path: `artifacts/original/${name}.png`, timeout: 60000 }); }
+  finally { await page.evaluate(() => { if (window.ugnCity) ugnCity.captureFrame = false; }).catch(() => {}); }
+}
 const position = page => page.evaluate(() => ({ x: ugnCity.state.player.x, z: ugnCity.state.player.z }));
 
 try {
@@ -108,7 +116,7 @@ try {
     if (!intervals.length) throw new Error('No rendered frames were observed during performance sampling.');
     const sorted = [...intervals].sort((a, b) => a - b);
     const mean = intervals.reduce((sum, value) => sum + value, 0) / intervals.length;
-    return { samples: intervals.length, meanFrameMs: +mean.toFixed(2), p50FrameMs: +sorted[Math.floor(sorted.length * .5)].toFixed(2), p95FrameMs: +sorted[Math.floor(sorted.length * .95)].toFixed(2), measuredFps: +(1000 / mean).toFixed(1), gameFrameMs: +ugnCity.metrics.frameMs.toFixed(2), preset: ugnCity.settings.preset, drawCalls: ugnCity.renderer.info.render.calls, triangles: ugnCity.renderer.info.render.triangles, userAgent: navigator.userAgent };
+    return { samples: intervals.length, meanFrameMs: +mean.toFixed(2), p50FrameMs: +sorted[Math.floor(sorted.length * .5)].toFixed(2), p95FrameMs: +sorted[Math.floor(sorted.length * .95)].toFixed(2), measuredFps: +(1000 / mean).toFixed(1), gameFrameMs: +ugnCity.metrics.frameMs.toFixed(2), preset: ugnCity.settings.preset, gpu: ugnCity.gpuName, softwareRenderer: ugnCity.softwareRenderer, drawCalls: ugnCity.renderer.info.render.calls, triangles: ugnCity.renderer.info.render.triangles, userAgent: navigator.userAgent };
   });
 
   await page.getByRole('button', { name: 'Open settings', exact: true }).click();
@@ -116,14 +124,17 @@ try {
   assert.equal(await page.evaluate(() => ugnCity.settings.preset), 'low');
   assert.equal(await page.evaluate(() => ugnCity.renderer.shadowMap.enabled), false);
   assert(await page.evaluate(() => ugnCity.renderer.getPixelRatio() <= .75));
-  const lowResidency = await page.evaluate(() => ugnCity.world.chunks.filter(c => c.resident).length);
-  assert(lowResidency < 16, 'Low preset must limit district render residency.');
+  await page.waitForFunction(() => ugnCity.world.chunks.filter(c => c.resident).length < 16);
+  // Exercise expensive effect shaders at a bounded resolution on software CI
+  // GPUs; the normal menu/gameplay/mobile captures retain their full viewport.
+  await page.setViewportSize({ width: 640, height: 360 });
   for (const preset of ['high', 'ultra']) {
     await page.getByLabel('Graphics preset').selectOption(preset);
     const before = await page.evaluate(() => ugnCity.metrics.renderedFrames);
     await page.waitForFunction(before => ugnCity.metrics.renderedFrames > before + 1, before);
   }
   await page.getByLabel('Graphics preset').selectOption('medium');
+  await page.setViewportSize({ width: 1280, height: 720 });
   await page.getByLabel('Weather', { exact: true }).selectOption('rain');
   assert.equal(await page.evaluate(() => ugnCity.settings.weather), 'rain');
   await page.getByRole('button', { name: 'Resume game', exact: true }).click();
@@ -142,6 +153,7 @@ try {
   assert(Math.hypot(restored.x - saved.x, restored.z - saved.z) < .01, 'Continue must restore the saved world position after navigation.');
   assert.equal(await page.evaluate(() => ugnCity.load()), true);
   evidence.checks.push('save, continue and load persisted game');
+  await page.close();
 
   const mobile = await browser.newPage({ hasTouch: true, isMobile: true, viewport: { width: 844, height: 390 }, deviceScaleFactor: 1 });
   observe(mobile, 'mobile');
@@ -189,7 +201,7 @@ try {
 } catch (error) {
   evidence.errors = failures; evidence.failure = error.stack;
   for (const [index, page] of (browser?.contexts().flatMap(context => context.pages()) ?? []).entries()) {
-    await page.screenshot({ path: `artifacts/original/failure-${index}.png` }).catch(() => {});
+    await screenshot(page, `failure-${index}`).catch(() => {});
     evidence[`page${index}`] = await page.evaluate(() => ({ url: location.href, text: document.body.innerText })).catch(() => null);
   }
   await writeFile('artifacts/original/results.json', JSON.stringify(evidence, null, 2));
