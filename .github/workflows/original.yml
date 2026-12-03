@@ -1,0 +1,17 @@
+name: Original City
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  gameplay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: node --check web/original/render.mjs
+      - run: node --check web/original/city.mjs
+      - run: npx playwright-core install --with-deps chromium
+      - run: node test/original.mjs
