@@ -4,9 +4,10 @@ Branch: `ugn-gameplay-ui`, isolated worktree `artifacts/gameplay-worktree` in th
 shared Windows checkout. Base and latest pre-existing verified checkpoint:
 `1231757ae09d92d9e5b95cf6f7923886521492bf`. Main initially inspected at `664d7d2`;
 the separate graphics session subsequently committed through `e8e924f`.
-Latest verified gameplay implementation:
-`e54fd9375615c4c64f1b61a2d20050dc2e0c5a50` (64 source checks, 22 unit/integration
+Latest locally verified gameplay implementation:
+`2024c325261f0b8aa1e572919ebd8c12e1f0517a` (64 source checks, 23 unit/integration
 tests, complete Chromium gameplay suite, checkpoint baseline and security gate).
+Initial implementation: `e54fd9375615c4c64f1b61a2d20050dc2e0c5a50`.
 Later documentation-only commits do not change that verified implementation.
 
 The primary checkout remains on main with the graphics session's renderer,
@@ -88,7 +89,8 @@ launch the classic viewer from the original checkout server.
 ## Actual checks on 2026-12-03
 
 - `npm run check`: passed (source file count recorded by the command).
-- `node --test test/gameplay-core.test.mjs`: 22 tests passing.
+- `node --test test/gameplay-core.test.mjs`: 23 tests passing, including atomic
+  restoration of swapped bindings. The browser also verifies binding persistence.
 - `node tools/build-gameplay.mjs`: passed, isolated output under ignored artifacts.
 - `node test/gameplay-browser.mjs`: passed using installed Chromium Edge
   `158.0.4370.45`, desktop 1440×900 and touch landscape 844×390. The same full
@@ -116,7 +118,13 @@ launch the classic viewer from the original checkout server.
   graphics-session fixes. That report is separate from our tested checkpoint.
 - Classic extracted-world suites (`npm test`, walk, weapons, crowd, etc.) and .NET
   builds not run: no extractor/viewer changes and no installed proprietary data here.
-- CI workflow is prepared but has not run on GitHub. No deployment trigger added.
+- Linux CI passed for checkpoint `b42a5969dd2419a46ba4016743effb4ea0ce9cdc`:
+  [Gameplay development](https://github.com/Universal-Gaming/UGN-Grandtheftauto/actions/runs/47096987151)
+  and [Original City](https://github.com/Universal-Gaming/UGN-Grandtheftauto/actions/runs/47096987127).
+  This includes fresh npm ci, source checks, unit tests, security audit, isolated
+  build, actual Playwright Chromium, original baseline and screenshot artifacts.
+  The subsequent binding fix passes local unit/browser checks and will receive
+  its own remote checks when pushed. No deployment trigger added.
 
 ## Evidence and remaining work
 
