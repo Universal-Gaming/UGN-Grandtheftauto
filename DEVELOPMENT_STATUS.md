@@ -4,7 +4,10 @@ Branch: `ugn-gameplay-ui`, isolated worktree `artifacts/gameplay-worktree` in th
 shared Windows checkout. Base and latest pre-existing verified checkpoint:
 `1231757ae09d92d9e5b95cf6f7923886521492bf`. Main initially inspected at `664d7d2`;
 the separate graphics session subsequently committed through `e8e924f`.
-Implementation commit is recorded in the final handoff after verification.
+Latest verified gameplay implementation:
+`e54fd9375615c4c64f1b61a2d20050dc2e0c5a50` (64 source checks, 22 unit/integration
+tests, complete Chromium gameplay suite, checkpoint baseline and security gate).
+Later documentation-only commits do not change that verified implementation.
 
 The primary checkout remains on main with the graphics session's renderer,
 physics, asset, build and CI work preserved (now committed by that session).
