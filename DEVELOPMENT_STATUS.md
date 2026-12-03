@@ -39,6 +39,13 @@ or advancing its clock, polls completed IndexedDB metadata explicitly, and stops
 rendering before closing each test context. Per-check logs identify slow steps;
 the assertions and production behavior are unchanged. This fixture passed again
 locally, including actual autosave completion and mobile touch cancellation.
+The user explicitly approved increasing only the existing Original City and
+Pages job limits from 15 to 30 minutes after the software-rendered combined gate
+exceeded 15 minutes. Every test, asset/security check, permission and deployment
+protection remains. One real reload verifies saved progression, preferences and
+rebound input together; the redundant second scene startup was removed. Native
+software-only movement sampling retains all 12 rendered frames with a 90-second
+operation deadline; hardware retains its 30-second deadline.
 
 Reproduce with `npm ci` when dependencies are missing, `npm run check`,
 `npm run build`, and `npm run test:original`. The original regression command

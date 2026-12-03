@@ -57,7 +57,7 @@ async function movementSample(page, modifier) {
   if (modifier) await page.keyboard.down(modifier);
   const before = await hostState(page);
   await page.keyboard.down('w');
-  await page.waitForFunction(frame => document.querySelector('#world').contentWindow.ugnCity.metrics.renderedFrames >= frame + 12, before.frames);
+  await page.waitForFunction(frame => document.querySelector('#world').contentWindow.ugnCity.metrics.renderedFrames >= frame + 12, before.frames, { timeout: evidence.renderer.softwareRenderer ? 90000 : 30000 });
   await page.keyboard.up('w');
   if (modifier) await page.keyboard.up(modifier);
   const after = await hostState(page);
