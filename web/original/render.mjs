@@ -21,8 +21,21 @@ for(const group of batches.values()){const batch=new T.InstancedMesh(group[0].ge
 const pole=mat(0x42494e),lamp=mat(0xffe5b3);
 for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++){const x=i*40+5,z=j*40+5;box(scene,.18,5,.18,x,2.5,z,pole);box(scene,2,.16,.18,x-1,5,z,pole);box(scene,.65,.15,.35,x-1.9,4.9,z,lamp);for(let k=0;k<5;k++)box(scene,.6,.025,3,x-7+k*1.2,.025,z-8,white,false);}
 const player=new T.Group(),car=new T.Group();scene.add(player,car);const jacket=mat(0x263e58),skin=mat(0xb98160),pants=mat(0x242b32);box(player,.65,.8,.35,0,1.15,0,jacket);const head=new T.Mesh(new T.SphereGeometry(.23,16,12),skin);head.position.y=1.8;player.add(head);const legs=[-.18,.18].map(x=>box(player,.24,.75,.25,x,.4,0,pants));for(const x of [-.44,.44])box(player,.2,.7,.22,x,1.12,0,jacket);
+// Rounded original character details, shared by pedestrian clones.
+const hair=mat(0x30251f),shoe=mat(0x17191d);
+function oval(parent,x,y,z,sx,sy,sz,material){const mesh=new T.Mesh(new T.SphereGeometry(1,16,12),material);mesh.position.set(x,y,z);mesh.scale.set(sx,sy,sz);mesh.castShadow=true;parent.add(mesh);return mesh;}
+oval(player,0,1.94,-.025,.235,.13,.22,hair);
+oval(player,0,1.77,.215,.045,.065,.055,skin);
+for(const x of [-.23,.23])oval(player,x,1.79,0,.045,.075,.055,skin);
+for(const x of [-.44,.44])oval(player,x,.73,0,.10,.13,.10,skin);
+for(const l of legs)box(l,.25,.15,.39,0,-.34,.065,shoe);
 const paint=new T.MeshStandardMaterial({color:0x9c2639,metalness:.55,roughness:.28});box(car,1.9,.65,4.4,0,.65,0,paint);box(car,1.65,.65,2.2,0,1.23,-.2,glass);box(car,1.7,.12,1.9,0,1.62,-.2,paint);for(const x of [-.96,.96])for(const z of [-1.4,1.4]){const wheel=new T.Mesh(new T.CylinderGeometry(.38,.38,.24,20),pants);wheel.rotation.z=Math.PI/2;wheel.position.set(x,.38,z);wheel.castShadow=true;car.add(wheel);}for(const x of [-.65,.65])box(car,.45,.2,.05,x,.75,2.22,white);
 box(car,1.8,.16,.25,0,.43,2.22,trim);box(car,1.8,.16,.25,0,.43,-2.22,trim);const red=mat(0xb21e24);for(const x of [-.65,.65])box(car,.48,.18,.06,x,.8,-2.23,red);for(const x of [-1,1])box(car,.24,.18,.35,x,1.28,.65,paint);
+// Original vehicle detailing.
+for(const x of [-1.09,1.09])for(const z of [-1.4,1.4]){const rim=new T.Mesh(new T.CylinderGeometry(.24,.24,.04,24),trim);rim.rotation.z=Math.PI/2;rim.position.set(x,.38,z);car.add(rim);}
+box(car,1.15,.22,.045,0,.63,2.25,pole);
+for(let i=0;i<7;i++)box(car,.035,.18,.055,-.45+i*.15,.63,2.28,trim);
+for(const x of [-.96,.96]){box(car,.04,.055,.25,x,.93,-.2,trim);box(car,.035,.035,1.7,x,.95,0,pole);}
 const s={player:{x:0,z:0,yaw:0},car:{x:3,z:0,yaw:0},speed:0,orbit:0,driving:false};const keys=new Set();addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(['w','a','s','d','shift',' ','e'].includes(k))e.preventDefault();keys.add(k);if(k==='e'&&!e.repeat)toggle(s);});addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));addEventListener('blur',()=>keys.clear());renderer.domElement.addEventListener('pointermove',e=>{if(e.buttons&1)s.orbit-=e.movementX*.005;});addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
 // Touch controls use independent pointer ownership for simultaneous steering and throttle.
 const touch=document.createElement('div');touch.id='touch-controls';touch.style.cssText='position:fixed;bottom:16px;left:16px;right:16px;display:none;justify-content:space-between;z-index:5;touch-action:none';document.body.append(touch);
