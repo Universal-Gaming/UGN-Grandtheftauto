@@ -128,7 +128,7 @@ export function createGame({ adapter, state: source } = {}) {
         if (!near('market')) return bad('Visit Nightjar Market to shop.');
         if ((entry?.quantity ?? 0) + n > item.stack || !entry && state.inventory.length >= 24) return bad('Inventory limit reached.');
         const result = transact(item.price * n, 'expense', item.name, p.requestId ?? nextId('purchase'));
-        if (result.ok) { if (entry) entry.quantity += n; else state.inventory.push({ id: item.id, quantity: n }); } return result;
+        if (result.ok) { state.sequence++; if (entry) entry.quantity += n; else state.inventory.push({ id: item.id, quantity: n }); } return result;
       }
       if (!entry || entry.quantity < n) return bad('You do not have that quantity.');
       if (type === 'inventory.equip') {
