@@ -33,13 +33,23 @@ async function ready(page) {
 }
 
 async function withHeldFrame(page, action) {
-  await page.evaluate(async () => {
-    if (!window.ugnCity?.ready) return;
+  const previous = await page.evaluate(async () => {
+    if (!window.ugnCity?.ready) return false;
+    const previous = ugnCity.captureFrame;
     ugnCity.captureFrame = true;
     await Promise.race([new Promise(resolve => requestAnimationFrame(resolve)), new Promise(resolve => setTimeout(resolve, 250))]);
+    return previous;
   });
   try { return await action(); }
-  finally { await page.evaluate(() => { if (window.ugnCity) ugnCity.captureFrame = false; }).catch(() => {}); }
+  finally { await page.evaluate(previous => { if (window.ugnCity) ugnCity.captureFrame = previous; }, previous).catch(() => {}); }
+}
+// Keep the last real frame between assertions. Run the native simulation and
+// renderer whenever measuring motion, animation, effects or frame performance.
+// This avoids spending software-GPU frames on unrelated Playwright round trips.
+async function withRunningFrames(page, action) {
+  await page.evaluate(() => { ugnCity.captureFrame = false; });
+  try { return await action(); }
+  finally { await page.evaluate(() => { ugnCity.captureFrame = true; }); }
 }
 const screenshot = (page, name) => withHeldFrame(page, () => page.screenshot({ path: `artifacts/original/${name}.png`, timeout: 60000 }));
 const position = page => page.evaluate(() => ({ x: ugnCity.state.player.x, z: ugnCity.state.player.z }));
@@ -51,10 +61,14 @@ try {
   observe(page, 'desktop');
   await page.goto(server.url);
   await screenshot(page, 'menu');
+  await page.setViewportSize({ width: 640, height: 360 });
   await page.locator('a[href="./original/"]').first().click();
   await ready(page);
   const gameplayViewport = await page.evaluate(() => ugnCity.softwareRenderer) ? { width: 640, height: 360 } : { width: 1280, height: 720 };
+  await page.evaluate(() => { ugnCity.captureFrame = true; });
+  const firstViewportFrame = await page.evaluate(() => ugnCity.metrics.renderedFrames);
   await page.setViewportSize(gameplayViewport);
+  await withRunningFrames(page, () => page.waitForFunction(frame => ugnCity.metrics.renderedFrames > frame, firstViewportFrame));
   evidence.gameplayViewport = gameplayViewport;
   evidence.checks.push('public menu and GitHub Pages subpath load');
 
@@ -80,7 +94,7 @@ try {
   });
   const before = await position(page);
   await page.keyboard.down('w');
-  await page.waitForFunction(before => Math.hypot(ugnCity.state.player.x - before.x, ugnCity.state.player.z - before.z) > 0.6, before);
+  await withRunningFrames(page, () => page.waitForFunction(before => Math.hypot(ugnCity.state.player.x - before.x, ugnCity.state.player.z - before.z) > 0.6, before));
   const skeletonChanged = await page.evaluate(before => {
     const samples = [];
     ugnCity.playerModel.traverse(object => { if (object.isSkinnedMesh) samples.push(object.skeleton.bones.map(bone => bone.quaternion.toArray())); });
@@ -105,28 +119,27 @@ try {
   });
 
   await page.keyboard.press('e');
-  await page.waitForFunction(() => ugnCity.state.driving === true);
+  await withRunningFrames(page, () => page.waitForFunction(() => ugnCity.state.driving === true));
   const carBefore = await page.evaluate(() => ({ x: ugnCity.state.car.x, z: ugnCity.state.car.z, yaw: ugnCity.state.car.yaw }));
   await page.keyboard.down('w');
-  await page.waitForFunction(() => ugnCity.state.speed > 2);
-  await page.waitForFunction(before => Math.hypot(ugnCity.state.car.x - before.x, ugnCity.state.car.z - before.z) > 0.3, carBefore);
+  await withRunningFrames(page, () => page.waitForFunction(before => ugnCity.state.speed > 2 && Math.hypot(ugnCity.state.car.x - before.x, ugnCity.state.car.z - before.z) > 0.3, carBefore));
   await page.keyboard.down('a');
-  await page.waitForFunction(before => Math.abs(ugnCity.state.car.yaw - before) > 0.03, carBefore.yaw);
+  await withRunningFrames(page, () => page.waitForFunction(before => Math.abs(ugnCity.state.car.yaw - before) > 0.03, carBefore.yaw));
   await page.keyboard.up('a'); await page.keyboard.up('w');
   await screenshot(page, 'driving');
   const speedBeforeBrake = await page.evaluate(() => Math.abs(ugnCity.state.speed));
   await page.keyboard.down(' ');
-  await page.waitForFunction(speed => Math.abs(ugnCity.state.speed) < Math.min(1, speed * 0.5), speedBeforeBrake);
+  await withRunningFrames(page, () => page.waitForFunction(speed => Math.abs(ugnCity.state.speed) < Math.min(1, speed * 0.5), speedBeforeBrake));
   await page.keyboard.up(' ');
   await page.keyboard.press('e');
-  await page.waitForFunction(() => ugnCity.state.driving === false);
+  await withRunningFrames(page, () => page.waitForFunction(() => ugnCity.state.driving === false));
   evidence.checks.push('vehicle entry, acceleration, displacement, steering, braking and exit');
 
   const npcBefore = await page.evaluate(() => ({ pedestrian: { x: ugnCity.pedestrians[0].x, z: ugnCity.pedestrians[0].z }, traffic: { x: ugnCity.traffic[0].x, z: ugnCity.traffic[0].z } }));
-  await page.waitForFunction(before => Math.hypot(ugnCity.pedestrians[0].x - before.pedestrian.x, ugnCity.pedestrians[0].z - before.pedestrian.z) > 0.1 && Math.hypot(ugnCity.traffic[0].x - before.traffic.x, ugnCity.traffic[0].z - before.traffic.z) > 0.1, npcBefore);
+  await withRunningFrames(page, () => page.waitForFunction(before => Math.hypot(ugnCity.pedestrians[0].x - before.pedestrian.x, ugnCity.pedestrians[0].z - before.pedestrian.z) > 0.1 && Math.hypot(ugnCity.traffic[0].x - before.traffic.x, ugnCity.traffic[0].z - before.traffic.z) > 0.1, npcBefore));
   evidence.checks.push('pedestrian and traffic movement');
 
-  evidence.performance = await page.evaluate(async () => {
+  evidence.performance = await withRunningFrames(page, () => page.evaluate(async () => {
     const intervals = []; let previous = performance.now(), previousFrame = ugnCity.metrics.renderedFrames;
     const start = performance.now();
     while (intervals.length < 40 && performance.now() - start < 15000) {
@@ -139,7 +152,7 @@ try {
     const sorted = [...intervals].sort((a, b) => a - b);
     const mean = intervals.reduce((sum, value) => sum + value, 0) / intervals.length;
     return { samples: intervals.length, meanFrameMs: +mean.toFixed(2), p50FrameMs: +sorted[Math.floor(sorted.length * .5)].toFixed(2), p95FrameMs: +sorted[Math.floor(sorted.length * .95)].toFixed(2), measuredFps: +(1000 / mean).toFixed(1), gameFrameMs: +ugnCity.metrics.frameMs.toFixed(2), preset: ugnCity.settings.preset, gpu: ugnCity.gpuName, softwareRenderer: ugnCity.softwareRenderer, drawCalls: ugnCity.renderer.info.render.calls, triangles: ugnCity.renderer.info.render.triangles, userAgent: navigator.userAgent };
-  });
+  }));
 
   // The fixed pause button requires no scrolling; actual coordinate input
   // avoids headless-shell scroll-into-view waiting on software GPU frames.
@@ -152,24 +165,24 @@ try {
   assert.equal(await page.evaluate(() => ugnCity.settings.preset), 'low');
   assert.equal(await page.evaluate(() => ugnCity.renderer.shadowMap.enabled), false);
   assert(await page.evaluate(() => ugnCity.renderer.getPixelRatio() <= .75));
-  await page.waitForFunction(() => ugnCity.world.chunks.filter(c => c.resident).length < 16);
+  await withRunningFrames(page, () => page.waitForFunction(() => ugnCity.world.chunks.filter(c => c.resident).length < 16));
   // Exercise expensive effect shaders at a bounded resolution on software CI
   // GPUs; the normal menu/gameplay/mobile captures retain their full viewport.
   await page.setViewportSize({ width: 640, height: 360 });
   for (const preset of ['high', 'ultra']) {
     const before = await page.evaluate(() => ugnCity.metrics.renderedFrames);
     await page.getByLabel('Graphics preset').selectOption(preset);
-    await page.waitForFunction(before => ugnCity.metrics.renderedFrames > before, before);
+    await withRunningFrames(page, () => page.waitForFunction(before => ugnCity.metrics.renderedFrames > before, before));
   }
   await page.getByLabel('Graphics preset').selectOption('medium');
   await page.setViewportSize(gameplayViewport);
   await page.getByLabel('Weather', { exact: true }).selectOption('rain');
   assert.equal(await page.evaluate(() => ugnCity.settings.weather), 'rain');
   await page.getByRole('button', { name: 'Resume game', exact: true }).click();
-  await page.waitForFunction(() => ugnCity.scene.fog.density > .008);
+  await withRunningFrames(page, () => page.waitForFunction(() => ugnCity.scene.fog.density > .008));
   await screenshot(page, 'rain');
   await page.evaluate(() => ugnCity.applySettings({ weather: 'clear', hour: 23 }));
-  await page.waitForFunction(() => ugnCity.scene.background.getHex() === 0x101c2c);
+  await withRunningFrames(page, () => page.waitForFunction(() => ugnCity.scene.background.getHex() === 0x101c2c));
   await screenshot(page, 'night');
   await page.evaluate(() => ugnCity.applySettings({ weather: 'clear', hour: 16 }));
   // CPU rendering checks compatibility. Restore its actual Low preset after
@@ -185,6 +198,7 @@ try {
   assert.equal(await page.evaluate(() => ugnCity.save()), true);
   const saved = await position(page);
   await page.goto(`${server.url}original/?continue=1`); await ready(page);
+  await page.evaluate(() => { ugnCity.captureFrame = true; });
   const restored = await position(page);
   assert(Math.hypot(restored.x - saved.x, restored.z - saved.z) < .01, 'Continue must restore the saved world position after navigation.');
   assert.equal(await page.evaluate(() => ugnCity.load()), true);
@@ -194,14 +208,15 @@ try {
   const mobile = await browser.newPage({ hasTouch: true, isMobile: true, viewport: { width: 844, height: 390 }, deviceScaleFactor: 1 });
   observe(mobile, 'mobile');
   await mobile.goto(`${server.url}original/`); await ready(mobile);
+  await mobile.evaluate(() => { ugnCity.captureFrame = true; });
   const controllerStart = await position(mobile);
   await mobile.evaluate(() => {
     window.testPad = { axes: [0, -1, 0, 0], buttons: Array.from({ length: 16 }, () => ({ pressed: false, value: 0 })) };
     Object.defineProperty(navigator, 'getGamepads', { configurable: true, value: () => [window.testPad] });
   });
-  await mobile.waitForFunction(before => Math.hypot(ugnCity.state.player.x - before.x, ugnCity.state.player.z - before.z) > .3, controllerStart);
+  await withRunningFrames(mobile, () => mobile.waitForFunction(before => Math.hypot(ugnCity.state.player.x - before.x, ugnCity.state.player.z - before.z) > .3, controllerStart));
   const stoppedControllerFrame = await mobile.evaluate(() => { window.testPad.axes[1] = 0; return ugnCity.metrics.renderedFrames; });
-  await mobile.waitForFunction(frame => ugnCity.metrics.renderedFrames > frame + 1, stoppedControllerFrame);
+  await withRunningFrames(mobile, () => mobile.waitForFunction(frame => ugnCity.metrics.renderedFrames > frame + 1, stoppedControllerFrame));
   evidence.checks.push('emulated gamepad movement');
   const touchPoints = await withHeldFrame(mobile, () => mobile.evaluate(() => {
     const center = selector => { const r = document.querySelector(selector).getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; };
@@ -210,15 +225,15 @@ try {
   const touchStart = await position(mobile);
   const touchSession = await mobile.context().newCDPSession(mobile);
   await touchSession.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [touchPoints.forward] });
-  await mobile.waitForFunction(before => Math.hypot(ugnCity.state.player.x - before.x, ugnCity.state.player.z - before.z) > .25, touchStart);
+  await withRunningFrames(mobile, () => mobile.waitForFunction(before => Math.hypot(ugnCity.state.player.x - before.x, ugnCity.state.player.z - before.z) > .25, touchStart));
   await touchSession.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
   evidence.checks.push('held touch movement');
   const tapInteract = async () => {
     await touchSession.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [touchPoints.interact] });
     await touchSession.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
   };
-  await tapInteract(); await mobile.waitForFunction(() => ugnCity.state.driving === true);
-  await tapInteract(); await mobile.waitForFunction(() => ugnCity.state.driving === false);
+  await tapInteract(); await withRunningFrames(mobile, () => mobile.waitForFunction(() => ugnCity.state.driving === true));
+  await tapInteract(); await withRunningFrames(mobile, () => mobile.waitForFunction(() => ugnCity.state.driving === false));
   await touchSession.detach();
   await screenshot(mobile, 'mobile');
   evidence.checks.push('touchscreen vehicle interaction and mobile layout');

@@ -3,6 +3,9 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { launchBrowser, servePublic } from './browser-support.mjs';
 
 const output = 'artifacts/gameplay-production';
+const started = performance.now();
+const desktopViewport = { width: 1280, height: 720 }, softwareViewport = { width: 640, height: 360 };
+const initialViewport = process.env.UGN_TEST_SOFTWARE === '1' || process.env.CI ? softwareViewport : desktopViewport;
 await mkdir(output, { recursive: true });
 const server = process.env.UGN_GAMEPLAY_URL ? null : await servePublic();
 const gameplayURL = new URL(process.env.UGN_GAMEPLAY_URL ?? `${server.url}gameplay/`);
@@ -54,25 +57,32 @@ async function hostState(page) {
 }
 
 async function movementSample(page, modifier, sampleFrames) {
-  await page.evaluate(() => {
-    const host = document.querySelector('#world').contentWindow.ugnCity;
-    const result = host.gameplayRestore({ position: { x: 0, y: 0, z: 0 }, heading: 0 });
-    if (!result.ok) throw new Error(result.message);
+  const before = await withHeldFrame(page, async () => {
+    await page.evaluate(() => {
+      const host = document.querySelector('#world').contentWindow.ugnCity;
+      const result = host.gameplayRestore({ position: { x: 0, y: 0, z: 0 }, heading: 0 });
+      if (!result.ok) throw new Error(result.message);
+    });
+    if (modifier) await page.keyboard.down(modifier);
+    const before = await hostState(page);
+    await page.keyboard.down('w');
+    return before;
   });
-  if (modifier) await page.keyboard.down(modifier);
-  const before = await hostState(page);
-  await page.keyboard.down('w');
+  // The complete movement sample runs with the real simulation and rendering
+  // active; only setup and readback are held to avoid incidental GPU frames.
   await page.waitForFunction(({ frame, count }) => document.querySelector('#world').contentWindow.ugnCity.metrics.renderedFrames >= frame + count, { frame: before.frames, count: sampleFrames });
-  await page.keyboard.up('w');
-  if (modifier) await page.keyboard.up(modifier);
-  const after = await hostState(page);
+  const after = await withHeldFrame(page, async () => {
+    await page.keyboard.up('w');
+    if (modifier) await page.keyboard.up(modifier);
+    return hostState(page);
+  });
   return { distance: Math.hypot(after.player.x - before.player.x, after.player.z - before.player.z), frames: after.frames - before.frames };
 }
 
 try {
   browser = await launchBrowser();
   evidence.browser = await browser.version();
-  context = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+  context = await browser.newContext({ viewport: initialViewport });
   await context.addInitScript(({ sentinel }) => {
     const owner = window.top;
     owner.__ugnProductionPads ??= [{ id: 'UGN production QA gamepad', index: 0, connected: true, mapping: 'standard', axes: [0, 0, 0, 0], buttons: Array.from({ length: 17 }, () => ({ pressed: false, touched: false, value: 0 })) }];
@@ -94,7 +104,7 @@ try {
   });
   assert(evidence.renderer.embedded && evidence.renderer.character && evidence.renderer.vehicle && evidence.renderer.skinnedMeshes > 0 && evidence.renderer.animations.length > 0 && evidence.renderer.renderedFrames > 0 && evidence.renderer.sharedPad);
   if(evidence.renderer.softwareRenderer){
-    await page.setViewportSize({width:640,height:360});
+    if (page.viewportSize().width !== softwareViewport.width) await page.setViewportSize(softwareViewport);
     evidence.softwareFixture=await page.evaluate(()=>{
       const target={preset:'low',weather:'clear',hour:16,fpsLimit:30},current=ugnGameplay.adapter.rendererSettings();
       if(Object.entries(target).some(([key,value])=>current[key]!==value)){
@@ -103,13 +113,14 @@ try {
       const {preset,weather,hour,fpsLimit}=ugnGameplay.adapter.rendererSettings();return {preset,weather,hour,fpsLimit};
     });
     assert.deepEqual(evidence.softwareFixture,{preset:'low',weather:'clear',hour:16,fpsLimit:30});
-  }
+  } else if (page.viewportSize().width !== desktopViewport.width) await page.setViewportSize(desktopViewport);
   evidence.viewport=page.viewportSize();
-  await screenshot(page, 'main-menu');
-  evidence.checks.push('public primary link, actual rig and embedded renderer with shared gamepad');
-
-  await withHeldFrame(page, () => page.getByRole('button', { name: 'Free roam', exact: true }).click());
-  await page.waitForFunction(() => !ugnGameplay.game.state.paused);
+  await withHeldFrame(page, async () => {
+    await screenshot(page, 'main-menu');
+    evidence.checks.push('public primary link, actual rig and embedded renderer with shared gamepad');
+    await page.getByRole('button', { name: 'Free roam', exact: true }).click();
+    await page.waitForFunction(() => !ugnGameplay.game.state.paused);
+  });
   await pad(page, { buttons: { 3: 1 } });
   await page.waitForFunction(() => document.querySelector('#world').contentWindow.ugnCity.state.driving);
   await page.waitForTimeout(500);
@@ -134,49 +145,55 @@ try {
   await page.waitForTimeout(150);
   evidence.checks.push('held Y enters/exits once, sustained analog camera, fractional trigger acceleration and braking');
 
-  const firstPerson = (await hostState(page)).settings.firstPerson;
-  await page.keyboard.press('v');
-  await page.waitForFunction(before => document.querySelector('#world').contentWindow.ugnCity.settings.firstPerson !== before, firstPerson);
-  await page.keyboard.press('v');
-  await page.waitForFunction(before => document.querySelector('#world').contentWindow.ugnCity.settings.firstPerson === before, firstPerson);
+  await withHeldFrame(page, async () => {
+    const firstPerson = (await hostState(page)).settings.firstPerson;
+    await page.keyboard.press('v');
+    await page.waitForFunction(before => document.querySelector('#world').contentWindow.ugnCity.settings.firstPerson !== before, firstPerson);
+    await page.keyboard.press('v');
+    await page.waitForFunction(before => document.querySelector('#world').contentWindow.ugnCity.settings.firstPerson === before, firstPerson);
+  });
   evidence.sampleFrames = evidence.renderer.softwareRenderer ? 6 : 12;
   evidence.movement = { regular: await movementSample(page, null, evidence.sampleFrames), walk: await movementSample(page, 'Alt', evidence.sampleFrames), slow: await movementSample(page, 'Control', evidence.sampleFrames) };
   for (const name of ['walk', 'slow']) assert(evidence.movement[name].distance > 0 && evidence.movement[name].distance < evidence.movement.regular.distance * .8, `${name} modifier must reach the renderer and slow movement.`);
   evidence.checks.push('V view, Alt walk and Control slow movement retain native behavior');
 
-  await withHeldFrame(page, () => page.keyboard.press('Escape'));
-  await page.waitForFunction(() => ugnGameplay.game.state.paused);
-  await page.evaluate(() => ugnGameplay.adapter.request('settings', { preset: 'medium' }));
-  await withHeldFrame(page, () => page.getByRole('button', { name: 'Settings', exact: true }).click());
-  await page.getByRole('combobox', { name: 'Graphics preset', exact: true }).selectOption('low');
-  await page.getByRole('combobox', { name: 'Weather', exact: true }).selectOption('rain');
-  await page.getByRole('slider', { name: 'Time of day', exact: true }).fill('7');
-  await page.getByRole('checkbox', { name: 'First person', exact: true }).setChecked(true);
-  await page.getByRole('combobox', { name: 'FPS limit', exact: true }).selectOption('30');
-  await page.waitForFunction(() => {
-    const { settings, state } = document.querySelector('#world').contentWindow.ugnCity;
-    return state.paused && settings.preset === 'low' && settings.weather === 'rain' && settings.hour === 7 && settings.firstPerson && settings.fpsLimit === 30;
+  await withHeldFrame(page, async () => {
+    await page.keyboard.press('Escape');
+    await page.waitForFunction(() => ugnGameplay.game.state.paused);
+    await page.evaluate(() => ugnGameplay.adapter.request('settings', { preset: 'medium' }));
+    await page.getByRole('button', { name: 'Settings', exact: true }).click();
+    await page.getByRole('combobox', { name: 'Graphics preset', exact: true }).selectOption('low');
+    await page.getByRole('combobox', { name: 'Weather', exact: true }).selectOption('rain');
+    await page.getByRole('slider', { name: 'Time of day', exact: true }).fill('7');
+    await page.getByRole('checkbox', { name: 'First person', exact: true }).setChecked(true);
+    await page.getByRole('combobox', { name: 'FPS limit', exact: true }).selectOption('30');
+    await page.waitForFunction(() => {
+      const { settings, state } = document.querySelector('#world').contentWindow.ugnCity;
+      return state.paused && settings.preset === 'low' && settings.weather === 'rain' && settings.hour === 7 && settings.firstPerson && settings.fpsLimit === 30;
+    });
   });
+  assert.equal(await page.evaluate(() => document.querySelector('#world').contentWindow.ugnCity.captureFrame), false, 'Pause verification must run without a test render/simulation hold.');
   const pausedBefore = await page.evaluate(() => ({ seconds: ugnGameplay.game.state.statistics.playSeconds, business: structuredClone(ugnGameplay.game.state.businesses), native: { ...document.querySelector('#world').contentWindow.ugnCity.state.player }, traffic: document.querySelector('#world').contentWindow.ugnCity.traffic.map(({ x, z }) => ({ x, z })) }));
   await page.waitForTimeout(450);
   assert.deepEqual(await page.evaluate(() => ({ seconds: ugnGameplay.game.state.statistics.playSeconds, business: structuredClone(ugnGameplay.game.state.businesses), native: { ...document.querySelector('#world').contentWindow.ugnCity.state.player }, traffic: document.querySelector('#world').contentWindow.ugnCity.traffic.map(({ x, z }) => ({ x, z })) })), pausedBefore);
-  await screenshot(page, 'paused-settings');
-  evidence.settings = (await hostState(page)).settings;
   evidence.checks.push('pause freezes native population and gameplay timers while supported settings apply');
-
-  evidence.restore = await page.evaluate(() => {
-    const host = document.querySelector('#world').contentWindow.ugnCity;
-    host.state.player.vy = 9; host.camera.position.set(1000, 1000, 1000);
-    const restored = host.gameplayRestore({ position: { x: 0, y: 0, z: 0 }, heading: .3 });
-    const position = { ...host.state.player }, frames = host.metrics.renderedFrames;
-    const blocked = host.gameplayRestore({ position: { x: 20, y: 0, z: 20 }, heading: 0 });
-    return { restored, position, blocked, retained: { ...host.state.player }, frames, saved: host.save(), legacy: localStorage.getItem('ugn-save') };
+  await withHeldFrame(page, async () => {
+    await screenshot(page, 'paused-settings');
+    evidence.settings = (await hostState(page)).settings;
+    evidence.restore = await page.evaluate(() => {
+      const host = document.querySelector('#world').contentWindow.ugnCity;
+      host.state.player.vy = 9; host.camera.position.set(1000, 1000, 1000);
+      const restored = host.gameplayRestore({ position: { x: 0, y: 0, z: 0 }, heading: .3 });
+      const position = { ...host.state.player }, frames = host.metrics.renderedFrames;
+      const blocked = host.gameplayRestore({ position: { x: 20, y: 0, z: 20 }, heading: 0 });
+      return { restored, position, blocked, retained: { ...host.state.player }, frames, saved: host.save(), legacy: localStorage.getItem('ugn-save') };
+    });
+    assert(evidence.restore.restored.ok && evidence.restore.position.vy === 0 && evidence.restore.position.yaw === .3);
+    assert.equal(evidence.restore.blocked.ok, false);
+    assert.deepEqual(evidence.restore.retained, evidence.restore.position);
+    assert.equal(evidence.restore.saved, false);
+    assert.equal(evidence.restore.legacy, sentinel);
   });
-  assert(evidence.restore.restored.ok && evidence.restore.position.vy === 0 && evidence.restore.position.yaw === .3);
-  assert.equal(evidence.restore.blocked.ok, false);
-  assert.deepEqual(evidence.restore.retained, evidence.restore.position);
-  assert.equal(evidence.restore.saved, false);
-  assert.equal(evidence.restore.legacy, sentinel);
   await page.waitForFunction(frame => {
     const host = document.querySelector('#world').contentWindow.ugnCity;
     return host.metrics.renderedFrames > frame && host.camera.position.length() < 20;
@@ -186,7 +203,7 @@ try {
   await context.close(); context = null;
 
   // A fresh context ensures the model is fetched rather than served from cache.
-  context = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+  context = await browser.newContext({ viewport: evidence.renderer.softwareRenderer ? softwareViewport : desktopViewport });
   await context.route('**/original/assets/player.glb', route => route.abort('failed'));
   const faultPage = await context.newPage();
   faultPage.setDefaultTimeout(30000);
@@ -214,6 +231,7 @@ try {
   }
   throw error;
 } finally {
+  evidence.durationMs = Math.round(performance.now() - started);
   await writeFile(`${output}/results.json`, JSON.stringify(evidence, null, 2));
   await context?.close();
   await browser?.close();

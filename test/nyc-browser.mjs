@@ -5,7 +5,7 @@ import { launchBrowser, servePublic } from './browser-support.mjs';
 await mkdir('artifacts/nyc-browser',{recursive:true});
 const server=await servePublic(), browser=await launchBrowser();
 const evidence={startedAt:new Date().toISOString(),checks:[],errors:[]};
-const page=await browser.newPage({viewport:{width:1280,height:720}});
+const page=await browser.newPage({viewport:{width:640,height:360}});
 page.on('pageerror',error=>evidence.errors.push(error.message));
 page.on('console',message=>{if(message.type()==='error')evidence.errors.push(message.text());});
 page.on('response',response=>{if(response.status()>=400)evidence.errors.push(`HTTP ${response.status()} ${response.url()}`);});
@@ -19,7 +19,7 @@ try {
   await page.goto(`${server.url}original/?world=nyc`);
   await page.waitForFunction(()=>window.ugnCity?.ready || window.ugnCity?.error,null,{timeout:180000});
   assert.equal(await page.evaluate(()=>ugnCity.error),undefined);
-  if(await page.evaluate(()=>ugnCity.softwareRenderer)) await page.setViewportSize({width:640,height:360});
+  if(!await page.evaluate(()=>ugnCity.softwareRenderer)) await page.setViewportSize({width:1280,height:720});
   await page.waitForFunction(()=>ugnCity.metrics.renderedFrames>3,null,{timeout:120000});
   evidence.initial=await page.evaluate(()=>({mode:ugnCity.mode,world:ugnCity.world.snapshot(),coverage:ugnCity.world.coverage,gpu:ugnCity.gpuName,settings:ugnCity.settings}));
   assert.equal(evidence.initial.mode,'nyc');
@@ -87,7 +87,10 @@ try {
   await page.locator('#map').click(); await capture('five-borough-map');
   await page.locator('#settings-open').click();
   await page.getByText('Geographic inspector & coverage',{exact:true}).click();
-  assert(await page.locator('#geo-readout').textContent());
+  // The native details toggle dispatches asynchronously. Require its actual
+  // geographic output rather than reading the pre-toggle empty element.
+  await page.waitForFunction(()=>document.querySelector('#geo-readout')?.textContent.includes('EPSG:32618'),null,{timeout:30000});
+  assert.match(await page.locator('#geo-readout').textContent(),/^40\.\d{6}, -7[34]\.\d{6}\nElevation /);
   await capture('geographic-inspector');
   evidence.checks.push('night lighting, all-five-borough map and accessible geographic inspector');
   await page.locator('#settings-close').click();
