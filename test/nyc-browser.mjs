@@ -11,9 +11,16 @@ page.on('console',message=>{if(message.type()==='error')evidence.errors.push(mes
 page.on('response',response=>{if(response.status()>=400)evidence.errors.push(`HTTP ${response.status()} ${response.url()}`);});
 page.on('requestfailed',request=>evidence.errors.push(`${request.failure()?.errorText} ${request.url()}`));
 async function capture(name) {
-  await page.evaluate(()=>{ugnCity.captureFrame=true;});
+  const previous=await page.evaluate(()=>{const previous=ugnCity.captureFrame;ugnCity.captureFrame=true;return previous;});
   try { await page.screenshot({path:`artifacts/nyc-browser/${name}.png`,timeout:60000}); }
-  finally { await page.evaluate(()=>{ugnCity.captureFrame=false;}); }
+  finally { await page.evaluate(previous=>{ugnCity.captureFrame=previous;},previous); }
+}
+// Native motion/effect/frame measurements run live. Other assertions keep the
+// last completed frame instead of rendering during each test-driver round trip.
+async function withRunningFrames(action) {
+  await page.evaluate(()=>{ugnCity.captureFrame=false;});
+  try { return await action(); }
+  finally { await page.evaluate(()=>{ugnCity.captureFrame=true;}); }
 }
 try {
   await page.goto(`${server.url}original/?world=nyc`);
@@ -21,6 +28,7 @@ try {
   assert.equal(await page.evaluate(()=>ugnCity.error),undefined);
   if(!await page.evaluate(()=>ugnCity.softwareRenderer)) await page.setViewportSize({width:1280,height:720});
   await page.waitForFunction(()=>ugnCity.metrics.renderedFrames>3,null,{timeout:120000});
+  await page.evaluate(()=>{ugnCity.captureFrame=true;});
   evidence.initial=await page.evaluate(()=>({mode:ugnCity.mode,world:ugnCity.world.snapshot(),coverage:ugnCity.world.coverage,gpu:ugnCity.gpuName,settings:ugnCity.settings}));
   assert.equal(evidence.initial.mode,'nyc');
   evidence.checks.push('actual manifest, worker geometry, measured buildings and terrain loaded');
@@ -28,15 +36,15 @@ try {
   const carStart=await page.evaluate(()=>({...ugnCity.state.car}));
   await page.keyboard.press('e');assert.equal(await page.evaluate(()=>ugnCity.state.driving),true);
   await page.keyboard.down('w');
-  await page.waitForFunction(p=>Math.hypot(ugnCity.state.car.x-p.x,ugnCity.state.car.z-p.z)>1,carStart,{timeout:30000});
+  await withRunningFrames(()=>page.waitForFunction(p=>Math.hypot(ugnCity.state.car.x-p.x,ugnCity.state.car.z-p.z)>1,carStart,{timeout:30000}));
   await page.keyboard.up('w');await page.keyboard.down(' ');
-  await page.waitForFunction(()=>Math.abs(ugnCity.state.speed)<.5,null,{timeout:30000});
+  await withRunningFrames(()=>page.waitForFunction(()=>Math.abs(ugnCity.state.speed)<.5,null,{timeout:30000}));
   await page.keyboard.up(' ');await page.keyboard.press('e');
   assert.equal(await page.evaluate(()=>ugnCity.state.driving),false);
   evidence.checks.push('vehicle entry, actual source-road driving, braking and safe exit');
   const before=await page.evaluate(()=>({...ugnCity.state.player}));
   await page.keyboard.down('w');
-  await page.waitForFunction(p=>Math.hypot(ugnCity.state.player.x-p.x,ugnCity.state.player.z-p.z)>.6,before,{timeout:30000});
+  await withRunningFrames(()=>page.waitForFunction(p=>Math.hypot(ugnCity.state.player.x-p.x,ugnCity.state.player.z-p.z)>.6,before,{timeout:30000}));
   await page.keyboard.up('w');
   assert.equal(await page.evaluate(()=>ugnCity.world.blocked(ugnCity.state.player.x,ugnCity.state.player.z,.3)),false);
   evidence.checks.push('keyboard movement follows actual collision/terrain coverage');
@@ -63,7 +71,7 @@ try {
   });
   assert(distant,'Imported roads must provide a real coordinate across the rebase threshold.');
   assert((await page.evaluate(geo=>ugnCity.teleport(geo),distant)).ok);
-  await page.waitForFunction(()=>ugnCity.world.snapshot().rebases>0,null,{timeout:30000});
+  await withRunningFrames(()=>page.waitForFunction(()=>ugnCity.world.snapshot().rebases>0,null,{timeout:30000}));
   const rebaseCheck=await page.evaluate(()=>{
     const expected=ugnCity.world.toRender(ugnCity.state.player), actual=ugnCity.playerModel.position;
     return {error:Math.hypot(actual.x-expected.x,actual.z-expected.z),carError:Math.hypot(ugnCity.carModel.position.x-ugnCity.world.toRender(ugnCity.state.car).x,ugnCity.carModel.position.z-ugnCity.world.toRender(ugnCity.state.car).z),world:ugnCity.world.snapshot()};
@@ -75,16 +83,18 @@ try {
   evidence.checks.push('real road travel across floating-origin threshold preserves player/car geometry and residency budget');
   await page.evaluate(()=>{ugnCity.applySettings({preset:ugnCity.softwareRenderer?'low':'high',weather:'rain',weatherCycle:false,dayCycle:false,hour:18});ugnCity.atmosphere.clock.transitionTo('rain',0);ugnCity.atmosphere.clock.update(20);});
   const rendered=await page.evaluate(()=>ugnCity.metrics.renderedFrames);
-  await page.waitForFunction(n=>ugnCity.metrics.renderedFrames>n+2,rendered,{timeout:120000});
+  await withRunningFrames(()=>page.waitForFunction(n=>ugnCity.metrics.renderedFrames>n+2,rendered,{timeout:120000}));
   evidence.rain=await page.evaluate(()=>({weather:ugnCity.atmosphere.state,rain:ugnCity.atmosphere.rain.visible,puddle:ugnCity.atmosphere.puddle.visible,road:ugnCity.world.nearestRoad(ugnCity.state.player)?.name}));
   assert(evidence.rain.rain && evidence.rain.weather.wetness>.5);
   if(!await page.evaluate(()=>ugnCity.softwareRenderer))assert(evidence.rain.puddle,'High preset reflects the actual scene on an imported road.');
   await capture('rain');
   evidence.checks.push('dynamic rain, accumulated wetness, sky and scene reflection shaders render');
   await page.evaluate(()=>ugnCity.applySettings({hour:23}));
-  await page.waitForFunction(()=>ugnCity.atmosphere.state.night,null,{timeout:30000});
+  await withRunningFrames(()=>page.waitForFunction(()=>ugnCity.atmosphere.state.night,null,{timeout:30000}));
   await capture('night');
-  await page.locator('#map').click(); await capture('five-borough-map');
+  await page.locator('#map').click();
+  await withRunningFrames(()=>page.waitForFunction(()=>document.querySelector('#minimap').width>180));
+  await capture('five-borough-map');
   await page.locator('#settings-open').click();
   await page.getByText('Geographic inspector & coverage',{exact:true}).click();
   // The native details toggle dispatches asynchronously. Require its actual
@@ -99,11 +109,13 @@ try {
   // Software coverage verifies functioning frames; it is not a smooth-FPS claim.
   const warmCount=software?3:20,sampleCount=software?6:30;
   const warm=await page.evaluate(()=>ugnCity.metrics.renderedFrames);
-  await page.waitForFunction(({n,count})=>ugnCity.metrics.renderedFrames>n+count,{n:warm,count:warmCount},{timeout:120000});
+  await withRunningFrames(()=>page.waitForFunction(({n,count})=>ugnCity.metrics.renderedFrames>n+count,{n:warm,count:warmCount},{timeout:120000}));
   await page.evaluate(()=>{ugnCity.metrics.frames.length=0;});
-  const sampleStart=await page.evaluate(()=>({frames:ugnCity.metrics.renderedFrames,time:performance.now()}));
-  await page.waitForFunction(({n,count})=>ugnCity.metrics.renderedFrames>n+count,{n:sampleStart.frames,count:sampleCount},{timeout:180000});
-  evidence.performance=await page.evaluate(start=>({metrics:ugnCity.metrics,wallFps:(ugnCity.metrics.renderedFrames-start.frames)*1000/(performance.now()-start.time),world:ugnCity.world.snapshot(),memory:ugnCity.renderer.info.memory,viewport:{width:innerWidth,height:innerHeight},preset:ugnCity.settings.preset}),sampleStart);
+  evidence.performance=await withRunningFrames(async()=>{
+    const sampleStart=await page.evaluate(()=>({frames:ugnCity.metrics.renderedFrames,time:performance.now()}));
+    await page.waitForFunction(({n,count})=>ugnCity.metrics.renderedFrames>n+count,{n:sampleStart.frames,count:sampleCount},{timeout:180000});
+    return page.evaluate(start=>({metrics:ugnCity.metrics,wallFps:(ugnCity.metrics.renderedFrames-start.frames)*1000/(performance.now()-start.time),world:ugnCity.world.snapshot(),memory:ugnCity.renderer.info.memory,viewport:{width:innerWidth,height:innerHeight},preset:ugnCity.settings.preset}),sampleStart);
+  });
   assert(evidence.performance.wallFps<=66,'The configured60FPS cap must not over-render.');
   assert.deepEqual(evidence.errors,[]);
   evidence.status='passed';

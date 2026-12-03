@@ -26,19 +26,21 @@ function observe(page, logs) {
   });
 }
 
-async function withHeldFrame(page, action) {
-  const previous = await page.evaluate(() => {
+async function withCaptureState(page, held, action) {
+  const previous = await page.evaluate(held => {
     const host = document.querySelector('#world')?.contentWindow?.ugnCity;
     if (!host) return null;
-    const previous = host.captureFrame; host.captureFrame = true; return { value: previous };
-  });
+    const previous = host.captureFrame; host.captureFrame = held; return { value: previous };
+  }, held);
   try {
-    await page.evaluate(() => Promise.race([new Promise(resolve => requestAnimationFrame(resolve)), new Promise(resolve => setTimeout(resolve, 250))]));
+    if (held && previous && !previous.value) await page.evaluate(() => Promise.race([new Promise(resolve => requestAnimationFrame(resolve)), new Promise(resolve => setTimeout(resolve, 250))]));
     return await action();
   } finally {
     if (previous) await page.evaluate(previous => { document.querySelector('#world').contentWindow.ugnCity.captureFrame = previous.value; }, previous);
   }
 }
+const withHeldFrame = (page, action) => withCaptureState(page, true, action);
+const withRunningFrames = (page, action) => withCaptureState(page, false, action);
 const screenshot = (page, name) => withHeldFrame(page, () => page.screenshot({ path: `${output}/${name}.png` }));
 
 async function pad(page, changes) {
@@ -70,7 +72,12 @@ async function movementSample(page, modifier, sampleFrames) {
   });
   // The complete movement sample runs with the real simulation and rendering
   // active; only setup and readback are held to avoid incidental GPU frames.
-  await page.waitForFunction(({ frame, count }) => document.querySelector('#world').contentWindow.ugnCity.metrics.renderedFrames >= frame + count, { frame: before.frames, count: sampleFrames });
+  await withRunningFrames(page, () => page.waitForFunction(({ frame, count }) => {
+    const host = document.querySelector('#world').contentWindow.ugnCity;
+    const complete = host.metrics.renderedFrames >= frame + count;
+    if (complete && host.softwareRenderer) host.captureFrame = true;
+    return complete;
+  }, { frame: before.frames, count: sampleFrames }));
   const after = await withHeldFrame(page, async () => {
     await page.keyboard.up('w');
     if (modifier) await page.keyboard.up(modifier);
@@ -97,7 +104,14 @@ try {
   const primary = page.locator('a[href="./gameplay/"]').first();
   assert.equal(await primary.getAttribute('href'), './gameplay/');
   await primary.click();
-  await page.waitForFunction(() => globalThis.ugnGameplay?.ready, null, { timeout: 120000 });
+  await page.waitForFunction(() => {
+    const host = document.querySelector('#world')?.contentWindow?.ugnCity;
+    if (!globalThis.ugnGameplay?.ready || !host?.metrics.renderedFrames) return false;
+    // After the first real rendered frame, software rendering is held between
+    // functional samples instead of submitting another frame per remote call.
+    if (host.softwareRenderer) host.captureFrame = true;
+    return true;
+  }, null, { timeout: 120000 });
   evidence.renderer = await page.evaluate(() => {
     const world = document.querySelector('#world').contentWindow, host = world.ugnCity;
     return { embedded: host.embeddedGameplay, character: host.assets.character, vehicle: host.assets.vehicle, skinnedMeshes: host.assets.skinnedMeshes, animations: [...host.assets.animations], renderedFrames: host.metrics.renderedFrames, gpu: host.gpuName, softwareRenderer:host.softwareRenderer, sharedPad: navigator.getGamepads() === world.navigator.getGamepads() };
@@ -113,6 +127,7 @@ try {
       const {preset,weather,hour,fpsLimit}=ugnGameplay.adapter.rendererSettings();return {preset,weather,hour,fpsLimit};
     });
     assert.deepEqual(evidence.softwareFixture,{preset:'low',weather:'clear',hour:16,fpsLimit:30});
+    assert.equal(await page.evaluate(() => document.querySelector('#world').contentWindow.ugnCity.captureFrame), true);
   } else if (page.viewportSize().width !== desktopViewport.width) await page.setViewportSize(desktopViewport);
   evidence.viewport=page.viewportSize();
   await withHeldFrame(page, async () => {
@@ -122,27 +137,31 @@ try {
     await page.waitForFunction(() => !ugnGameplay.game.state.paused);
   });
   await pad(page, { buttons: { 3: 1 } });
-  await page.waitForFunction(() => document.querySelector('#world').contentWindow.ugnCity.state.driving);
-  await page.waitForTimeout(500);
+  await withRunningFrames(page, async () => {
+    await page.waitForFunction(() => document.querySelector('#world').contentWindow.ugnCity.state.driving);
+    await page.waitForTimeout(500);
+  });
   assert.equal((await hostState(page)).driving, true, 'Holding Y must enter once and remain seated.');
   await pad(page, { buttons: { 3: 0 } });
-  await page.waitForTimeout(150);
+  await withRunningFrames(page, () => page.waitForTimeout(150));
   const initialOrbit = (await hostState(page)).orbit;
   await pad(page, { axes: { 2: .6 } });
-  await page.waitForFunction(orbit => document.querySelector('#world').contentWindow.ugnCity.state.orbit < orbit - .15, initialOrbit);
+  await withRunningFrames(page, () => page.waitForFunction(orbit => document.querySelector('#world').contentWindow.ugnCity.state.orbit < orbit - .15, initialOrbit));
   const movingOrbit = (await hostState(page)).orbit;
-  await page.waitForFunction(orbit => document.querySelector('#world').contentWindow.ugnCity.state.orbit < orbit - .15, movingOrbit);
+  await withRunningFrames(page, () => page.waitForFunction(orbit => document.querySelector('#world').contentWindow.ugnCity.state.orbit < orbit - .15, movingOrbit));
   await pad(page, { axes: { 2: 0 }, buttons: { 7: .4 } });
-  await page.waitForFunction(() => document.querySelector('#world').contentWindow.ugnCity.state.speed > .5);
+  await withRunningFrames(page, () => page.waitForFunction(() => document.querySelector('#world').contentWindow.ugnCity.state.speed > .5));
   await screenshot(page, 'analog-driving');
   await pad(page, { buttons: { 7: 0, 0: 1 } });
-  await page.waitForFunction(() => Math.abs(document.querySelector('#world').contentWindow.ugnCity.state.speed) < .3);
+  await withRunningFrames(page, () => page.waitForFunction(() => Math.abs(document.querySelector('#world').contentWindow.ugnCity.state.speed) < .3));
   await pad(page, { buttons: { 0: 0, 3: 1 } });
-  await page.waitForFunction(() => !document.querySelector('#world').contentWindow.ugnCity.state.driving);
-  await page.waitForTimeout(500);
+  await withRunningFrames(page, async () => {
+    await page.waitForFunction(() => !document.querySelector('#world').contentWindow.ugnCity.state.driving);
+    await page.waitForTimeout(500);
+  });
   assert.equal((await hostState(page)).driving, false, 'Holding Y must exit once and remain on foot.');
   await pad(page, { buttons: { 3: 0 } });
-  await page.waitForTimeout(150);
+  await withRunningFrames(page, () => page.waitForTimeout(150));
   evidence.checks.push('held Y enters/exits once, sustained analog camera, fractional trigger acceleration and braking');
 
   await withHeldFrame(page, async () => {
@@ -172,10 +191,12 @@ try {
       return state.paused && settings.preset === 'low' && settings.weather === 'rain' && settings.hour === 7 && settings.firstPerson && settings.fpsLimit === 30;
     });
   });
-  assert.equal(await page.evaluate(() => document.querySelector('#world').contentWindow.ugnCity.captureFrame), false, 'Pause verification must run without a test render/simulation hold.');
-  const pausedBefore = await page.evaluate(() => ({ seconds: ugnGameplay.game.state.statistics.playSeconds, business: structuredClone(ugnGameplay.game.state.businesses), native: { ...document.querySelector('#world').contentWindow.ugnCity.state.player }, traffic: document.querySelector('#world').contentWindow.ugnCity.traffic.map(({ x, z }) => ({ x, z })) }));
-  await page.waitForTimeout(450);
-  assert.deepEqual(await page.evaluate(() => ({ seconds: ugnGameplay.game.state.statistics.playSeconds, business: structuredClone(ugnGameplay.game.state.businesses), native: { ...document.querySelector('#world').contentWindow.ugnCity.state.player }, traffic: document.querySelector('#world').contentWindow.ugnCity.traffic.map(({ x, z }) => ({ x, z })) })), pausedBefore);
+  await withRunningFrames(page, async () => {
+    assert.equal(await page.evaluate(() => document.querySelector('#world').contentWindow.ugnCity.captureFrame), false, 'Pause verification must run without a test render/simulation hold.');
+    const pausedBefore = await page.evaluate(() => ({ seconds: ugnGameplay.game.state.statistics.playSeconds, business: structuredClone(ugnGameplay.game.state.businesses), native: { ...document.querySelector('#world').contentWindow.ugnCity.state.player }, traffic: document.querySelector('#world').contentWindow.ugnCity.traffic.map(({ x, z }) => ({ x, z })) }));
+    await page.waitForTimeout(450);
+    assert.deepEqual(await page.evaluate(() => ({ seconds: ugnGameplay.game.state.statistics.playSeconds, business: structuredClone(ugnGameplay.game.state.businesses), native: { ...document.querySelector('#world').contentWindow.ugnCity.state.player }, traffic: document.querySelector('#world').contentWindow.ugnCity.traffic.map(({ x, z }) => ({ x, z })) })), pausedBefore);
+  });
   evidence.checks.push('pause freezes native population and gameplay timers while supported settings apply');
   await withHeldFrame(page, async () => {
     await screenshot(page, 'paused-settings');
@@ -194,10 +215,12 @@ try {
     assert.equal(evidence.restore.saved, false);
     assert.equal(evidence.restore.legacy, sentinel);
   });
-  await page.waitForFunction(frame => {
+  await withRunningFrames(page, () => page.waitForFunction(frame => {
     const host = document.querySelector('#world').contentWindow.ugnCity;
-    return host.metrics.renderedFrames > frame && host.camera.position.length() < 20;
-  }, evidence.restore.frames);
+    const complete = host.metrics.renderedFrames > frame && host.camera.position.length() < 20;
+    if (complete && host.softwareRenderer) host.captureFrame = true;
+    return complete;
+  }, evidence.restore.frames));
   evidence.checks.push('native restore resets vertical velocity/camera, rejects collision, and preserves the original save namespace');
   assert.deepEqual(evidence.normalLogs, []);
   await context.close(); context = null;
