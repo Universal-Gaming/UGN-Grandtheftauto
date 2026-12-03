@@ -85,9 +85,11 @@ try {
   await page.waitForFunction(() => globalThis.ugnGameplay?.ready, null, { timeout: 120000 });
   evidence.renderer = await page.evaluate(() => {
     const world = document.querySelector('#world').contentWindow, host = world.ugnCity;
-    return { embedded: host.embeddedGameplay, character: host.assets.character, vehicle: host.assets.vehicle, skinnedMeshes: host.assets.skinnedMeshes, animations: [...host.assets.animations], renderedFrames: host.metrics.renderedFrames, gpu: host.gpuName, sharedPad: navigator.getGamepads() === world.navigator.getGamepads() };
+    return { embedded: host.embeddedGameplay, character: host.assets.character, vehicle: host.assets.vehicle, skinnedMeshes: host.assets.skinnedMeshes, animations: [...host.assets.animations], renderedFrames: host.metrics.renderedFrames, gpu: host.gpuName, softwareRenderer:host.softwareRenderer, sharedPad: navigator.getGamepads() === world.navigator.getGamepads() };
   });
   assert(evidence.renderer.embedded && evidence.renderer.character && evidence.renderer.vehicle && evidence.renderer.skinnedMeshes > 0 && evidence.renderer.animations.length > 0 && evidence.renderer.renderedFrames > 0 && evidence.renderer.sharedPad);
+  if(evidence.renderer.softwareRenderer)await page.setViewportSize({width:800,height:450});
+  evidence.viewport=page.viewportSize();
   await screenshot(page, 'main-menu');
   evidence.checks.push('public primary link, actual rig and embedded renderer with shared gamepad');
 
