@@ -46,6 +46,12 @@ protection remains. One real reload verifies saved progression, preferences and
 rebound input together; the redundant second scene startup was removed. Native
 software-only movement sampling retains all 12 rendered frames with a 90-second
 operation deadline; hardware retains its 30-second deadline.
+The mobile Phone check uses measured coordinates and native CDP touch events
+while holding renderer submission through the input acknowledgement, matching
+the software-GPU fixture used by Original City. Both the full hardware gameplay
+suite and an isolated forced-SwiftShader mobile check passed: Banking and all
+eight apps appeared, both simulations paused, and browser/asset errors were zero.
+The touch, visibility and movement assertions remain in the release gate.
 
 Reproduce with `npm ci` when dependencies are missing, `npm run check`,
 `npm run build`, and `npm run test:original`. The original regression command
