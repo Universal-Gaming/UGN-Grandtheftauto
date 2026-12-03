@@ -1,0 +1,41 @@
+name: Original City Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx playwright-core install --with-deps chromium
+      - run: node test/original.mjs
+      - run: |
+          mkdir -p public/original
+          cp web/original/index.html web/original/city.mjs web/original/render.mjs public/original/
+          cp LICENSE public/LICENSE
+          cp web/menu.html public/menu.html
+          sed -i 's@<a href="./index.html">Classic GTA IV compatibility</a>@<p>Classic compatibility is available in the local repository only.</p>@' public/menu.html
+          cp public/menu.html public/index.html
+          test ! -e public/assets
+          test ! -e public/data
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+      - uses: actions/deploy-pages@v4
+        id: deploy
