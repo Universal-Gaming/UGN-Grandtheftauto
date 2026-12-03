@@ -28,15 +28,16 @@ async function ready(page) {
   await page.waitForLoadState('networkidle');
 }
 
-async function screenshot(page, name) {
+async function withHeldFrame(page, action) {
   await page.evaluate(async () => {
     if (!window.ugnCity?.ready) return;
     ugnCity.captureFrame = true;
     await Promise.race([new Promise(resolve => requestAnimationFrame(resolve)), new Promise(resolve => setTimeout(resolve, 250))]);
   });
-  try { return await page.screenshot({ path: `artifacts/original/${name}.png`, timeout: 60000 }); }
+  try { return await action(); }
   finally { await page.evaluate(() => { if (window.ugnCity) ugnCity.captureFrame = false; }).catch(() => {}); }
 }
+const screenshot = (page, name) => withHeldFrame(page, () => page.screenshot({ path: `artifacts/original/${name}.png`, timeout: 60000 }));
 const position = page => page.evaluate(() => ({ x: ugnCity.state.player.x, z: ugnCity.state.player.z }));
 
 try {
@@ -48,6 +49,9 @@ try {
   await screenshot(page, 'menu');
   await page.locator('a[href="./original/"]').first().click();
   await ready(page);
+  const gameplayViewport = await page.evaluate(() => ugnCity.softwareRenderer) ? { width: 800, height: 450 } : { width: 1280, height: 720 };
+  await page.setViewportSize(gameplayViewport);
+  evidence.gameplayViewport = gameplayViewport;
   evidence.checks.push('public menu and GitHub Pages subpath load');
 
   evidence.assets = await page.evaluate(() => {
@@ -83,9 +87,18 @@ try {
   evidence.checks.push('walking and skeletal animation');
 
   const orbitBefore = await page.evaluate(() => ugnCity.state.orbit);
-  await page.mouse.move(850, 330); await page.mouse.down(); await page.mouse.move(980, 355, { steps: 8 }); await page.mouse.up();
+  await page.mouse.move(gameplayViewport.width * .65, gameplayViewport.height * .46);
+  await page.mouse.down();
+  await page.mouse.move(gameplayViewport.width * .77, gameplayViewport.height * .5, { steps: 8 });
+  await page.mouse.up();
   assert.notEqual(await page.evaluate(() => ugnCity.state.orbit), orbitBefore, 'Dragging must orbit the camera.');
   evidence.checks.push('mouse orbit camera');
+
+  // Walking can cover extra distance while software rendering warms up.
+  // Give vehicle interaction its own nearby starting position, then use E.
+  await page.evaluate(() => {
+    Object.assign(ugnCity.state.player, { x: ugnCity.state.car.x - 2, z: ugnCity.state.car.z, y: 0, vy: 0 });
+  });
 
   await page.keyboard.press('e');
   await page.waitForFunction(() => ugnCity.state.driving === true);
@@ -126,8 +139,10 @@ try {
 
   // The fixed pause button requires no scrolling; actual coordinate input
   // avoids headless-shell scroll-into-view waiting on software GPU frames.
-  const pauseButton = await page.getByRole('button', { name: 'Open settings', exact: true }).boundingBox();
-  await page.mouse.click(pauseButton.x + pauseButton.width / 2, pauseButton.y + pauseButton.height / 2);
+  await withHeldFrame(page, async () => {
+    const pauseButton = await page.getByRole('button', { name: 'Open settings', exact: true }).boundingBox();
+    await page.mouse.click(pauseButton.x + pauseButton.width / 2, pauseButton.y + pauseButton.height / 2);
+  });
   await page.locator('#settings').waitFor({ state: 'visible' });
   await page.getByLabel('Graphics preset').selectOption('low');
   assert.equal(await page.evaluate(() => ugnCity.settings.preset), 'low');
@@ -143,7 +158,7 @@ try {
     await page.waitForFunction(before => ugnCity.metrics.renderedFrames > before, before);
   }
   await page.getByLabel('Graphics preset').selectOption('medium');
-  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.setViewportSize(gameplayViewport);
   await page.getByLabel('Weather', { exact: true }).selectOption('rain');
   assert.equal(await page.evaluate(() => ugnCity.settings.weather), 'rain');
   await page.getByRole('button', { name: 'Resume game', exact: true }).click();
@@ -178,19 +193,26 @@ try {
     Object.defineProperty(navigator, 'getGamepads', { configurable: true, value: () => [window.testPad] });
   });
   await mobile.waitForFunction(before => Math.hypot(ugnCity.state.player.x - before.x, ugnCity.state.player.z - before.z) > .3, controllerStart);
-  await mobile.evaluate(() => { window.testPad.axes[1] = 0; });
+  const stoppedControllerFrame = await mobile.evaluate(() => { window.testPad.axes[1] = 0; return ugnCity.metrics.renderedFrames; });
+  await mobile.waitForFunction(frame => ugnCity.metrics.renderedFrames > frame + 1, stoppedControllerFrame);
   evidence.checks.push('emulated gamepad movement');
-  const movement = mobile.getByRole('button', { name: 'Move forward', exact: true });
-  const bounds = await movement.boundingBox(), touchStart = await position(mobile);
+  const touchPoints = await withHeldFrame(mobile, () => mobile.evaluate(() => {
+    const center = selector => { const r = document.querySelector(selector).getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; };
+    return { forward: center('[data-key="w"]'), interact: center('[data-key="e"]') };
+  }));
+  const touchStart = await position(mobile);
   const touchSession = await mobile.context().newCDPSession(mobile);
-  await touchSession.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: bounds.x + bounds.width / 2, y: bounds.y + bounds.height / 2 }] });
+  await touchSession.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [touchPoints.forward] });
   await mobile.waitForFunction(before => Math.hypot(ugnCity.state.player.x - before.x, ugnCity.state.player.z - before.z) > .25, touchStart);
   await touchSession.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-  await touchSession.detach();
   evidence.checks.push('held touch movement');
-  const interact = mobile.getByRole('button', { name: 'Enter or exit vehicle', exact: true });
-  await interact.tap(); await mobile.waitForFunction(() => ugnCity.state.driving === true);
-  await interact.tap(); await mobile.waitForFunction(() => ugnCity.state.driving === false);
+  const tapInteract = async () => {
+    await touchSession.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [touchPoints.interact] });
+    await touchSession.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  };
+  await tapInteract(); await mobile.waitForFunction(() => ugnCity.state.driving === true);
+  await tapInteract(); await mobile.waitForFunction(() => ugnCity.state.driving === false);
+  await touchSession.detach();
   await screenshot(mobile, 'mobile');
   evidence.checks.push('touchscreen vehicle interaction and mobile layout');
   await mobile.close();
