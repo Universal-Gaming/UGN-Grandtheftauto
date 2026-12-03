@@ -1,0 +1,4956 @@
+{
+  "schema_version": "1.0.0",
+  "universe": "UGN: Ironhaven",
+  "currency": "USD",
+  "price_unit": "cents",
+  "notes": [
+    "All prices and monthly income estimates are design targets, not simulated results.",
+    "Nearby business references are not ownership claims. Unassigned ownership and coordinates require integration.",
+    "Starter rental available after arrival; Pike Garage transfer requires consent and mission completion.",
+    "Rental income requires vacancy; business income requires operation."
+  ],
+  "properties": [
+    {
+      "id": "capital-lofts",
+      "name": "Capital Lofts",
+      "type": "apartment",
+      "borough": "Crown Island",
+      "district": "Capital Square",
+      "coordinates": null,
+      "purchase_price_cents": 18000000,
+      "monthly_rent_cents": 180000,
+      "garage_capacity": 1,
+      "interior_description": "Compact living room, fitted kitchen and bedroom; Capital Square exterior context.",
+      "amenities": [
+        "bed",
+        "wardrobe",
+        "save terminal",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "furniture",
+          "price_cents": 180000
+        },
+        {
+          "name": "lighting",
+          "price_cents": 180000
+        },
+        {
+          "name": "storage",
+          "price_cents": 180000
+        }
+      ],
+      "income_potential": {
+        "mode": "rental",
+        "estimated_monthly_gross_cents": 180000,
+        "estimated_monthly_operating_cost_cents": 54000,
+        "requires_active_operation": false,
+        "requires_vacant_unit": true
+      },
+      "unlock": {
+        "mission_id": "m030",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "bun-borough",
+      "nearby_business_location_id": "bun-borough-capital-square",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "meridian-sky-residence",
+      "name": "Meridian Sky Residence",
+      "type": "penthouse",
+      "borough": "Crown Island",
+      "district": "Meridian Heights",
+      "coordinates": null,
+      "purchase_price_cents": 120000000,
+      "monthly_rent_cents": 850000,
+      "garage_capacity": 4,
+      "interior_description": "Elevated open-plan living space with skyline windows; Meridian Heights exterior context.",
+      "amenities": [
+        "save terminal",
+        "wardrobe",
+        "terrace",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "interior finishes",
+          "price_cents": 1200000
+        },
+        {
+          "name": "lighting",
+          "price_cents": 1200000
+        },
+        {
+          "name": "security",
+          "price_cents": 1200000
+        }
+      ],
+      "income_potential": {
+        "mode": "rental",
+        "estimated_monthly_gross_cents": 850000,
+        "estimated_monthly_operating_cost_cents": 255000,
+        "requires_active_operation": false,
+        "requires_vacant_unit": true
+      },
+      "unlock": {
+        "mission_id": "m100",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "trackside-subs",
+      "nearby_business_location_id": "trackside-subs-meridian-heights",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "neon-court-studio",
+      "name": "Neon Court Studio",
+      "type": "apartment",
+      "borough": "Crown Island",
+      "district": "Neon Quarter",
+      "coordinates": null,
+      "purchase_price_cents": 9500000,
+      "monthly_rent_cents": 110000,
+      "garage_capacity": 0,
+      "interior_description": "Compact living room, fitted kitchen and bedroom; Neon Quarter exterior context.",
+      "amenities": [
+        "bed",
+        "wardrobe",
+        "save terminal"
+      ],
+      "upgrades": [
+        {
+          "name": "furniture",
+          "price_cents": 95000
+        },
+        {
+          "name": "lighting",
+          "price_cents": 95000
+        },
+        {
+          "name": "storage",
+          "price_cents": 95000
+        }
+      ],
+      "income_potential": {
+        "mode": "rental",
+        "estimated_monthly_gross_cents": 110000,
+        "estimated_monthly_operating_cost_cents": 33000,
+        "requires_active_operation": false,
+        "requires_vacant_unit": true
+      },
+      "unlock": {
+        "mission_id": "m010",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "ironweave",
+      "nearby_business_location_id": "ironweave-neon-quarter",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "exchange-executive-suite",
+      "name": "Exchange Executive Suite",
+      "type": "apartment",
+      "borough": "Crown Island",
+      "district": "Exchange District",
+      "coordinates": null,
+      "purchase_price_cents": 32000000,
+      "monthly_rent_cents": 260000,
+      "garage_capacity": 2,
+      "interior_description": "Compact living room, fitted kitchen and bedroom; Exchange District exterior context.",
+      "amenities": [
+        "bed",
+        "wardrobe",
+        "save terminal",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "furniture",
+          "price_cents": 320000
+        },
+        {
+          "name": "lighting",
+          "price_cents": 320000
+        },
+        {
+          "name": "storage",
+          "price_cents": 320000
+        }
+      ],
+      "income_potential": {
+        "mode": "rental",
+        "estimated_monthly_gross_cents": 260000,
+        "estimated_monthly_operating_cost_cents": 78000,
+        "requires_active_operation": false,
+        "requires_vacant_unit": true
+      },
+      "unlock": {
+        "mission_id": "m060",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "suncrest-fuel",
+      "nearby_business_location_id": "suncrest-fuel-exchange-district",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "harbor-glass-house",
+      "name": "Harbor Glass House",
+      "type": "house",
+      "borough": "Crown Island",
+      "district": "Harbor Point",
+      "coordinates": null,
+      "purchase_price_cents": 55000000,
+      "monthly_rent_cents": 420000,
+      "garage_capacity": 3,
+      "interior_description": "Separate kitchen, living room and private bedrooms; Harbor Point exterior context.",
+      "amenities": [
+        "bed",
+        "wardrobe",
+        "save terminal",
+        "garden",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "furniture",
+          "price_cents": 550000
+        },
+        {
+          "name": "garden",
+          "price_cents": 550000
+        },
+        {
+          "name": "security",
+          "price_cents": 550000
+        }
+      ],
+      "income_potential": {
+        "mode": "rental",
+        "estimated_monthly_gross_cents": 420000,
+        "estimated_monthly_operating_cost_cents": 126000,
+        "requires_active_operation": false,
+        "requires_vacant_unit": true
+      },
+      "unlock": {
+        "mission_id": "m060",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "morning-stack",
+      "nearby_business_location_id": "morning-stack-harbor-point",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "royal-garden-estate",
+      "name": "Royal Garden Estate",
+      "type": "mansion",
+      "borough": "Crown Island",
+      "district": "Royal Park",
+      "coordinates": null,
+      "purchase_price_cents": 180000000,
+      "monthly_rent_cents": 1200000,
+      "garage_capacity": 6,
+      "interior_description": "Grand foyer, multiple suites and private entertaining rooms; Royal Park exterior context.",
+      "amenities": [
+        "save terminal",
+        "wardrobe",
+        "garden",
+        "lounge",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "interior finishes",
+          "price_cents": 1800000
+        },
+        {
+          "name": "security",
+          "price_cents": 1800000
+        },
+        {
+          "name": "landscaping",
+          "price_cents": 1800000
+        }
+      ],
+      "income_potential": {
+        "mode": "rental",
+        "estimated_monthly_gross_cents": 1200000,
+        "estimated_monthly_operating_cost_cents": 360000,
+        "requires_active_operation": false,
+        "requires_vacant_unit": true
+      },
+      "unlock": {
+        "mission_id": "m100",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "nordnest",
+      "nearby_business_location_id": "nordnest-royal-park",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "capital-motor-vault",
+      "name": "Capital Motor Vault",
+      "type": "garage",
+      "borough": "Crown Island",
+      "district": "Capital Square",
+      "coordinates": null,
+      "purchase_price_cents": 8500000,
+      "monthly_rent_cents": 65000,
+      "garage_capacity": 8,
+      "interior_description": "Marked parking bays with durable concrete floor; Capital Square exterior context.",
+      "amenities": [
+        "vehicle storage",
+        "lighting"
+      ],
+      "upgrades": [
+        {
+          "name": "security",
+          "price_cents": 85000
+        },
+        {
+          "name": "lighting",
+          "price_cents": 85000
+        },
+        {
+          "name": "storage racks",
+          "price_cents": 85000
+        }
+      ],
+      "income_potential": {
+        "mode": "none",
+        "estimated_monthly_gross_cents": 0,
+        "estimated_monthly_operating_cost_cents": 0,
+        "requires_active_operation": false,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m010",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "sixth-mile-inn",
+      "nearby_business_location_id": "sixth-mile-inn-capital-square",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "meridian-underground",
+      "name": "Meridian Underground",
+      "type": "garage",
+      "borough": "Crown Island",
+      "district": "Meridian Heights",
+      "coordinates": null,
+      "purchase_price_cents": 14000000,
+      "monthly_rent_cents": 95000,
+      "garage_capacity": 12,
+      "interior_description": "Marked parking bays with durable concrete floor; Meridian Heights exterior context.",
+      "amenities": [
+        "vehicle storage",
+        "lighting"
+      ],
+      "upgrades": [
+        {
+          "name": "security",
+          "price_cents": 140000
+        },
+        {
+          "name": "lighting",
+          "price_cents": 140000
+        },
+        {
+          "name": "storage racks",
+          "price_cents": 140000
+        }
+      ],
+      "income_potential": {
+        "mode": "none",
+        "estimated_monthly_gross_cents": 0,
+        "estimated_monthly_operating_cost_cents": 0,
+        "requires_active_operation": false,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m030",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "orbit-gym",
+      "nearby_business_location_id": "orbit-gym-meridian-heights",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "neon-backroom",
+      "name": "Neon Backroom",
+      "type": "safehouse",
+      "borough": "Crown Island",
+      "district": "Neon Quarter",
+      "coordinates": null,
+      "purchase_price_cents": 6500000,
+      "monthly_rent_cents": 75000,
+      "garage_capacity": 1,
+      "interior_description": "Discreet furnished room with secure entry; Neon Quarter exterior context.",
+      "amenities": [
+        "bed",
+        "save terminal",
+        "storage",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "locks",
+          "price_cents": 65000
+        },
+        {
+          "name": "storage",
+          "price_cents": 65000
+        },
+        {
+          "name": "furnishings",
+          "price_cents": 65000
+        }
+      ],
+      "income_potential": {
+        "mode": "none",
+        "estimated_monthly_gross_cents": 0,
+        "estimated_monthly_operating_cost_cents": 0,
+        "requires_active_operation": false,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m010",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "harbor-bean",
+      "nearby_business_location_id": "harbor-bean-neon-quarter",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "exchange-ledger-offices",
+      "name": "Exchange Ledger Offices",
+      "type": "office",
+      "borough": "Crown Island",
+      "district": "Exchange District",
+      "coordinates": null,
+      "purchase_price_cents": 42000000,
+      "monthly_rent_cents": 350000,
+      "garage_capacity": 3,
+      "interior_description": "Reception, desks and meeting room; Exchange District exterior context.",
+      "amenities": [
+        "management terminal",
+        "records storage",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "workstations",
+          "price_cents": 420000
+        },
+        {
+          "name": "furnishings",
+          "price_cents": 420000
+        },
+        {
+          "name": "security",
+          "price_cents": 420000
+        }
+      ],
+      "income_potential": {
+        "mode": "business",
+        "estimated_monthly_gross_cents": 350000,
+        "estimated_monthly_operating_cost_cents": 105000,
+        "requires_active_operation": true,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m060",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "suncrest-fuel",
+      "nearby_business_location_id": "suncrest-fuel-exchange-district",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "harbor-view-flats",
+      "name": "Harbor View Flats",
+      "type": "apartment",
+      "borough": "Crown Island",
+      "district": "Harbor Point",
+      "coordinates": null,
+      "purchase_price_cents": 21000000,
+      "monthly_rent_cents": 190000,
+      "garage_capacity": 1,
+      "interior_description": "Compact living room, fitted kitchen and bedroom; Harbor Point exterior context.",
+      "amenities": [
+        "bed",
+        "wardrobe",
+        "save terminal",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "furniture",
+          "price_cents": 210000
+        },
+        {
+          "name": "lighting",
+          "price_cents": 210000
+        },
+        {
+          "name": "storage",
+          "price_cents": 210000
+        }
+      ],
+      "income_potential": {
+        "mode": "rental",
+        "estimated_monthly_gross_cents": 190000,
+        "estimated_monthly_operating_cost_cents": 57000,
+        "requires_active_operation": false,
+        "requires_vacant_unit": true
+      },
+      "unlock": {
+        "mission_id": "m030",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "morning-stack",
+      "nearby_business_location_id": "morning-stack-harbor-point",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "royal-mews",
+      "name": "Royal Mews",
+      "type": "house",
+      "borough": "Crown Island",
+      "district": "Royal Park",
+      "coordinates": null,
+      "purchase_price_cents": 48000000,
+      "monthly_rent_cents": 320000,
+      "garage_capacity": 2,
+      "interior_description": "Separate kitchen, living room and private bedrooms; Royal Park exterior context.",
+      "amenities": [
+        "bed",
+        "wardrobe",
+        "save terminal",
+        "garden",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "furniture",
+          "price_cents": 480000
+        },
+        {
+          "name": "garden",
+          "price_cents": 480000
+        },
+        {
+          "name": "security",
+          "price_cents": 480000
+        }
+      ],
+      "income_potential": {
+        "mode": "rental",
+        "estimated_monthly_gross_cents": 320000,
+        "estimated_monthly_operating_cost_cents": 96000,
+        "requires_active_operation": false,
+        "requires_vacant_unit": true
+      },
+      "unlock": {
+        "mission_id": "m060",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "nordnest",
+      "nearby_business_location_id": "nordnest-royal-park",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "capital-corner-retail",
+      "name": "Capital Corner Retail",
+      "type": "retail",
+      "borough": "Crown Island",
+      "district": "Capital Square",
+      "coordinates": null,
+      "purchase_price_cents": 23000000,
+      "monthly_rent_cents": 210000,
+      "garage_capacity": 1,
+      "interior_description": "Sales floor, counter and stockroom; Capital Square exterior context.",
+      "amenities": [
+        "checkout",
+        "inventory storage",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "shelving",
+          "price_cents": 230000
+        },
+        {
+          "name": "signage",
+          "price_cents": 230000
+        },
+        {
+          "name": "security",
+          "price_cents": 230000
+        }
+      ],
+      "income_potential": {
+        "mode": "business",
+        "estimated_monthly_gross_cents": 210000,
+        "estimated_monthly_operating_cost_cents": 63000,
+        "requires_active_operation": true,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m030",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "crownstay",
+      "nearby_business_location_id": "crownstay-capital-square",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "meridian-terrace",
+      "name": "Meridian Terrace",
+      "type": "penthouse",
+      "borough": "Crown Island",
+      "district": "Meridian Heights",
+      "coordinates": null,
+      "purchase_price_cents": 89000000,
+      "monthly_rent_cents": 620000,
+      "garage_capacity": 3,
+      "interior_description": "Elevated open-plan living space with skyline windows; Meridian Heights exterior context.",
+      "amenities": [
+        "save terminal",
+        "wardrobe",
+        "terrace",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "interior finishes",
+          "price_cents": 890000
+        },
+        {
+          "name": "lighting",
+          "price_cents": 890000
+        },
+        {
+          "name": "security",
+          "price_cents": 890000
+        }
+      ],
+      "income_potential": {
+        "mode": "rental",
+        "estimated_monthly_gross_cents": 620000,
+        "estimated_monthly_operating_cost_cents": 186000,
+        "requires_active_operation": false,
+        "requires_vacant_unit": true
+      },
+      "unlock": {
+        "mission_id": "m100",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "metro-pulse",
+      "nearby_business_location_id": "metro-pulse-meridian-heights",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "neon-lantern-club",
+      "name": "Neon Lantern Club",
+      "type": "nightclub",
+      "borough": "Crown Island",
+      "district": "Neon Quarter",
+      "coordinates": null,
+      "purchase_price_cents": 39000000,
+      "monthly_rent_cents": 330000,
+      "garage_capacity": 2,
+      "interior_description": "Sound-treated dance floor, bar and backstage room; Neon Quarter exterior context.",
+      "amenities": [
+        "event space",
+        "management terminal",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "sound system",
+          "price_cents": 390000
+        },
+        {
+          "name": "lighting",
+          "price_cents": 390000
+        },
+        {
+          "name": "furnishings",
+          "price_cents": 390000
+        }
+      ],
+      "income_potential": {
+        "mode": "business",
+        "estimated_monthly_gross_cents": 330000,
+        "estimated_monthly_operating_cost_cents": 99000,
+        "requires_active_operation": true,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m060",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "bayou-crunch",
+      "nearby_business_location_id": "bayou-crunch-neon-quarter",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "exchange-parking-deck",
+      "name": "Exchange Parking Deck",
+      "type": "garage",
+      "borough": "Crown Island",
+      "district": "Exchange District",
+      "coordinates": null,
+      "purchase_price_cents": 28000000,
+      "monthly_rent_cents": 240000,
+      "garage_capacity": 20,
+      "interior_description": "Marked parking bays with durable concrete floor; Exchange District exterior context.",
+      "amenities": [
+        "vehicle storage",
+        "lighting"
+      ],
+      "upgrades": [
+        {
+          "name": "security",
+          "price_cents": 280000
+        },
+        {
+          "name": "lighting",
+          "price_cents": 280000
+        },
+        {
+          "name": "storage racks",
+          "price_cents": 280000
+        }
+      ],
+      "income_potential": {
+        "mode": "none",
+        "estimated_monthly_gross_cents": 0,
+        "estimated_monthly_operating_cost_cents": 0,
+        "requires_active_operation": false,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m030",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "suncrest-fuel",
+      "nearby_business_location_id": "suncrest-fuel-exchange-district",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "harbor-service-bay",
+      "name": "Harbor Service Bay",
+      "type": "repair_shop",
+      "borough": "Crown Island",
+      "district": "Harbor Point",
+      "coordinates": null,
+      "purchase_price_cents": 16000000,
+      "monthly_rent_cents": 150000,
+      "garage_capacity": 4,
+      "interior_description": "Service bays, tool benches and customer counter; Harbor Point exterior context.",
+      "amenities": [
+        "vehicle repair",
+        "parts storage",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "lifts",
+          "price_cents": 160000
+        },
+        {
+          "name": "diagnostics",
+          "price_cents": 160000
+        },
+        {
+          "name": "tools",
+          "price_cents": 160000
+        }
+      ],
+      "income_potential": {
+        "mode": "business",
+        "estimated_monthly_gross_cents": 150000,
+        "estimated_monthly_operating_cost_cents": 45000,
+        "requires_active_operation": true,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m030",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "morning-stack",
+      "nearby_business_location_id": "morning-stack-harbor-point",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "royal-conservatory",
+      "name": "Royal Conservatory",
+      "type": "mansion",
+      "borough": "Crown Island",
+      "district": "Royal Park",
+      "coordinates": null,
+      "purchase_price_cents": 240000000,
+      "monthly_rent_cents": 1500000,
+      "garage_capacity": 8,
+      "interior_description": "Grand foyer, multiple suites and private entertaining rooms; Royal Park exterior context.",
+      "amenities": [
+        "save terminal",
+        "wardrobe",
+        "garden",
+        "lounge",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "interior finishes",
+          "price_cents": 2400000
+        },
+        {
+          "name": "security",
+          "price_cents": 2400000
+        },
+        {
+          "name": "landscaping",
+          "price_cents": 2400000
+        }
+      ],
+      "income_potential": {
+        "mode": "rental",
+        "estimated_monthly_gross_cents": 1500000,
+        "estimated_monthly_operating_cost_cents": 450000,
+        "requires_active_operation": false,
+        "requires_vacant_unit": true
+      },
+      "unlock": {
+        "mission_id": "m100",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "nordnest",
+      "nearby_business_location_id": "nordnest-royal-park",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "capital-quiet-room",
+      "name": "Capital Quiet Room",
+      "type": "safehouse",
+      "borough": "Crown Island",
+      "district": "Capital Square",
+      "coordinates": null,
+      "purchase_price_cents": 10500000,
+      "monthly_rent_cents": 100000,
+      "garage_capacity": 1,
+      "interior_description": "Discreet furnished room with secure entry; Capital Square exterior context.",
+      "amenities": [
+        "bed",
+        "save terminal",
+        "storage",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "locks",
+          "price_cents": 105000
+        },
+        {
+          "name": "storage",
+          "price_cents": 105000
+        },
+        {
+          "name": "furnishings",
+          "price_cents": 105000
+        }
+      ],
+      "income_potential": {
+        "mode": "none",
+        "estimated_monthly_gross_cents": 0,
+        "estimated_monthly_operating_cost_cents": 0,
+        "requires_active_operation": false,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m030",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "meal-relay",
+      "nearby_business_location_id": "meal-relay-capital-square",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "harbor-parcel-hall",
+      "name": "Harbor Parcel Hall",
+      "type": "warehouse",
+      "borough": "Crown Island",
+      "district": "Harbor Point",
+      "coordinates": null,
+      "purchase_price_cents": 31000000,
+      "monthly_rent_cents": 270000,
+      "garage_capacity": 6,
+      "interior_description": "High-ceiling loading floor and dispatch alcove; Harbor Point exterior context.",
+      "amenities": [
+        "loading dock",
+        "inventory storage",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "racking",
+          "price_cents": 310000
+        },
+        {
+          "name": "security",
+          "price_cents": 310000
+        },
+        {
+          "name": "loading equipment",
+          "price_cents": 310000
+        }
+      ],
+      "income_potential": {
+        "mode": "business",
+        "estimated_monthly_gross_cents": 270000,
+        "estimated_monthly_operating_cost_cents": 81000,
+        "requires_active_operation": true,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m060",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "market-mariner",
+      "nearby_business_location_id": "market-mariner-harbor-point",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "brickhaven-starter-flat",
+      "name": "Brickhaven Starter Flat",
+      "type": "apartment",
+      "borough": "Westport",
+      "district": "Brickhaven",
+      "coordinates": null,
+      "purchase_price_cents": 4800000,
+      "monthly_rent_cents": 45000,
+      "garage_capacity": 0,
+      "interior_description": "Compact living room, fitted kitchen and bedroom; Brickhaven exterior context.",
+      "amenities": [
+        "bed",
+        "wardrobe",
+        "save terminal"
+      ],
+      "upgrades": [
+        {
+          "name": "furniture",
+          "price_cents": 48000
+        },
+        {
+          "name": "lighting",
+          "price_cents": 48000
+        },
+        {
+          "name": "storage",
+          "price_cents": 48000
+        }
+      ],
+      "income_potential": {
+        "mode": "rental",
+        "estimated_monthly_gross_cents": 45000,
+        "estimated_monthly_operating_cost_cents": 13500,
+        "requires_active_operation": false,
+        "requires_vacant_unit": true
+      },
+      "unlock": {
+        "mission_id": "m001",
+        "starter_rental": true,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "fleet-harbor",
+      "nearby_business_location_id": "fleet-harbor-brickhaven",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "pike-garage",
+      "name": "Pike Garage",
+      "type": "repair_shop",
+      "borough": "Westport",
+      "district": "Millstone",
+      "coordinates": null,
+      "purchase_price_cents": 7500000,
+      "monthly_rent_cents": 80000,
+      "garage_capacity": 4,
+      "interior_description": "Service bays, tool benches and customer counter; Millstone exterior context.",
+      "amenities": [
+        "vehicle repair",
+        "parts storage",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "lifts",
+          "price_cents": 75000
+        },
+        {
+          "name": "diagnostics",
+          "price_cents": 75000
+        },
+        {
+          "name": "tools",
+          "price_cents": 75000
+        }
+      ],
+      "income_potential": {
+        "mode": "business",
+        "estimated_monthly_gross_cents": 80000,
+        "estimated_monthly_operating_cost_cents": 24000,
+        "requires_active_operation": true,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m052",
+        "starter_rental": false,
+        "requires_owner_consent": true
+      },
+      "owner_character_id": "jonah-pike",
+      "owner_business_id": null,
+      "nearby_business_id": "cable-harbor",
+      "nearby_business_location_id": "cable-harbor-millstone",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "copper-row-house",
+      "name": "Copper Row House",
+      "type": "house",
+      "borough": "Westport",
+      "district": "Copper Hill",
+      "coordinates": null,
+      "purchase_price_cents": 11500000,
+      "monthly_rent_cents": 95000,
+      "garage_capacity": 1,
+      "interior_description": "Separate kitchen, living room and private bedrooms; Copper Hill exterior context.",
+      "amenities": [
+        "bed",
+        "wardrobe",
+        "save terminal",
+        "garden",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "furniture",
+          "price_cents": 115000
+        },
+        {
+          "name": "garden",
+          "price_cents": 115000
+        },
+        {
+          "name": "security",
+          "price_cents": 115000
+        }
+      ],
+      "income_potential": {
+        "mode": "rental",
+        "estimated_monthly_gross_cents": 95000,
+        "estimated_monthly_operating_cost_cents": 28500,
+        "requires_active_operation": false,
+        "requires_vacant_unit": true
+      },
+      "unlock": {
+        "mission_id": "m030",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "dawn-rings",
+      "nearby_business_location_id": "dawn-rings-copper-hill",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "junction-taxi-yard",
+      "name": "Junction Taxi Yard",
+      "type": "garage",
+      "borough": "Westport",
+      "district": "Old Junction",
+      "coordinates": null,
+      "purchase_price_cents": 6800000,
+      "monthly_rent_cents": 70000,
+      "garage_capacity": 8,
+      "interior_description": "Marked parking bays with durable concrete floor; Old Junction exterior context.",
+      "amenities": [
+        "vehicle storage",
+        "lighting"
+      ],
+      "upgrades": [
+        {
+          "name": "security",
+          "price_cents": 68000
+        },
+        {
+          "name": "lighting",
+          "price_cents": 68000
+        },
+        {
+          "name": "storage racks",
+          "price_cents": 68000
+        }
+      ],
+      "income_potential": {
+        "mode": "none",
+        "estimated_monthly_gross_cents": 0,
+        "estimated_monthly_operating_cost_cents": 0,
+        "requires_active_operation": false,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m010",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "cypress-kitchen",
+      "nearby_business_location_id": "cypress-kitchen-old-junction",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "riverside-walkup",
+      "name": "Riverside Walkup",
+      "type": "apartment",
+      "borough": "Westport",
+      "district": "Riverside",
+      "coordinates": null,
+      "purchase_price_cents": 7800000,
+      "monthly_rent_cents": 75000,
+      "garage_capacity": 1,
+      "interior_description": "Compact living room, fitted kitchen and bedroom; Riverside exterior context.",
+      "amenities": [
+        "bed",
+        "wardrobe",
+        "save terminal",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "furniture",
+          "price_cents": 78000
+        },
+        {
+          "name": "lighting",
+          "price_cents": 78000
+        },
+        {
+          "name": "storage",
+          "price_cents": 78000
+        }
+      ],
+      "income_potential": {
+        "mode": "rental",
+        "estimated_monthly_gross_cents": 75000,
+        "estimated_monthly_operating_cost_cents": 22500,
+        "requires_active_operation": false,
+        "requires_vacant_unit": true
+      },
+      "unlock": {
+        "mission_id": "m010",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "root-river",
+      "nearby_business_location_id": "root-river-riverside",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "ashwood-bungalow",
+      "name": "Ashwood Bungalow",
+      "type": "house",
+      "borough": "Westport",
+      "district": "Ashwood",
+      "coordinates": null,
+      "purchase_price_cents": 13500000,
+      "monthly_rent_cents": 110000,
+      "garage_capacity": 2,
+      "interior_description": "Separate kitchen, living room and private bedrooms; Ashwood exterior context.",
+      "amenities": [
+        "bed",
+        "wardrobe",
+        "save terminal",
+        "garden",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "furniture",
+          "price_cents": 135000
+        },
+        {
+          "name": "garden",
+          "price_cents": 135000
+        },
+        {
+          "name": "security",
+          "price_cents": 135000
+        }
+      ],
+      "income_potential": {
+        "mode": "rental",
+        "estimated_monthly_gross_cents": 110000,
+        "estimated_monthly_operating_cost_cents": 33000,
+        "requires_active_operation": false,
+        "requires_vacant_unit": true
+      },
+      "unlock": {
+        "mission_id": "m030",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "nexora",
+      "nearby_business_location_id": "nexora-ashwood",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "brickhaven-lockup",
+      "name": "Brickhaven Lockup",
+      "type": "garage",
+      "borough": "Westport",
+      "district": "Brickhaven",
+      "coordinates": null,
+      "purchase_price_cents": 1800000,
+      "monthly_rent_cents": 18000,
+      "garage_capacity": 2,
+      "interior_description": "Marked parking bays with durable concrete floor; Brickhaven exterior context.",
+      "amenities": [
+        "vehicle storage",
+        "lighting"
+      ],
+      "upgrades": [
+        {
+          "name": "security",
+          "price_cents": 18000
+        },
+        {
+          "name": "lighting",
+          "price_cents": 18000
+        },
+        {
+          "name": "storage racks",
+          "price_cents": 18000
+        }
+      ],
+      "income_potential": {
+        "mode": "none",
+        "estimated_monthly_gross_cents": 0,
+        "estimated_monthly_operating_cost_cents": 0,
+        "requires_active_operation": false,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m010",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "meridian-house",
+      "nearby_business_location_id": "meridian-house-brickhaven",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "millstone-workshop",
+      "name": "Millstone Workshop",
+      "type": "repair_shop",
+      "borough": "Westport",
+      "district": "Millstone",
+      "coordinates": null,
+      "purchase_price_cents": 9200000,
+      "monthly_rent_cents": 85000,
+      "garage_capacity": 5,
+      "interior_description": "Service bays, tool benches and customer counter; Millstone exterior context.",
+      "amenities": [
+        "vehicle repair",
+        "parts storage",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "lifts",
+          "price_cents": 92000
+        },
+        {
+          "name": "diagnostics",
+          "price_cents": 92000
+        },
+        {
+          "name": "tools",
+          "price_cents": 92000
+        }
+      ],
+      "income_potential": {
+        "mode": "business",
+        "estimated_monthly_gross_cents": 85000,
+        "estimated_monthly_operating_cost_cents": 25500,
+        "requires_active_operation": true,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m010",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "triarch-sport",
+      "nearby_business_location_id": "triarch-sport-millstone",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "copper-hill-hideaway",
+      "name": "Copper Hill Hideaway",
+      "type": "safehouse",
+      "borough": "Westport",
+      "district": "Copper Hill",
+      "coordinates": null,
+      "purchase_price_cents": 4200000,
+      "monthly_rent_cents": 40000,
+      "garage_capacity": 1,
+      "interior_description": "Discreet furnished room with secure entry; Copper Hill exterior context.",
+      "amenities": [
+        "bed",
+        "save terminal",
+        "storage",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "locks",
+          "price_cents": 42000
+        },
+        {
+          "name": "storage",
+          "price_cents": 42000
+        },
+        {
+          "name": "furnishings",
+          "price_cents": 42000
+        }
+      ],
+      "income_potential": {
+        "mode": "none",
+        "estimated_monthly_gross_cents": 0,
+        "estimated_monthly_operating_cost_cents": 0,
+        "requires_active_operation": false,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m010",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "ember-bowl",
+      "nearby_business_location_id": "ember-bowl-copper-hill",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "old-junction-market",
+      "name": "Old Junction Market",
+      "type": "retail",
+      "borough": "Westport",
+      "district": "Old Junction",
+      "coordinates": null,
+      "purchase_price_cents": 8500000,
+      "monthly_rent_cents": 80000,
+      "garage_capacity": 1,
+      "interior_description": "Sales floor, counter and stockroom; Old Junction exterior context.",
+      "amenities": [
+        "checkout",
+        "inventory storage",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "shelving",
+          "price_cents": 85000
+        },
+        {
+          "name": "signage",
+          "price_cents": 85000
+        },
+        {
+          "name": "security",
+          "price_cents": 85000
+        }
+      ],
+      "income_potential": {
+        "mode": "business",
+        "estimated_monthly_gross_cents": 80000,
+        "estimated_monthly_operating_cost_cents": 24000,
+        "requires_active_operation": true,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m010",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "cypress-kitchen",
+      "nearby_business_location_id": "cypress-kitchen-old-junction",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "riverside-freight-shed",
+      "name": "Riverside Freight Shed",
+      "type": "warehouse",
+      "borough": "Westport",
+      "district": "Riverside",
+      "coordinates": null,
+      "purchase_price_cents": 12000000,
+      "monthly_rent_cents": 110000,
+      "garage_capacity": 6,
+      "interior_description": "High-ceiling loading floor and dispatch alcove; Riverside exterior context.",
+      "amenities": [
+        "loading dock",
+        "inventory storage",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "racking",
+          "price_cents": 120000
+        },
+        {
+          "name": "security",
+          "price_cents": 120000
+        },
+        {
+          "name": "loading equipment",
+          "price_cents": 120000
+        }
+      ],
+      "income_potential": {
+        "mode": "business",
+        "estimated_monthly_gross_cents": 110000,
+        "estimated_monthly_operating_cost_cents": 33000,
+        "requires_active_operation": true,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m030",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "root-river",
+      "nearby_business_location_id": "root-river-riverside",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "ashwood-family-home",
+      "name": "Ashwood Family Home",
+      "type": "house",
+      "borough": "Westport",
+      "district": "Ashwood",
+      "coordinates": null,
+      "purchase_price_cents": 16500000,
+      "monthly_rent_cents": 130000,
+      "garage_capacity": 2,
+      "interior_description": "Separate kitchen, living room and private bedrooms; Ashwood exterior context.",
+      "amenities": [
+        "bed",
+        "wardrobe",
+        "save terminal",
+        "garden",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "furniture",
+          "price_cents": 165000
+        },
+        {
+          "name": "garden",
+          "price_cents": 165000
+        },
+        {
+          "name": "security",
+          "price_cents": 165000
+        }
+      ],
+      "income_potential": {
+        "mode": "rental",
+        "estimated_monthly_gross_cents": 130000,
+        "estimated_monthly_operating_cost_cents": 39000,
+        "requires_active_operation": false,
+        "requires_vacant_unit": true
+      },
+      "unlock": {
+        "mission_id": "m030",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "nexora",
+      "nearby_business_location_id": "nexora-ashwood",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "brickhaven-corner-shop",
+      "name": "Brickhaven Corner Shop",
+      "type": "retail",
+      "borough": "Westport",
+      "district": "Brickhaven",
+      "coordinates": null,
+      "purchase_price_cents": 6200000,
+      "monthly_rent_cents": 65000,
+      "garage_capacity": 0,
+      "interior_description": "Sales floor, counter and stockroom; Brickhaven exterior context.",
+      "amenities": [
+        "checkout",
+        "inventory storage"
+      ],
+      "upgrades": [
+        {
+          "name": "shelving",
+          "price_cents": 62000
+        },
+        {
+          "name": "signage",
+          "price_cents": 62000
+        },
+        {
+          "name": "security",
+          "price_cents": 62000
+        }
+      ],
+      "income_potential": {
+        "mode": "business",
+        "estimated_monthly_gross_cents": 65000,
+        "estimated_monthly_operating_cost_cents": 19500,
+        "requires_active_operation": true,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m010",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "ride-current",
+      "nearby_business_location_id": "ride-current-brickhaven",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "millstone-foundry-loft",
+      "name": "Millstone Foundry Loft",
+      "type": "apartment",
+      "borough": "Westport",
+      "district": "Millstone",
+      "coordinates": null,
+      "purchase_price_cents": 7200000,
+      "monthly_rent_cents": 70000,
+      "garage_capacity": 1,
+      "interior_description": "Compact living room, fitted kitchen and bedroom; Millstone exterior context.",
+      "amenities": [
+        "bed",
+        "wardrobe",
+        "save terminal",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "furniture",
+          "price_cents": 72000
+        },
+        {
+          "name": "lighting",
+          "price_cents": 72000
+        },
+        {
+          "name": "storage",
+          "price_cents": 72000
+        }
+      ],
+      "income_potential": {
+        "mode": "rental",
+        "estimated_monthly_gross_cents": 70000,
+        "estimated_monthly_operating_cost_cents": 21000,
+        "requires_active_operation": false,
+        "requires_vacant_unit": true
+      },
+      "unlock": {
+        "mission_id": "m010",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "slice-circuit",
+      "nearby_business_location_id": "slice-circuit-millstone",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "copper-terrace",
+      "name": "Copper Terrace",
+      "type": "apartment",
+      "borough": "Westport",
+      "district": "Copper Hill",
+      "coordinates": null,
+      "purchase_price_cents": 8800000,
+      "monthly_rent_cents": 80000,
+      "garage_capacity": 1,
+      "interior_description": "Compact living room, fitted kitchen and bedroom; Copper Hill exterior context.",
+      "amenities": [
+        "bed",
+        "wardrobe",
+        "save terminal",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "furniture",
+          "price_cents": 88000
+        },
+        {
+          "name": "lighting",
+          "price_cents": 88000
+        },
+        {
+          "name": "storage",
+          "price_cents": 88000
+        }
+      ],
+      "income_potential": {
+        "mode": "rental",
+        "estimated_monthly_gross_cents": 80000,
+        "estimated_monthly_operating_cost_cents": 24000,
+        "requires_active_operation": false,
+        "requires_vacant_unit": true
+      },
+      "unlock": {
+        "mission_id": "m010",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "crown-cinema",
+      "nearby_business_location_id": "crown-cinema-copper-hill",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "junction-dispatch-office",
+      "name": "Junction Dispatch Office",
+      "type": "office",
+      "borough": "Westport",
+      "district": "Old Junction",
+      "coordinates": null,
+      "purchase_price_cents": 9500000,
+      "monthly_rent_cents": 90000,
+      "garage_capacity": 2,
+      "interior_description": "Reception, desks and meeting room; Old Junction exterior context.",
+      "amenities": [
+        "management terminal",
+        "records storage",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "workstations",
+          "price_cents": 95000
+        },
+        {
+          "name": "furnishings",
+          "price_cents": 95000
+        },
+        {
+          "name": "security",
+          "price_cents": 95000
+        }
+      ],
+      "income_potential": {
+        "mode": "business",
+        "estimated_monthly_gross_cents": 90000,
+        "estimated_monthly_operating_cost_cents": 27000,
+        "requires_active_operation": true,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m010",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "cypress-kitchen",
+      "nearby_business_location_id": "cypress-kitchen-old-junction",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "riverside-boathouse",
+      "name": "Riverside Boathouse",
+      "type": "garage",
+      "borough": "Westport",
+      "district": "Riverside",
+      "coordinates": null,
+      "purchase_price_cents": 5800000,
+      "monthly_rent_cents": 55000,
+      "garage_capacity": 3,
+      "interior_description": "Marked parking bays with durable concrete floor; Riverside exterior context.",
+      "amenities": [
+        "vehicle storage",
+        "lighting"
+      ],
+      "upgrades": [
+        {
+          "name": "security",
+          "price_cents": 58000
+        },
+        {
+          "name": "lighting",
+          "price_cents": 58000
+        },
+        {
+          "name": "storage racks",
+          "price_cents": 58000
+        }
+      ],
+      "income_potential": {
+        "mode": "none",
+        "estimated_monthly_gross_cents": 0,
+        "estimated_monthly_operating_cost_cents": 0,
+        "requires_active_operation": false,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m010",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "root-river",
+      "nearby_business_location_id": "root-river-riverside",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "ashwood-orchard-house",
+      "name": "Ashwood Orchard House",
+      "type": "house",
+      "borough": "Westport",
+      "district": "Ashwood",
+      "coordinates": null,
+      "purchase_price_cents": 19500000,
+      "monthly_rent_cents": 145000,
+      "garage_capacity": 3,
+      "interior_description": "Separate kitchen, living room and private bedrooms; Ashwood exterior context.",
+      "amenities": [
+        "bed",
+        "wardrobe",
+        "save terminal",
+        "garden",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "furniture",
+          "price_cents": 195000
+        },
+        {
+          "name": "garden",
+          "price_cents": 195000
+        },
+        {
+          "name": "security",
+          "price_cents": 195000
+        }
+      ],
+      "income_potential": {
+        "mode": "rental",
+        "estimated_monthly_gross_cents": 145000,
+        "estimated_monthly_operating_cost_cents": 43500,
+        "requires_active_operation": false,
+        "requires_vacant_unit": true
+      },
+      "unlock": {
+        "mission_id": "m030",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "nexora",
+      "nearby_business_location_id": "nexora-ashwood",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "brickhaven-rear-flat",
+      "name": "Brickhaven Rear Flat",
+      "type": "safehouse",
+      "borough": "Westport",
+      "district": "Brickhaven",
+      "coordinates": null,
+      "purchase_price_cents": 3600000,
+      "monthly_rent_cents": 35000,
+      "garage_capacity": 0,
+      "interior_description": "Discreet furnished room with secure entry; Brickhaven exterior context.",
+      "amenities": [
+        "bed",
+        "save terminal",
+        "storage"
+      ],
+      "upgrades": [
+        {
+          "name": "locks",
+          "price_cents": 36000
+        },
+        {
+          "name": "storage",
+          "price_cents": 36000
+        },
+        {
+          "name": "furnishings",
+          "price_cents": 36000
+        }
+      ],
+      "income_potential": {
+        "mode": "none",
+        "estimated_monthly_gross_cents": 0,
+        "estimated_monthly_operating_cost_cents": 0,
+        "requires_active_operation": false,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m010",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "rapid-meridian",
+      "nearby_business_location_id": "rapid-meridian-brickhaven",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "millstone-motor-court",
+      "name": "Millstone Motor Court",
+      "type": "garage",
+      "borough": "Westport",
+      "district": "Millstone",
+      "coordinates": null,
+      "purchase_price_cents": 10500000,
+      "monthly_rent_cents": 95000,
+      "garage_capacity": 10,
+      "interior_description": "Marked parking bays with durable concrete floor; Millstone exterior context.",
+      "amenities": [
+        "vehicle storage",
+        "lighting"
+      ],
+      "upgrades": [
+        {
+          "name": "security",
+          "price_cents": 105000
+        },
+        {
+          "name": "lighting",
+          "price_cents": 105000
+        },
+        {
+          "name": "storage racks",
+          "price_cents": 105000
+        }
+      ],
+      "income_potential": {
+        "mode": "none",
+        "estimated_monthly_gross_cents": 0,
+        "estimated_monthly_operating_cost_cents": 0,
+        "requires_active_operation": false,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m030",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "clip-quarter",
+      "nearby_business_location_id": "clip-quarter-millstone",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "silver-oaks-ranch",
+      "name": "Silver Oaks Ranch",
+      "type": "house",
+      "borough": "Northridge",
+      "district": "Silver Oaks",
+      "coordinates": null,
+      "purchase_price_cents": 24000000,
+      "monthly_rent_cents": 180000,
+      "garage_capacity": 2,
+      "interior_description": "Separate kitchen, living room and private bedrooms; Silver Oaks exterior context.",
+      "amenities": [
+        "bed",
+        "wardrobe",
+        "save terminal",
+        "garden",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "furniture",
+          "price_cents": 240000
+        },
+        {
+          "name": "garden",
+          "price_cents": 240000
+        },
+        {
+          "name": "security",
+          "price_cents": 240000
+        }
+      ],
+      "income_potential": {
+        "mode": "rental",
+        "estimated_monthly_gross_cents": 180000,
+        "estimated_monthly_operating_cost_cents": 54000,
+        "requires_active_operation": false,
+        "requires_vacant_unit": true
+      },
+      "unlock": {
+        "mission_id": "m030",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "nordnest",
+      "nearby_business_location_id": "nordnest-silver-oaks",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "northgate-retail-plaza",
+      "name": "Northgate Retail Plaza",
+      "type": "retail",
+      "borough": "Northridge",
+      "district": "Northgate",
+      "coordinates": null,
+      "purchase_price_cents": 32000000,
+      "monthly_rent_cents": 280000,
+      "garage_capacity": 4,
+      "interior_description": "Sales floor, counter and stockroom; Northgate exterior context.",
+      "amenities": [
+        "checkout",
+        "inventory storage",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "shelving",
+          "price_cents": 320000
+        },
+        {
+          "name": "signage",
+          "price_cents": 320000
+        },
+        {
+          "name": "security",
+          "price_cents": 320000
+        }
+      ],
+      "income_potential": {
+        "mode": "business",
+        "estimated_monthly_gross_cents": 280000,
+        "estimated_monthly_operating_cost_cents": 84000,
+        "requires_active_operation": true,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m060",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "oven-quarter",
+      "nearby_business_location_id": "oven-quarter-northgate",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "cedar-court-flat",
+      "name": "Cedar Court Flat",
+      "type": "apartment",
+      "borough": "Northridge",
+      "district": "Cedar Park",
+      "coordinates": null,
+      "purchase_price_cents": 9500000,
+      "monthly_rent_cents": 90000,
+      "garage_capacity": 1,
+      "interior_description": "Compact living room, fitted kitchen and bedroom; Cedar Park exterior context.",
+      "amenities": [
+        "bed",
+        "wardrobe",
+        "save terminal",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "furniture",
+          "price_cents": 95000
+        },
+        {
+          "name": "lighting",
+          "price_cents": 95000
+        },
+        {
+          "name": "storage",
+          "price_cents": 95000
+        }
+      ],
+      "income_potential": {
+        "mode": "rental",
+        "estimated_monthly_gross_cents": 90000,
+        "estimated_monthly_operating_cost_cents": 27000,
+        "requires_active_operation": false,
+        "requires_vacant_unit": true
+      },
+      "unlock": {
+        "mission_id": "m010",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "trackside-subs",
+      "nearby_business_location_id": "trackside-subs-cedar-park",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "skyline-shuttle-depot",
+      "name": "Skyline Shuttle Depot",
+      "type": "garage",
+      "borough": "Northridge",
+      "district": "Skyline Airport",
+      "coordinates": null,
+      "purchase_price_cents": 18000000,
+      "monthly_rent_cents": 160000,
+      "garage_capacity": 12,
+      "interior_description": "Marked parking bays with durable concrete floor; Skyline Airport exterior context.",
+      "amenities": [
+        "vehicle storage",
+        "lighting"
+      ],
+      "upgrades": [
+        {
+          "name": "security",
+          "price_cents": 180000
+        },
+        {
+          "name": "lighting",
+          "price_cents": 180000
+        },
+        {
+          "name": "storage racks",
+          "price_cents": 180000
+        }
+      ],
+      "income_potential": {
+        "mode": "none",
+        "estimated_monthly_gross_cents": 0,
+        "estimated_monthly_operating_cost_cents": 0,
+        "requires_active_operation": false,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m030",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "bulk-harbor",
+      "nearby_business_location_id": "bulk-harbor-skyline-airport",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "brookfield-family-house",
+      "name": "Brookfield Family House",
+      "type": "house",
+      "borough": "Northridge",
+      "district": "Brookfield",
+      "coordinates": null,
+      "purchase_price_cents": 21000000,
+      "monthly_rent_cents": 165000,
+      "garage_capacity": 2,
+      "interior_description": "Separate kitchen, living room and private bedrooms; Brookfield exterior context.",
+      "amenities": [
+        "bed",
+        "wardrobe",
+        "save terminal",
+        "garden",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "furniture",
+          "price_cents": 210000
+        },
+        {
+          "name": "garden",
+          "price_cents": 210000
+        },
+        {
+          "name": "security",
+          "price_cents": 210000
+        }
+      ],
+      "income_potential": {
+        "mode": "rental",
+        "estimated_monthly_gross_cents": 165000,
+        "estimated_monthly_operating_cost_cents": 49500,
+        "requires_active_operation": false,
+        "requires_vacant_unit": true
+      },
+      "unlock": {
+        "mission_id": "m030",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "suncrest-fuel",
+      "nearby_business_location_id": "suncrest-fuel-brookfield",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "summit-ridge-manor",
+      "name": "Summit Ridge Manor",
+      "type": "mansion",
+      "borough": "Northridge",
+      "district": "Summit Hills",
+      "coordinates": null,
+      "purchase_price_cents": 125000000,
+      "monthly_rent_cents": 800000,
+      "garage_capacity": 6,
+      "interior_description": "Grand foyer, multiple suites and private entertaining rooms; Summit Hills exterior context.",
+      "amenities": [
+        "save terminal",
+        "wardrobe",
+        "garden",
+        "lounge",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "interior finishes",
+          "price_cents": 1250000
+        },
+        {
+          "name": "security",
+          "price_cents": 1250000
+        },
+        {
+          "name": "landscaping",
+          "price_cents": 1250000
+        }
+      ],
+      "income_potential": {
+        "mode": "rental",
+        "estimated_monthly_gross_cents": 800000,
+        "estimated_monthly_operating_cost_cents": 240000,
+        "requires_active_operation": false,
+        "requires_vacant_unit": true
+      },
+      "unlock": {
+        "mission_id": "m100",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "swift-parcel",
+      "nearby_business_location_id": "swift-parcel-summit-hills",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "silver-oaks-coach-house",
+      "name": "Silver Oaks Coach House",
+      "type": "garage",
+      "borough": "Northridge",
+      "district": "Silver Oaks",
+      "coordinates": null,
+      "purchase_price_cents": 6500000,
+      "monthly_rent_cents": 60000,
+      "garage_capacity": 4,
+      "interior_description": "Marked parking bays with durable concrete floor; Silver Oaks exterior context.",
+      "amenities": [
+        "vehicle storage",
+        "lighting"
+      ],
+      "upgrades": [
+        {
+          "name": "security",
+          "price_cents": 65000
+        },
+        {
+          "name": "lighting",
+          "price_cents": 65000
+        },
+        {
+          "name": "storage racks",
+          "price_cents": 65000
+        }
+      ],
+      "income_potential": {
+        "mode": "none",
+        "estimated_monthly_gross_cents": 0,
+        "estimated_monthly_operating_cost_cents": 0,
+        "requires_active_operation": false,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m010",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "liftlane",
+      "nearby_business_location_id": "liftlane-silver-oaks",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "northgate-import-workshop",
+      "name": "Northgate Import Workshop",
+      "type": "repair_shop",
+      "borough": "Northridge",
+      "district": "Northgate",
+      "coordinates": null,
+      "purchase_price_cents": 15500000,
+      "monthly_rent_cents": 140000,
+      "garage_capacity": 6,
+      "interior_description": "Service bays, tool benches and customer counter; Northgate exterior context.",
+      "amenities": [
+        "vehicle repair",
+        "parts storage",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "lifts",
+          "price_cents": 155000
+        },
+        {
+          "name": "diagnostics",
+          "price_cents": 155000
+        },
+        {
+          "name": "tools",
+          "price_cents": 155000
+        }
+      ],
+      "income_potential": {
+        "mode": "business",
+        "estimated_monthly_gross_cents": 140000,
+        "estimated_monthly_operating_cost_cents": 42000,
+        "requires_active_operation": true,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m030",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "paw-harbor",
+      "nearby_business_location_id": "paw-harbor-northgate",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "cedar-park-cottage",
+      "name": "Cedar Park Cottage",
+      "type": "house",
+      "borough": "Northridge",
+      "district": "Cedar Park",
+      "coordinates": null,
+      "purchase_price_cents": 15500000,
+      "monthly_rent_cents": 125000,
+      "garage_capacity": 1,
+      "interior_description": "Separate kitchen, living room and private bedrooms; Cedar Park exterior context.",
+      "amenities": [
+        "bed",
+        "wardrobe",
+        "save terminal",
+        "garden",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "furniture",
+          "price_cents": 155000
+        },
+        {
+          "name": "garden",
+          "price_cents": 155000
+        },
+        {
+          "name": "security",
+          "price_cents": 155000
+        }
+      ],
+      "income_potential": {
+        "mode": "rental",
+        "estimated_monthly_gross_cents": 125000,
+        "estimated_monthly_operating_cost_cents": 37500,
+        "requires_active_operation": false,
+        "requires_vacant_unit": true
+      },
+      "unlock": {
+        "mission_id": "m030",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "orbit-gym",
+      "nearby_business_location_id": "orbit-gym-cedar-park",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "skyline-cargo-annex",
+      "name": "Skyline Cargo Annex",
+      "type": "warehouse",
+      "borough": "Northridge",
+      "district": "Skyline Airport",
+      "coordinates": null,
+      "purchase_price_cents": 45000000,
+      "monthly_rent_cents": 380000,
+      "garage_capacity": 10,
+      "interior_description": "High-ceiling loading floor and dispatch alcove; Skyline Airport exterior context.",
+      "amenities": [
+        "loading dock",
+        "inventory storage",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "racking",
+          "price_cents": 450000
+        },
+        {
+          "name": "security",
+          "price_cents": 450000
+        },
+        {
+          "name": "loading equipment",
+          "price_cents": 450000
+        }
+      ],
+      "income_potential": {
+        "mode": "business",
+        "estimated_monthly_gross_cents": 380000,
+        "estimated_monthly_operating_cost_cents": 114000,
+        "requires_active_operation": true,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m060",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "bulk-harbor",
+      "nearby_business_location_id": "bulk-harbor-skyline-airport",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "brookfield-garden-flat",
+      "name": "Brookfield Garden Flat",
+      "type": "apartment",
+      "borough": "Northridge",
+      "district": "Brookfield",
+      "coordinates": null,
+      "purchase_price_cents": 11000000,
+      "monthly_rent_cents": 100000,
+      "garage_capacity": 1,
+      "interior_description": "Compact living room, fitted kitchen and bedroom; Brookfield exterior context.",
+      "amenities": [
+        "bed",
+        "wardrobe",
+        "save terminal",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "furniture",
+          "price_cents": 110000
+        },
+        {
+          "name": "lighting",
+          "price_cents": 110000
+        },
+        {
+          "name": "storage",
+          "price_cents": 110000
+        }
+      ],
+      "income_potential": {
+        "mode": "rental",
+        "estimated_monthly_gross_cents": 100000,
+        "estimated_monthly_operating_cost_cents": 30000,
+        "requires_active_operation": false,
+        "requires_vacant_unit": true
+      },
+      "unlock": {
+        "mission_id": "m030",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "suncrest-fuel",
+      "nearby_business_location_id": "suncrest-fuel-brookfield",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "summit-overlook",
+      "name": "Summit Overlook",
+      "type": "mansion",
+      "borough": "Northridge",
+      "district": "Summit Hills",
+      "coordinates": null,
+      "purchase_price_cents": 175000000,
+      "monthly_rent_cents": 1050000,
+      "garage_capacity": 8,
+      "interior_description": "Grand foyer, multiple suites and private entertaining rooms; Summit Hills exterior context.",
+      "amenities": [
+        "save terminal",
+        "wardrobe",
+        "garden",
+        "lounge",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "interior finishes",
+          "price_cents": 1750000
+        },
+        {
+          "name": "security",
+          "price_cents": 1750000
+        },
+        {
+          "name": "landscaping",
+          "price_cents": 1750000
+        }
+      ],
+      "income_potential": {
+        "mode": "rental",
+        "estimated_monthly_gross_cents": 1050000,
+        "estimated_monthly_operating_cost_cents": 315000,
+        "requires_active_operation": false,
+        "requires_vacant_unit": true
+      },
+      "unlock": {
+        "mission_id": "m100",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "swift-parcel",
+      "nearby_business_location_id": "swift-parcel-summit-hills",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "silver-oaks-guesthouse",
+      "name": "Silver Oaks Guesthouse",
+      "type": "safehouse",
+      "borough": "Northridge",
+      "district": "Silver Oaks",
+      "coordinates": null,
+      "purchase_price_cents": 12500000,
+      "monthly_rent_cents": 100000,
+      "garage_capacity": 1,
+      "interior_description": "Discreet furnished room with secure entry; Silver Oaks exterior context.",
+      "amenities": [
+        "bed",
+        "save terminal",
+        "storage",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "locks",
+          "price_cents": 125000
+        },
+        {
+          "name": "storage",
+          "price_cents": 125000
+        },
+        {
+          "name": "furnishings",
+          "price_cents": 125000
+        }
+      ],
+      "income_potential": {
+        "mode": "none",
+        "estimated_monthly_gross_cents": 0,
+        "estimated_monthly_operating_cost_cents": 0,
+        "requires_active_operation": false,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m030",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "crossway-card",
+      "nearby_business_location_id": "crossway-card-silver-oaks",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "northgate-business-suites",
+      "name": "Northgate Business Suites",
+      "type": "office",
+      "borough": "Northridge",
+      "district": "Northgate",
+      "coordinates": null,
+      "purchase_price_cents": 26000000,
+      "monthly_rent_cents": 220000,
+      "garage_capacity": 3,
+      "interior_description": "Reception, desks and meeting room; Northgate exterior context.",
+      "amenities": [
+        "management terminal",
+        "records storage",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "workstations",
+          "price_cents": 260000
+        },
+        {
+          "name": "furnishings",
+          "price_cents": 260000
+        },
+        {
+          "name": "security",
+          "price_cents": 260000
+        }
+      ],
+      "income_potential": {
+        "mode": "business",
+        "estimated_monthly_gross_cents": 220000,
+        "estimated_monthly_operating_cost_cents": 66000,
+        "requires_active_operation": true,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m030",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "orbit-relay",
+      "nearby_business_location_id": "orbit-relay-northgate",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "cedar-market-hall",
+      "name": "Cedar Market Hall",
+      "type": "retail",
+      "borough": "Northridge",
+      "district": "Cedar Park",
+      "coordinates": null,
+      "purchase_price_cents": 14500000,
+      "monthly_rent_cents": 130000,
+      "garage_capacity": 2,
+      "interior_description": "Sales floor, counter and stockroom; Cedar Park exterior context.",
+      "amenities": [
+        "checkout",
+        "inventory storage",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "shelving",
+          "price_cents": 145000
+        },
+        {
+          "name": "signage",
+          "price_cents": 145000
+        },
+        {
+          "name": "security",
+          "price_cents": 145000
+        }
+      ],
+      "income_potential": {
+        "mode": "business",
+        "estimated_monthly_gross_cents": 130000,
+        "estimated_monthly_operating_cost_cents": 39000,
+        "requires_active_operation": true,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m030",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "loopbeat",
+      "nearby_business_location_id": "loopbeat-cedar-park",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "skyline-rest-suite",
+      "name": "Skyline Rest Suite",
+      "type": "safehouse",
+      "borough": "Northridge",
+      "district": "Skyline Airport",
+      "coordinates": null,
+      "purchase_price_cents": 8500000,
+      "monthly_rent_cents": 80000,
+      "garage_capacity": 1,
+      "interior_description": "Discreet furnished room with secure entry; Skyline Airport exterior context.",
+      "amenities": [
+        "bed",
+        "save terminal",
+        "storage",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "locks",
+          "price_cents": 85000
+        },
+        {
+          "name": "storage",
+          "price_cents": 85000
+        },
+        {
+          "name": "furnishings",
+          "price_cents": 85000
+        }
+      ],
+      "income_potential": {
+        "mode": "none",
+        "estimated_monthly_gross_cents": 0,
+        "estimated_monthly_operating_cost_cents": 0,
+        "requires_active_operation": false,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m010",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "bulk-harbor",
+      "nearby_business_location_id": "bulk-harbor-skyline-airport",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "brookfield-motor-barn",
+      "name": "Brookfield Motor Barn",
+      "type": "garage",
+      "borough": "Northridge",
+      "district": "Brookfield",
+      "coordinates": null,
+      "purchase_price_cents": 7800000,
+      "monthly_rent_cents": 70000,
+      "garage_capacity": 6,
+      "interior_description": "Marked parking bays with durable concrete floor; Brookfield exterior context.",
+      "amenities": [
+        "vehicle storage",
+        "lighting"
+      ],
+      "upgrades": [
+        {
+          "name": "security",
+          "price_cents": 78000
+        },
+        {
+          "name": "lighting",
+          "price_cents": 78000
+        },
+        {
+          "name": "storage racks",
+          "price_cents": 78000
+        }
+      ],
+      "income_potential": {
+        "mode": "none",
+        "estimated_monthly_gross_cents": 0,
+        "estimated_monthly_operating_cost_cents": 0,
+        "requires_active_operation": false,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m010",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "suncrest-fuel",
+      "nearby_business_location_id": "suncrest-fuel-brookfield",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "summit-trail-workshop",
+      "name": "Summit Trail Workshop",
+      "type": "repair_shop",
+      "borough": "Northridge",
+      "district": "Summit Hills",
+      "coordinates": null,
+      "purchase_price_cents": 16500000,
+      "monthly_rent_cents": 150000,
+      "garage_capacity": 5,
+      "interior_description": "Service bays, tool benches and customer counter; Summit Hills exterior context.",
+      "amenities": [
+        "vehicle repair",
+        "parts storage",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "lifts",
+          "price_cents": 165000
+        },
+        {
+          "name": "diagnostics",
+          "price_cents": 165000
+        },
+        {
+          "name": "tools",
+          "price_cents": 165000
+        }
+      ],
+      "income_potential": {
+        "mode": "business",
+        "estimated_monthly_gross_cents": 150000,
+        "estimated_monthly_operating_cost_cents": 45000,
+        "requires_active_operation": true,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m030",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "swift-parcel",
+      "nearby_business_location_id": "swift-parcel-summit-hills",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "silver-oaks-terrace",
+      "name": "Silver Oaks Terrace",
+      "type": "house",
+      "borough": "Northridge",
+      "district": "Silver Oaks",
+      "coordinates": null,
+      "purchase_price_cents": 29500000,
+      "monthly_rent_cents": 210000,
+      "garage_capacity": 3,
+      "interior_description": "Separate kitchen, living room and private bedrooms; Silver Oaks exterior context.",
+      "amenities": [
+        "bed",
+        "wardrobe",
+        "save terminal",
+        "garden",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "furniture",
+          "price_cents": 295000
+        },
+        {
+          "name": "garden",
+          "price_cents": 295000
+        },
+        {
+          "name": "security",
+          "price_cents": 295000
+        }
+      ],
+      "income_potential": {
+        "mode": "rental",
+        "estimated_monthly_gross_cents": 210000,
+        "estimated_monthly_operating_cost_cents": 63000,
+        "requires_active_operation": false,
+        "requires_vacant_unit": true
+      },
+      "unlock": {
+        "mission_id": "m030",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "corebridge",
+      "nearby_business_location_id": "corebridge-silver-oaks",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "northgate-storage-center",
+      "name": "Northgate Storage Center",
+      "type": "warehouse",
+      "borough": "Northridge",
+      "district": "Northgate",
+      "coordinates": null,
+      "purchase_price_cents": 29000000,
+      "monthly_rent_cents": 250000,
+      "garage_capacity": 8,
+      "interior_description": "High-ceiling loading floor and dispatch alcove; Northgate exterior context.",
+      "amenities": [
+        "loading dock",
+        "inventory storage",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "racking",
+          "price_cents": 290000
+        },
+        {
+          "name": "security",
+          "price_cents": 290000
+        },
+        {
+          "name": "loading equipment",
+          "price_cents": 290000
+        }
+      ],
+      "income_potential": {
+        "mode": "business",
+        "estimated_monthly_gross_cents": 250000,
+        "estimated_monthly_operating_cost_cents": 75000,
+        "requires_active_operation": true,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m030",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "fleet-lynx",
+      "nearby_business_location_id": "fleet-lynx-northgate",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "eastgate-court",
+      "name": "Eastgate Court",
+      "type": "apartment",
+      "borough": "Eastborough",
+      "district": "Eastgate",
+      "coordinates": null,
+      "purchase_price_cents": 5800000,
+      "monthly_rent_cents": 55000,
+      "garage_capacity": 0,
+      "interior_description": "Compact living room, fitted kitchen and bedroom; Eastgate exterior context.",
+      "amenities": [
+        "bed",
+        "wardrobe",
+        "save terminal"
+      ],
+      "upgrades": [
+        {
+          "name": "furniture",
+          "price_cents": 58000
+        },
+        {
+          "name": "lighting",
+          "price_cents": 58000
+        },
+        {
+          "name": "storage",
+          "price_cents": 58000
+        }
+      ],
+      "income_potential": {
+        "mode": "rental",
+        "estimated_monthly_gross_cents": 55000,
+        "estimated_monthly_operating_cost_cents": 16500,
+        "requires_active_operation": false,
+        "requires_vacant_unit": true
+      },
+      "unlock": {
+        "mission_id": "m010",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "signal-forge",
+      "nearby_business_location_id": "signal-forge-eastgate",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "foundry-motor-works",
+      "name": "Foundry Motor Works",
+      "type": "repair_shop",
+      "borough": "Eastborough",
+      "district": "Foundry Heights",
+      "coordinates": null,
+      "purchase_price_cents": 9800000,
+      "monthly_rent_cents": 90000,
+      "garage_capacity": 5,
+      "interior_description": "Service bays, tool benches and customer counter; Foundry Heights exterior context.",
+      "amenities": [
+        "vehicle repair",
+        "parts storage",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "lifts",
+          "price_cents": 98000
+        },
+        {
+          "name": "diagnostics",
+          "price_cents": 98000
+        },
+        {
+          "name": "tools",
+          "price_cents": 98000
+        }
+      ],
+      "income_potential": {
+        "mode": "business",
+        "estimated_monthly_gross_cents": 90000,
+        "estimated_monthly_operating_cost_cents": 27000,
+        "requires_active_operation": true,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m010",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "stream-district",
+      "nearby_business_location_id": "stream-district-foundry-heights",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "kingsfield-row",
+      "name": "Kingsfield Row",
+      "type": "house",
+      "borough": "Eastborough",
+      "district": "Kingsfield",
+      "coordinates": null,
+      "purchase_price_cents": 9800000,
+      "monthly_rent_cents": 85000,
+      "garage_capacity": 1,
+      "interior_description": "Separate kitchen, living room and private bedrooms; Kingsfield exterior context.",
+      "amenities": [
+        "bed",
+        "wardrobe",
+        "save terminal",
+        "garden",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "furniture",
+          "price_cents": 98000
+        },
+        {
+          "name": "garden",
+          "price_cents": 98000
+        },
+        {
+          "name": "security",
+          "price_cents": 98000
+        }
+      ],
+      "income_potential": {
+        "mode": "rental",
+        "estimated_monthly_gross_cents": 85000,
+        "estimated_monthly_operating_cost_cents": 25500,
+        "requires_active_operation": false,
+        "requires_vacant_unit": true
+      },
+      "unlock": {
+        "mission_id": "m010",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "clip-quarter",
+      "nearby_business_location_id": "clip-quarter-kingsfield",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "redstone-club-garage",
+      "name": "Redstone Club Garage",
+      "type": "garage",
+      "borough": "Eastborough",
+      "district": "Redstone",
+      "coordinates": null,
+      "purchase_price_cents": 7200000,
+      "monthly_rent_cents": 65000,
+      "garage_capacity": 8,
+      "interior_description": "Marked parking bays with durable concrete floor; Redstone exterior context.",
+      "amenities": [
+        "vehicle storage",
+        "lighting"
+      ],
+      "upgrades": [
+        {
+          "name": "security",
+          "price_cents": 72000
+        },
+        {
+          "name": "lighting",
+          "price_cents": 72000
+        },
+        {
+          "name": "storage racks",
+          "price_cents": 72000
+        }
+      ],
+      "income_potential": {
+        "mode": "none",
+        "estimated_monthly_gross_cents": 0,
+        "estimated_monthly_operating_cost_cents": 0,
+        "requires_active_operation": false,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m010",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "roadcrest-energy",
+      "nearby_business_location_id": "roadcrest-energy-redstone",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "union-terrace-flat",
+      "name": "Union Terrace Flat",
+      "type": "apartment",
+      "borough": "Eastborough",
+      "district": "Union Terrace",
+      "coordinates": null,
+      "purchase_price_cents": 6500000,
+      "monthly_rent_cents": 60000,
+      "garage_capacity": 1,
+      "interior_description": "Compact living room, fitted kitchen and bedroom; Union Terrace exterior context.",
+      "amenities": [
+        "bed",
+        "wardrobe",
+        "save terminal",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "furniture",
+          "price_cents": 65000
+        },
+        {
+          "name": "lighting",
+          "price_cents": 65000
+        },
+        {
+          "name": "storage",
+          "price_cents": 65000
+        }
+      ],
+      "income_potential": {
+        "mode": "rental",
+        "estimated_monthly_gross_cents": 60000,
+        "estimated_monthly_operating_cost_cents": 18000,
+        "requires_active_operation": false,
+        "requires_vacant_unit": true
+      },
+      "unlock": {
+        "mission_id": "m010",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "cypress-kitchen",
+      "nearby_business_location_id": "cypress-kitchen-union-terrace",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "belmont-duplex",
+      "name": "Belmont Duplex",
+      "type": "house",
+      "borough": "Eastborough",
+      "district": "Belmont",
+      "coordinates": null,
+      "purchase_price_cents": 12500000,
+      "monthly_rent_cents": 105000,
+      "garage_capacity": 2,
+      "interior_description": "Separate kitchen, living room and private bedrooms; Belmont exterior context.",
+      "amenities": [
+        "bed",
+        "wardrobe",
+        "save terminal",
+        "garden",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "furniture",
+          "price_cents": 125000
+        },
+        {
+          "name": "garden",
+          "price_cents": 125000
+        },
+        {
+          "name": "security",
+          "price_cents": 125000
+        }
+      ],
+      "income_potential": {
+        "mode": "rental",
+        "estimated_monthly_gross_cents": 105000,
+        "estimated_monthly_operating_cost_cents": 31500,
+        "requires_active_operation": false,
+        "requires_vacant_unit": true
+      },
+      "unlock": {
+        "mission_id": "m030",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "crownstay",
+      "nearby_business_location_id": "crownstay-belmont",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "eastgate-quiet-flat",
+      "name": "Eastgate Quiet Flat",
+      "type": "safehouse",
+      "borough": "Eastborough",
+      "district": "Eastgate",
+      "coordinates": null,
+      "purchase_price_cents": 4000000,
+      "monthly_rent_cents": 40000,
+      "garage_capacity": 0,
+      "interior_description": "Discreet furnished room with secure entry; Eastgate exterior context.",
+      "amenities": [
+        "bed",
+        "save terminal",
+        "storage"
+      ],
+      "upgrades": [
+        {
+          "name": "locks",
+          "price_cents": 40000
+        },
+        {
+          "name": "storage",
+          "price_cents": 40000
+        },
+        {
+          "name": "furnishings",
+          "price_cents": 40000
+        }
+      ],
+      "income_potential": {
+        "mode": "none",
+        "estimated_monthly_gross_cents": 0,
+        "estimated_monthly_operating_cost_cents": 0,
+        "requires_active_operation": false,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m010",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "parcel-planet",
+      "nearby_business_location_id": "parcel-planet-eastgate",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "foundry-tool-depot",
+      "name": "Foundry Tool Depot",
+      "type": "warehouse",
+      "borough": "Eastborough",
+      "district": "Foundry Heights",
+      "coordinates": null,
+      "purchase_price_cents": 15500000,
+      "monthly_rent_cents": 130000,
+      "garage_capacity": 6,
+      "interior_description": "High-ceiling loading floor and dispatch alcove; Foundry Heights exterior context.",
+      "amenities": [
+        "loading dock",
+        "inventory storage",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "racking",
+          "price_cents": 155000
+        },
+        {
+          "name": "security",
+          "price_cents": 155000
+        },
+        {
+          "name": "loading equipment",
+          "price_cents": 155000
+        }
+      ],
+      "income_potential": {
+        "mode": "business",
+        "estimated_monthly_gross_cents": 130000,
+        "estimated_monthly_operating_cost_cents": 39000,
+        "requires_active_operation": true,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m030",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "ironweave",
+      "nearby_business_location_id": "ironweave-foundry-heights",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "kingsfield-corner-store",
+      "name": "Kingsfield Corner Store",
+      "type": "retail",
+      "borough": "Eastborough",
+      "district": "Kingsfield",
+      "coordinates": null,
+      "purchase_price_cents": 7600000,
+      "monthly_rent_cents": 70000,
+      "garage_capacity": 1,
+      "interior_description": "Sales floor, counter and stockroom; Kingsfield exterior context.",
+      "amenities": [
+        "checkout",
+        "inventory storage",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "shelving",
+          "price_cents": 76000
+        },
+        {
+          "name": "signage",
+          "price_cents": 76000
+        },
+        {
+          "name": "security",
+          "price_cents": 76000
+        }
+      ],
+      "income_potential": {
+        "mode": "business",
+        "estimated_monthly_gross_cents": 70000,
+        "estimated_monthly_operating_cost_cents": 21000,
+        "requires_active_operation": true,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m010",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "live-circuit",
+      "nearby_business_location_id": "live-circuit-kingsfield",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "redstone-track-office",
+      "name": "Redstone Track Office",
+      "type": "office",
+      "borough": "Eastborough",
+      "district": "Redstone",
+      "coordinates": null,
+      "purchase_price_cents": 8200000,
+      "monthly_rent_cents": 75000,
+      "garage_capacity": 2,
+      "interior_description": "Reception, desks and meeting room; Redstone exterior context.",
+      "amenities": [
+        "management terminal",
+        "records storage",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "workstations",
+          "price_cents": 82000
+        },
+        {
+          "name": "furnishings",
+          "price_cents": 82000
+        },
+        {
+          "name": "security",
+          "price_cents": 82000
+        }
+      ],
+      "income_potential": {
+        "mode": "business",
+        "estimated_monthly_gross_cents": 75000,
+        "estimated_monthly_operating_cost_cents": 22500,
+        "requires_active_operation": true,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m010",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "roadcrest-energy",
+      "nearby_business_location_id": "roadcrest-energy-redstone",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "union-community-hall",
+      "name": "Union Community Hall",
+      "type": "office",
+      "borough": "Eastborough",
+      "district": "Union Terrace",
+      "coordinates": null,
+      "purchase_price_cents": 11000000,
+      "monthly_rent_cents": 95000,
+      "garage_capacity": 2,
+      "interior_description": "Reception, desks and meeting room; Union Terrace exterior context.",
+      "amenities": [
+        "management terminal",
+        "records storage",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "workstations",
+          "price_cents": 110000
+        },
+        {
+          "name": "furnishings",
+          "price_cents": 110000
+        },
+        {
+          "name": "security",
+          "price_cents": 110000
+        }
+      ],
+      "income_potential": {
+        "mode": "business",
+        "estimated_monthly_gross_cents": 95000,
+        "estimated_monthly_operating_cost_cents": 28500,
+        "requires_active_operation": true,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m030",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "cypress-kitchen",
+      "nearby_business_location_id": "cypress-kitchen-union-terrace",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "belmont-garden-house",
+      "name": "Belmont Garden House",
+      "type": "house",
+      "borough": "Eastborough",
+      "district": "Belmont",
+      "coordinates": null,
+      "purchase_price_cents": 15500000,
+      "monthly_rent_cents": 120000,
+      "garage_capacity": 2,
+      "interior_description": "Separate kitchen, living room and private bedrooms; Belmont exterior context.",
+      "amenities": [
+        "bed",
+        "wardrobe",
+        "save terminal",
+        "garden",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "furniture",
+          "price_cents": 155000
+        },
+        {
+          "name": "garden",
+          "price_cents": 155000
+        },
+        {
+          "name": "security",
+          "price_cents": 155000
+        }
+      ],
+      "income_potential": {
+        "mode": "rental",
+        "estimated_monthly_gross_cents": 120000,
+        "estimated_monthly_operating_cost_cents": 36000,
+        "requires_active_operation": false,
+        "requires_vacant_unit": true
+      },
+      "unlock": {
+        "mission_id": "m030",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "crownstay",
+      "nearby_business_location_id": "crownstay-belmont",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "eastgate-station-lockup",
+      "name": "Eastgate Station Lockup",
+      "type": "garage",
+      "borough": "Eastborough",
+      "district": "Eastgate",
+      "coordinates": null,
+      "purchase_price_cents": 2600000,
+      "monthly_rent_cents": 25000,
+      "garage_capacity": 2,
+      "interior_description": "Marked parking bays with durable concrete floor; Eastgate exterior context.",
+      "amenities": [
+        "vehicle storage",
+        "lighting"
+      ],
+      "upgrades": [
+        {
+          "name": "security",
+          "price_cents": 26000
+        },
+        {
+          "name": "lighting",
+          "price_cents": 26000
+        },
+        {
+          "name": "storage racks",
+          "price_cents": 26000
+        }
+      ],
+      "income_potential": {
+        "mode": "none",
+        "estimated_monthly_gross_cents": 0,
+        "estimated_monthly_operating_cost_cents": 0,
+        "requires_active_operation": false,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m010",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "printforge",
+      "nearby_business_location_id": "printforge-eastgate",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "foundry-brick-loft",
+      "name": "Foundry Brick Loft",
+      "type": "apartment",
+      "borough": "Eastborough",
+      "district": "Foundry Heights",
+      "coordinates": null,
+      "purchase_price_cents": 7000000,
+      "monthly_rent_cents": 65000,
+      "garage_capacity": 1,
+      "interior_description": "Compact living room, fitted kitchen and bedroom; Foundry Heights exterior context.",
+      "amenities": [
+        "bed",
+        "wardrobe",
+        "save terminal",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "furniture",
+          "price_cents": 70000
+        },
+        {
+          "name": "lighting",
+          "price_cents": 70000
+        },
+        {
+          "name": "storage",
+          "price_cents": 70000
+        }
+      ],
+      "income_potential": {
+        "mode": "rental",
+        "estimated_monthly_gross_cents": 65000,
+        "estimated_monthly_operating_cost_cents": 19500,
+        "requires_active_operation": false,
+        "requires_vacant_unit": true
+      },
+      "unlock": {
+        "mission_id": "m010",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "bayou-crunch",
+      "nearby_business_location_id": "bayou-crunch-foundry-heights",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "kingsfield-market-units",
+      "name": "Kingsfield Market Units",
+      "type": "retail",
+      "borough": "Eastborough",
+      "district": "Kingsfield",
+      "coordinates": null,
+      "purchase_price_cents": 13500000,
+      "monthly_rent_cents": 115000,
+      "garage_capacity": 2,
+      "interior_description": "Sales floor, counter and stockroom; Kingsfield exterior context.",
+      "amenities": [
+        "checkout",
+        "inventory storage",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "shelving",
+          "price_cents": 135000
+        },
+        {
+          "name": "signage",
+          "price_cents": 135000
+        },
+        {
+          "name": "security",
+          "price_cents": 135000
+        }
+      ],
+      "income_potential": {
+        "mode": "business",
+        "estimated_monthly_gross_cents": 115000,
+        "estimated_monthly_operating_cost_cents": 34500,
+        "requires_active_operation": true,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m030",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "cable-harbor",
+      "nearby_business_location_id": "cable-harbor-kingsfield",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "redstone-night-hall",
+      "name": "Redstone Night Hall",
+      "type": "nightclub",
+      "borough": "Eastborough",
+      "district": "Redstone",
+      "coordinates": null,
+      "purchase_price_cents": 18500000,
+      "monthly_rent_cents": 170000,
+      "garage_capacity": 3,
+      "interior_description": "Sound-treated dance floor, bar and backstage room; Redstone exterior context.",
+      "amenities": [
+        "event space",
+        "management terminal",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "sound system",
+          "price_cents": 185000
+        },
+        {
+          "name": "lighting",
+          "price_cents": 185000
+        },
+        {
+          "name": "furnishings",
+          "price_cents": 185000
+        }
+      ],
+      "income_potential": {
+        "mode": "business",
+        "estimated_monthly_gross_cents": 170000,
+        "estimated_monthly_operating_cost_cents": 51000,
+        "requires_active_operation": true,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m030",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "roadcrest-energy",
+      "nearby_business_location_id": "roadcrest-energy-redstone",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "union-terrace-retreat",
+      "name": "Union Terrace Retreat",
+      "type": "safehouse",
+      "borough": "Eastborough",
+      "district": "Union Terrace",
+      "coordinates": null,
+      "purchase_price_cents": 5200000,
+      "monthly_rent_cents": 50000,
+      "garage_capacity": 1,
+      "interior_description": "Discreet furnished room with secure entry; Union Terrace exterior context.",
+      "amenities": [
+        "bed",
+        "save terminal",
+        "storage",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "locks",
+          "price_cents": 52000
+        },
+        {
+          "name": "storage",
+          "price_cents": 52000
+        },
+        {
+          "name": "furnishings",
+          "price_cents": 52000
+        }
+      ],
+      "income_potential": {
+        "mode": "none",
+        "estimated_monthly_gross_cents": 0,
+        "estimated_monthly_operating_cost_cents": 0,
+        "requires_active_operation": false,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m010",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "cypress-kitchen",
+      "nearby_business_location_id": "cypress-kitchen-union-terrace",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "belmont-service-court",
+      "name": "Belmont Service Court",
+      "type": "repair_shop",
+      "borough": "Eastborough",
+      "district": "Belmont",
+      "coordinates": null,
+      "purchase_price_cents": 11500000,
+      "monthly_rent_cents": 100000,
+      "garage_capacity": 4,
+      "interior_description": "Service bays, tool benches and customer counter; Belmont exterior context.",
+      "amenities": [
+        "vehicle repair",
+        "parts storage",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "lifts",
+          "price_cents": 115000
+        },
+        {
+          "name": "diagnostics",
+          "price_cents": 115000
+        },
+        {
+          "name": "tools",
+          "price_cents": 115000
+        }
+      ],
+      "income_potential": {
+        "mode": "business",
+        "estimated_monthly_gross_cents": 100000,
+        "estimated_monthly_operating_cost_cents": 30000,
+        "requires_active_operation": true,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m030",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "crownstay",
+      "nearby_business_location_id": "crownstay-belmont",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "eastgate-transit-yard",
+      "name": "Eastgate Transit Yard",
+      "type": "garage",
+      "borough": "Eastborough",
+      "district": "Eastgate",
+      "coordinates": null,
+      "purchase_price_cents": 13500000,
+      "monthly_rent_cents": 120000,
+      "garage_capacity": 12,
+      "interior_description": "Marked parking bays with durable concrete floor; Eastgate exterior context.",
+      "amenities": [
+        "vehicle storage",
+        "lighting"
+      ],
+      "upgrades": [
+        {
+          "name": "security",
+          "price_cents": 135000
+        },
+        {
+          "name": "lighting",
+          "price_cents": 135000
+        },
+        {
+          "name": "storage racks",
+          "price_cents": 135000
+        }
+      ],
+      "income_potential": {
+        "mode": "none",
+        "estimated_monthly_gross_cents": 0,
+        "estimated_monthly_operating_cost_cents": 0,
+        "requires_active_operation": false,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m030",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "nexora",
+      "nearby_business_location_id": "nexora-eastgate",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "foundry-south-warehouse",
+      "name": "Foundry South Warehouse",
+      "type": "warehouse",
+      "borough": "Eastborough",
+      "district": "Foundry Heights",
+      "coordinates": null,
+      "purchase_price_cents": 21000000,
+      "monthly_rent_cents": 180000,
+      "garage_capacity": 8,
+      "interior_description": "High-ceiling loading floor and dispatch alcove; Foundry Heights exterior context.",
+      "amenities": [
+        "loading dock",
+        "inventory storage",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "racking",
+          "price_cents": 210000
+        },
+        {
+          "name": "security",
+          "price_cents": 210000
+        },
+        {
+          "name": "loading equipment",
+          "price_cents": 210000
+        }
+      ],
+      "income_potential": {
+        "mode": "business",
+        "estimated_monthly_gross_cents": 180000,
+        "estimated_monthly_operating_cost_cents": 54000,
+        "requires_active_operation": true,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m030",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "game-vault",
+      "nearby_business_location_id": "game-vault-foundry-heights",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "freight-harbor-depot",
+      "name": "Freight Harbor Depot",
+      "type": "warehouse",
+      "borough": "Iron Docks",
+      "district": "Freight Harbor",
+      "coordinates": null,
+      "purchase_price_cents": 28000000,
+      "monthly_rent_cents": 240000,
+      "garage_capacity": 10,
+      "interior_description": "High-ceiling loading floor and dispatch alcove; Freight Harbor exterior context.",
+      "amenities": [
+        "loading dock",
+        "inventory storage",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "racking",
+          "price_cents": 280000
+        },
+        {
+          "name": "security",
+          "price_cents": 280000
+        },
+        {
+          "name": "loading equipment",
+          "price_cents": 280000
+        }
+      ],
+      "income_potential": {
+        "mode": "business",
+        "estimated_monthly_gross_cents": 240000,
+        "estimated_monthly_operating_cost_cents": 72000,
+        "requires_active_operation": true,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m030",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "swift-parcel",
+      "nearby_business_location_id": "swift-parcel-freight-harbor",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "steelworks-motor-shed",
+      "name": "Steelworks Motor Shed",
+      "type": "repair_shop",
+      "borough": "Iron Docks",
+      "district": "Steelworks",
+      "coordinates": null,
+      "purchase_price_cents": 12500000,
+      "monthly_rent_cents": 110000,
+      "garage_capacity": 6,
+      "interior_description": "Service bays, tool benches and customer counter; Steelworks exterior context.",
+      "amenities": [
+        "vehicle repair",
+        "parts storage",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "lifts",
+          "price_cents": 125000
+        },
+        {
+          "name": "diagnostics",
+          "price_cents": 125000
+        },
+        {
+          "name": "tools",
+          "price_cents": 125000
+        }
+      ],
+      "income_potential": {
+        "mode": "business",
+        "estimated_monthly_gross_cents": 110000,
+        "estimated_monthly_operating_cost_cents": 33000,
+        "requires_active_operation": true,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m030",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "ember-bowl",
+      "nearby_business_location_id": "ember-bowl-steelworks",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "dockside-workers-flat",
+      "name": "Dockside Workers Flat",
+      "type": "apartment",
+      "borough": "Iron Docks",
+      "district": "Dockside",
+      "coordinates": null,
+      "purchase_price_cents": 4200000,
+      "monthly_rent_cents": 40000,
+      "garage_capacity": 0,
+      "interior_description": "Compact living room, fitted kitchen and bedroom; Dockside exterior context.",
+      "amenities": [
+        "bed",
+        "wardrobe",
+        "save terminal"
+      ],
+      "upgrades": [
+        {
+          "name": "furniture",
+          "price_cents": 42000
+        },
+        {
+          "name": "lighting",
+          "price_cents": 42000
+        },
+        {
+          "name": "storage",
+          "price_cents": 42000
+        }
+      ],
+      "income_potential": {
+        "mode": "rental",
+        "estimated_monthly_gross_cents": 40000,
+        "estimated_monthly_operating_cost_cents": 12000,
+        "requires_active_operation": false,
+        "requires_vacant_unit": true
+      },
+      "unlock": {
+        "mission_id": "m010",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "ugn-connect",
+      "nearby_business_location_id": "ugn-connect-dockside",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "blackwater-freight-hall",
+      "name": "Blackwater Freight Hall",
+      "type": "warehouse",
+      "borough": "Iron Docks",
+      "district": "Blackwater",
+      "coordinates": null,
+      "purchase_price_cents": 36000000,
+      "monthly_rent_cents": 310000,
+      "garage_capacity": 12,
+      "interior_description": "High-ceiling loading floor and dispatch alcove; Blackwater exterior context.",
+      "amenities": [
+        "loading dock",
+        "inventory storage",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "racking",
+          "price_cents": 360000
+        },
+        {
+          "name": "security",
+          "price_cents": 360000
+        },
+        {
+          "name": "loading equipment",
+          "price_cents": 360000
+        }
+      ],
+      "income_potential": {
+        "mode": "business",
+        "estimated_monthly_gross_cents": 310000,
+        "estimated_monthly_operating_cost_cents": 93000,
+        "requires_active_operation": true,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m060",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "crossroads-diner",
+      "nearby_business_location_id": "crossroads-diner-blackwater",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "terminal-nine-fleet-yard",
+      "name": "Terminal Nine Fleet Yard",
+      "type": "garage",
+      "borough": "Iron Docks",
+      "district": "Terminal Nine",
+      "coordinates": null,
+      "purchase_price_cents": 24000000,
+      "monthly_rent_cents": 210000,
+      "garage_capacity": 20,
+      "interior_description": "Marked parking bays with durable concrete floor; Terminal Nine exterior context.",
+      "amenities": [
+        "vehicle storage",
+        "lighting"
+      ],
+      "upgrades": [
+        {
+          "name": "security",
+          "price_cents": 240000
+        },
+        {
+          "name": "lighting",
+          "price_cents": 240000
+        },
+        {
+          "name": "storage racks",
+          "price_cents": 240000
+        }
+      ],
+      "income_potential": {
+        "mode": "none",
+        "estimated_monthly_gross_cents": 0,
+        "estimated_monthly_operating_cost_cents": 0,
+        "requires_active_operation": false,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m030",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "bulk-harbor",
+      "nearby_business_location_id": "bulk-harbor-terminal-nine",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "southpoint-cottage",
+      "name": "Southpoint Cottage",
+      "type": "house",
+      "borough": "Iron Docks",
+      "district": "Southpoint",
+      "coordinates": null,
+      "purchase_price_cents": 8500000,
+      "monthly_rent_cents": 75000,
+      "garage_capacity": 1,
+      "interior_description": "Separate kitchen, living room and private bedrooms; Southpoint exterior context.",
+      "amenities": [
+        "bed",
+        "wardrobe",
+        "save terminal",
+        "garden",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "furniture",
+          "price_cents": 85000
+        },
+        {
+          "name": "garden",
+          "price_cents": 85000
+        },
+        {
+          "name": "security",
+          "price_cents": 85000
+        }
+      ],
+      "income_potential": {
+        "mode": "rental",
+        "estimated_monthly_gross_cents": 75000,
+        "estimated_monthly_operating_cost_cents": 22500,
+        "requires_active_operation": false,
+        "requires_vacant_unit": true
+      },
+      "unlock": {
+        "mission_id": "m010",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "sonic-vale",
+      "nearby_business_location_id": "sonic-vale-southpoint",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "freight-harbor-dispatch",
+      "name": "Freight Harbor Dispatch",
+      "type": "office",
+      "borough": "Iron Docks",
+      "district": "Freight Harbor",
+      "coordinates": null,
+      "purchase_price_cents": 11500000,
+      "monthly_rent_cents": 100000,
+      "garage_capacity": 2,
+      "interior_description": "Reception, desks and meeting room; Freight Harbor exterior context.",
+      "amenities": [
+        "management terminal",
+        "records storage",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "workstations",
+          "price_cents": 115000
+        },
+        {
+          "name": "furnishings",
+          "price_cents": 115000
+        },
+        {
+          "name": "security",
+          "price_cents": 115000
+        }
+      ],
+      "income_potential": {
+        "mode": "business",
+        "estimated_monthly_gross_cents": 100000,
+        "estimated_monthly_operating_cost_cents": 30000,
+        "requires_active_operation": true,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m030",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "circuit-depot",
+      "nearby_business_location_id": "circuit-depot-freight-harbor",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "steelworks-tool-store",
+      "name": "Steelworks Tool Store",
+      "type": "retail",
+      "borough": "Iron Docks",
+      "district": "Steelworks",
+      "coordinates": null,
+      "purchase_price_cents": 7800000,
+      "monthly_rent_cents": 70000,
+      "garage_capacity": 1,
+      "interior_description": "Sales floor, counter and stockroom; Steelworks exterior context.",
+      "amenities": [
+        "checkout",
+        "inventory storage",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "shelving",
+          "price_cents": 78000
+        },
+        {
+          "name": "signage",
+          "price_cents": 78000
+        },
+        {
+          "name": "security",
+          "price_cents": 78000
+        }
+      ],
+      "income_potential": {
+        "mode": "business",
+        "estimated_monthly_gross_cents": 70000,
+        "estimated_monthly_operating_cost_cents": 21000,
+        "requires_active_operation": true,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m010",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "crown-cinema",
+      "nearby_business_location_id": "crown-cinema-steelworks",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "dockside-rest-house",
+      "name": "Dockside Rest House",
+      "type": "safehouse",
+      "borough": "Iron Docks",
+      "district": "Dockside",
+      "coordinates": null,
+      "purchase_price_cents": 3500000,
+      "monthly_rent_cents": 35000,
+      "garage_capacity": 1,
+      "interior_description": "Discreet furnished room with secure entry; Dockside exterior context.",
+      "amenities": [
+        "bed",
+        "save terminal",
+        "storage",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "locks",
+          "price_cents": 35000
+        },
+        {
+          "name": "storage",
+          "price_cents": 35000
+        },
+        {
+          "name": "furnishings",
+          "price_cents": 35000
+        }
+      ],
+      "income_potential": {
+        "mode": "none",
+        "estimated_monthly_gross_cents": 0,
+        "estimated_monthly_operating_cost_cents": 0,
+        "requires_active_operation": false,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m010",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "orbit-relay",
+      "nearby_business_location_id": "orbit-relay-dockside",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "blackwater-service-garage",
+      "name": "Blackwater Service Garage",
+      "type": "repair_shop",
+      "borough": "Iron Docks",
+      "district": "Blackwater",
+      "coordinates": null,
+      "purchase_price_cents": 14500000,
+      "monthly_rent_cents": 130000,
+      "garage_capacity": 6,
+      "interior_description": "Service bays, tool benches and customer counter; Blackwater exterior context.",
+      "amenities": [
+        "vehicle repair",
+        "parts storage",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "lifts",
+          "price_cents": 145000
+        },
+        {
+          "name": "diagnostics",
+          "price_cents": 145000
+        },
+        {
+          "name": "tools",
+          "price_cents": 145000
+        }
+      ],
+      "income_potential": {
+        "mode": "business",
+        "estimated_monthly_gross_cents": 130000,
+        "estimated_monthly_operating_cost_cents": 39000,
+        "requires_active_operation": true,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m030",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "crossroads-diner",
+      "nearby_business_location_id": "crossroads-diner-blackwater",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "terminal-nine-cold-store",
+      "name": "Terminal Nine Cold Store",
+      "type": "warehouse",
+      "borough": "Iron Docks",
+      "district": "Terminal Nine",
+      "coordinates": null,
+      "purchase_price_cents": 42000000,
+      "monthly_rent_cents": 350000,
+      "garage_capacity": 10,
+      "interior_description": "High-ceiling loading floor and dispatch alcove; Terminal Nine exterior context.",
+      "amenities": [
+        "loading dock",
+        "inventory storage",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "racking",
+          "price_cents": 420000
+        },
+        {
+          "name": "security",
+          "price_cents": 420000
+        },
+        {
+          "name": "loading equipment",
+          "price_cents": 420000
+        }
+      ],
+      "income_potential": {
+        "mode": "business",
+        "estimated_monthly_gross_cents": 350000,
+        "estimated_monthly_operating_cost_cents": 105000,
+        "requires_active_operation": true,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m060",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "bulk-harbor",
+      "nearby_business_location_id": "bulk-harbor-terminal-nine",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "southpoint-marina-lockup",
+      "name": "Southpoint Marina Lockup",
+      "type": "garage",
+      "borough": "Iron Docks",
+      "district": "Southpoint",
+      "coordinates": null,
+      "purchase_price_cents": 4800000,
+      "monthly_rent_cents": 45000,
+      "garage_capacity": 3,
+      "interior_description": "Marked parking bays with durable concrete floor; Southpoint exterior context.",
+      "amenities": [
+        "vehicle storage",
+        "lighting"
+      ],
+      "upgrades": [
+        {
+          "name": "security",
+          "price_cents": 48000
+        },
+        {
+          "name": "lighting",
+          "price_cents": 48000
+        },
+        {
+          "name": "storage racks",
+          "price_cents": 48000
+        }
+      ],
+      "income_potential": {
+        "mode": "none",
+        "estimated_monthly_gross_cents": 0,
+        "estimated_monthly_operating_cost_cents": 0,
+        "requires_active_operation": false,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m010",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "sonic-vale",
+      "nearby_business_location_id": "sonic-vale-southpoint",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "freight-harbor-truck-court",
+      "name": "Freight Harbor Truck Court",
+      "type": "garage",
+      "borough": "Iron Docks",
+      "district": "Freight Harbor",
+      "coordinates": null,
+      "purchase_price_cents": 18500000,
+      "monthly_rent_cents": 160000,
+      "garage_capacity": 16,
+      "interior_description": "Marked parking bays with durable concrete floor; Freight Harbor exterior context.",
+      "amenities": [
+        "vehicle storage",
+        "lighting"
+      ],
+      "upgrades": [
+        {
+          "name": "security",
+          "price_cents": 185000
+        },
+        {
+          "name": "lighting",
+          "price_cents": 185000
+        },
+        {
+          "name": "storage racks",
+          "price_cents": 185000
+        }
+      ],
+      "income_potential": {
+        "mode": "none",
+        "estimated_monthly_gross_cents": 0,
+        "estimated_monthly_operating_cost_cents": 0,
+        "requires_active_operation": false,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m030",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "windowcrest",
+      "nearby_business_location_id": "windowcrest-freight-harbor",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "steelworks-foreman-flat",
+      "name": "Steelworks Foreman Flat",
+      "type": "apartment",
+      "borough": "Iron Docks",
+      "district": "Steelworks",
+      "coordinates": null,
+      "purchase_price_cents": 4900000,
+      "monthly_rent_cents": 45000,
+      "garage_capacity": 1,
+      "interior_description": "Compact living room, fitted kitchen and bedroom; Steelworks exterior context.",
+      "amenities": [
+        "bed",
+        "wardrobe",
+        "save terminal",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "furniture",
+          "price_cents": 49000
+        },
+        {
+          "name": "lighting",
+          "price_cents": 49000
+        },
+        {
+          "name": "storage",
+          "price_cents": 49000
+        }
+      ],
+      "income_potential": {
+        "mode": "rental",
+        "estimated_monthly_gross_cents": 45000,
+        "estimated_monthly_operating_cost_cents": 13500,
+        "requires_active_operation": false,
+        "requires_vacant_unit": true
+      },
+      "unlock": {
+        "mission_id": "m010",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "sound-current",
+      "nearby_business_location_id": "sound-current-steelworks",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "dockside-supply-shop",
+      "name": "Dockside Supply Shop",
+      "type": "retail",
+      "borough": "Iron Docks",
+      "district": "Dockside",
+      "coordinates": null,
+      "purchase_price_cents": 6500000,
+      "monthly_rent_cents": 60000,
+      "garage_capacity": 1,
+      "interior_description": "Sales floor, counter and stockroom; Dockside exterior context.",
+      "amenities": [
+        "checkout",
+        "inventory storage",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "shelving",
+          "price_cents": 65000
+        },
+        {
+          "name": "signage",
+          "price_cents": 65000
+        },
+        {
+          "name": "security",
+          "price_cents": 65000
+        }
+      ],
+      "income_potential": {
+        "mode": "business",
+        "estimated_monthly_gross_cents": 60000,
+        "estimated_monthly_operating_cost_cents": 18000,
+        "requires_active_operation": true,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m010",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "rivet-rail",
+      "nearby_business_location_id": "rivet-rail-dockside",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "blackwater-office-annex",
+      "name": "Blackwater Office Annex",
+      "type": "office",
+      "borough": "Iron Docks",
+      "district": "Blackwater",
+      "coordinates": null,
+      "purchase_price_cents": 13500000,
+      "monthly_rent_cents": 120000,
+      "garage_capacity": 3,
+      "interior_description": "Reception, desks and meeting room; Blackwater exterior context.",
+      "amenities": [
+        "management terminal",
+        "records storage",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "workstations",
+          "price_cents": 135000
+        },
+        {
+          "name": "furnishings",
+          "price_cents": 135000
+        },
+        {
+          "name": "security",
+          "price_cents": 135000
+        }
+      ],
+      "income_potential": {
+        "mode": "business",
+        "estimated_monthly_gross_cents": 120000,
+        "estimated_monthly_operating_cost_cents": 36000,
+        "requires_active_operation": true,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m030",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "crossroads-diner",
+      "nearby_business_location_id": "crossroads-diner-blackwater",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "terminal-nine-crew-quarters",
+      "name": "Terminal Nine Crew Quarters",
+      "type": "safehouse",
+      "borough": "Iron Docks",
+      "district": "Terminal Nine",
+      "coordinates": null,
+      "purchase_price_cents": 5500000,
+      "monthly_rent_cents": 50000,
+      "garage_capacity": 1,
+      "interior_description": "Discreet furnished room with secure entry; Terminal Nine exterior context.",
+      "amenities": [
+        "bed",
+        "save terminal",
+        "storage",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "locks",
+          "price_cents": 55000
+        },
+        {
+          "name": "storage",
+          "price_cents": 55000
+        },
+        {
+          "name": "furnishings",
+          "price_cents": 55000
+        }
+      ],
+      "income_potential": {
+        "mode": "none",
+        "estimated_monthly_gross_cents": 0,
+        "estimated_monthly_operating_cost_cents": 0,
+        "requires_active_operation": false,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m010",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "bulk-harbor",
+      "nearby_business_location_id": "bulk-harbor-terminal-nine",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "southpoint-harbor-house",
+      "name": "Southpoint Harbor House",
+      "type": "house",
+      "borough": "Iron Docks",
+      "district": "Southpoint",
+      "coordinates": null,
+      "purchase_price_cents": 12000000,
+      "monthly_rent_cents": 95000,
+      "garage_capacity": 2,
+      "interior_description": "Separate kitchen, living room and private bedrooms; Southpoint exterior context.",
+      "amenities": [
+        "bed",
+        "wardrobe",
+        "save terminal",
+        "garden",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "furniture",
+          "price_cents": 120000
+        },
+        {
+          "name": "garden",
+          "price_cents": 120000
+        },
+        {
+          "name": "security",
+          "price_cents": 120000
+        }
+      ],
+      "income_potential": {
+        "mode": "rental",
+        "estimated_monthly_gross_cents": 95000,
+        "estimated_monthly_operating_cost_cents": 28500,
+        "requires_active_operation": false,
+        "requires_vacant_unit": true
+      },
+      "unlock": {
+        "mission_id": "m030",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "sonic-vale",
+      "nearby_business_location_id": "sonic-vale-southpoint",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "freight-harbor-customs-shed",
+      "name": "Freight Harbor Customs Shed",
+      "type": "warehouse",
+      "borough": "Iron Docks",
+      "district": "Freight Harbor",
+      "coordinates": null,
+      "purchase_price_cents": 19500000,
+      "monthly_rent_cents": 170000,
+      "garage_capacity": 8,
+      "interior_description": "High-ceiling loading floor and dispatch alcove; Freight Harbor exterior context.",
+      "amenities": [
+        "loading dock",
+        "inventory storage",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "racking",
+          "price_cents": 195000
+        },
+        {
+          "name": "security",
+          "price_cents": 195000
+        },
+        {
+          "name": "loading equipment",
+          "price_cents": 195000
+        }
+      ],
+      "income_potential": {
+        "mode": "business",
+        "estimated_monthly_gross_cents": 170000,
+        "estimated_monthly_operating_cost_cents": 51000,
+        "requires_active_operation": true,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m030",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "mesa-moon",
+      "nearby_business_location_id": "mesa-moon-freight-harbor",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "steelworks-night-canteen",
+      "name": "Steelworks Night Canteen",
+      "type": "retail",
+      "borough": "Iron Docks",
+      "district": "Steelworks",
+      "coordinates": null,
+      "purchase_price_cents": 8800000,
+      "monthly_rent_cents": 80000,
+      "garage_capacity": 2,
+      "interior_description": "Sales floor, counter and stockroom; Steelworks exterior context.",
+      "amenities": [
+        "checkout",
+        "inventory storage",
+        "vehicle storage"
+      ],
+      "upgrades": [
+        {
+          "name": "shelving",
+          "price_cents": 88000
+        },
+        {
+          "name": "signage",
+          "price_cents": 88000
+        },
+        {
+          "name": "security",
+          "price_cents": 88000
+        }
+      ],
+      "income_potential": {
+        "mode": "business",
+        "estimated_monthly_gross_cents": 80000,
+        "estimated_monthly_operating_cost_cents": 24000,
+        "requires_active_operation": true,
+        "requires_vacant_unit": false
+      },
+      "unlock": {
+        "mission_id": "m010",
+        "starter_rental": false,
+        "requires_owner_consent": false
+      },
+      "owner_character_id": null,
+      "owner_business_id": null,
+      "nearby_business_id": "pace-union",
+      "nearby_business_location_id": "pace-union-steelworks",
+      "asset_id": null,
+      "implementation_status": "design_only"
+    }
+  ]
+}

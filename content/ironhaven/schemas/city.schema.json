@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "boroughs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "districts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "coordinates": {
+                  "type": "null"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "coordinates",
+                "id",
+                "name"
+              ]
+            }
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "districts",
+          "id",
+          "name"
+        ]
+      }
+    },
+    "implementation_status": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "schema_version": {
+      "type": "string"
+    },
+    "state": {
+      "type": "string"
+    },
+    "universe": {
+      "type": "string"
+    },
+    "world_size_m": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      }
+    }
+  },
+  "required": [
+    "boroughs",
+    "implementation_status",
+    "name",
+    "schema_version",
+    "state",
+    "universe",
+    "world_size_m"
+  ]
+}

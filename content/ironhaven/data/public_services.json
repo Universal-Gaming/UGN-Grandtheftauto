@@ -1,0 +1,1339 @@
+{
+  "schema_version": "1.0.0",
+  "universe": "UGN: Ironhaven",
+  "implementation_status": "design_only",
+  "source_sha256": {
+    "ironhaven_vehicles.json": "174aad176de989acf14edccda2b868b109c29dee5fd8384a170a2e006b9c4c42",
+    "ironhaven_campaign.json": "3e6d3b703273e11262e0792abdad8eb3e0be533106c482d83bf510af8e3c3b03",
+    "ironhaven_economy.json": "5e121a1f74cbdeb10ed9ab5114dd1474ceb2dffabe9a1ec5a7f9f6867ffe829c",
+    "ironhaven_characters.json": "51ff8f401cdd23fcecf9460d6ea74c10b4a8f0b7490e909405b774eb3897606e",
+    "ironhaven_radio.json": "5ddc677e562cb53d5920708a1092eb0028fa5090151f303899e7bd3766b64cc7",
+    "ironhaven_properties.json": "101b4c8e1a8317283d37cbde4966b54b960aeef4ddb620a33680270b2cac229e",
+    "ironhaven_brands.json": "39c4ace3bea3a54e366e11f0dc36095a185b66f1caa68e55eade08a45346034a"
+  },
+  "agencies": [
+    {
+      "id": "ihpd",
+      "name": "Ironhaven Police Department",
+      "role": "Police",
+      "palette": "navy and silver",
+      "uniform": "Navy duty shirt, silver fictional shield, dark trousers",
+      "services": "patrol, investigation and fictional incident response",
+      "character_ids": [
+        "detective-lena-ortiz",
+        "imani-cross",
+        "aaron-beck",
+        "mae-sutter",
+        "noah-finch"
+      ]
+    },
+    {
+      "id": "ihfr",
+      "name": "Ironhaven Fire & Rescue",
+      "role": "Fire and rescue",
+      "palette": "crimson and ivory",
+      "uniform": "Charcoal turnout gear, reflective amber bands, crimson helmet",
+      "services": "fire suppression and rescue minigames",
+      "character_ids": [
+        "cora-hale",
+        "benji-cole"
+      ]
+    },
+    {
+      "id": "havencare",
+      "name": "HavenCare Medical",
+      "role": "Medical",
+      "palette": "teal and white",
+      "uniform": "Teal scrub top or white ambulance jacket, dark trousers",
+      "services": "patient transport and hospital recovery",
+      "character_ids": [
+        "leah-ames",
+        "dr-simon-hart",
+        "avery-stone"
+      ]
+    },
+    {
+      "id": "hmt",
+      "name": "Haven Metropolitan Transit",
+      "role": "Transit",
+      "palette": "blue and amber",
+      "uniform": "Blue driver jacket, amber name patch",
+      "services": "bus and rail passenger service",
+      "character_ids": [
+        "dale-foster",
+        "sana-brooks",
+        "milo-penn",
+        "felix-arden"
+      ]
+    },
+    {
+      "id": "harbor-authority",
+      "name": "Ironhaven Harbor Authority",
+      "role": "Harbor operations",
+      "palette": "slate and orange",
+      "uniform": "Slate workwear, orange visibility vest",
+      "services": "port safety and freight support",
+      "character_ids": [
+        "ruth-calder"
+      ]
+    }
+  ],
+  "facilities": [
+    {
+      "id": "svc-1-ihpd",
+      "agency_id": "ihpd",
+      "name": "Capital Square Precinct",
+      "type": "precinct",
+      "borough": "Crown Island",
+      "district": "Capital Square",
+      "coordinates": null,
+      "open_hours": "24/7",
+      "interior_brief": "Public reception, interview rooms and staff garage",
+      "asset_id": null
+    },
+    {
+      "id": "svc-1-ihfr",
+      "agency_id": "ihfr",
+      "name": "Meridian Heights Fire Station",
+      "type": "fire_station",
+      "borough": "Crown Island",
+      "district": "Meridian Heights",
+      "coordinates": null,
+      "open_hours": "24/7",
+      "interior_brief": "Apparatus bays, crew quarters and equipment room",
+      "asset_id": null
+    },
+    {
+      "id": "svc-1-havencare",
+      "agency_id": "havencare",
+      "name": "Haven Medical Center",
+      "type": "hospital",
+      "borough": "Crown Island",
+      "district": "Neon Quarter",
+      "coordinates": null,
+      "open_hours": "24/7",
+      "interior_brief": "Reception, treatment bays and ambulance entrance",
+      "asset_id": null
+    },
+    {
+      "id": "svc-1-hmt",
+      "agency_id": "hmt",
+      "name": "Exchange District Transit Hub",
+      "type": "transit_hub",
+      "borough": "Crown Island",
+      "district": "Exchange District",
+      "coordinates": null,
+      "open_hours": "05:00\u201301:00",
+      "interior_brief": "Ticket hall, accessible platforms and passenger shelter",
+      "asset_id": null
+    },
+    {
+      "id": "svc-1-harbor-authority",
+      "agency_id": "harbor-authority",
+      "name": "Harbor Point Service Office",
+      "type": "service_office",
+      "borough": "Crown Island",
+      "district": "Harbor Point",
+      "coordinates": null,
+      "open_hours": "05:00\u201301:00",
+      "interior_brief": "Public counter, dispatch office and staff yard",
+      "asset_id": null
+    },
+    {
+      "id": "svc-2-ihpd",
+      "agency_id": "ihpd",
+      "name": "Brickhaven Precinct",
+      "type": "precinct",
+      "borough": "Westport",
+      "district": "Brickhaven",
+      "coordinates": null,
+      "open_hours": "24/7",
+      "interior_brief": "Public reception, interview rooms and staff garage",
+      "asset_id": null
+    },
+    {
+      "id": "svc-2-ihfr",
+      "agency_id": "ihfr",
+      "name": "Millstone Fire Station",
+      "type": "fire_station",
+      "borough": "Westport",
+      "district": "Millstone",
+      "coordinates": null,
+      "open_hours": "24/7",
+      "interior_brief": "Apparatus bays, crew quarters and equipment room",
+      "asset_id": null
+    },
+    {
+      "id": "svc-2-havencare",
+      "agency_id": "havencare",
+      "name": "Copper Hill Hospital",
+      "type": "hospital",
+      "borough": "Westport",
+      "district": "Copper Hill",
+      "coordinates": null,
+      "open_hours": "24/7",
+      "interior_brief": "Reception, treatment bays and ambulance entrance",
+      "asset_id": null
+    },
+    {
+      "id": "svc-2-hmt",
+      "agency_id": "hmt",
+      "name": "Old Junction Transit Hub",
+      "type": "transit_hub",
+      "borough": "Westport",
+      "district": "Old Junction",
+      "coordinates": null,
+      "open_hours": "05:00\u201301:00",
+      "interior_brief": "Ticket hall, accessible platforms and passenger shelter",
+      "asset_id": null
+    },
+    {
+      "id": "svc-2-harbor-authority",
+      "agency_id": "harbor-authority",
+      "name": "Riverside Service Office",
+      "type": "service_office",
+      "borough": "Westport",
+      "district": "Riverside",
+      "coordinates": null,
+      "open_hours": "05:00\u201301:00",
+      "interior_brief": "Public counter, dispatch office and staff yard",
+      "asset_id": null
+    },
+    {
+      "id": "svc-3-ihpd",
+      "agency_id": "ihpd",
+      "name": "Silver Oaks Precinct",
+      "type": "precinct",
+      "borough": "Northridge",
+      "district": "Silver Oaks",
+      "coordinates": null,
+      "open_hours": "24/7",
+      "interior_brief": "Public reception, interview rooms and staff garage",
+      "asset_id": null
+    },
+    {
+      "id": "svc-3-ihfr",
+      "agency_id": "ihfr",
+      "name": "Northgate Fire Station",
+      "type": "fire_station",
+      "borough": "Northridge",
+      "district": "Northgate",
+      "coordinates": null,
+      "open_hours": "24/7",
+      "interior_brief": "Apparatus bays, crew quarters and equipment room",
+      "asset_id": null
+    },
+    {
+      "id": "svc-3-havencare",
+      "agency_id": "havencare",
+      "name": "Cedar Park Hospital",
+      "type": "hospital",
+      "borough": "Northridge",
+      "district": "Cedar Park",
+      "coordinates": null,
+      "open_hours": "24/7",
+      "interior_brief": "Reception, treatment bays and ambulance entrance",
+      "asset_id": null
+    },
+    {
+      "id": "svc-3-hmt",
+      "agency_id": "hmt",
+      "name": "Skyline Airport Transit Hub",
+      "type": "transit_hub",
+      "borough": "Northridge",
+      "district": "Skyline Airport",
+      "coordinates": null,
+      "open_hours": "05:00\u201301:00",
+      "interior_brief": "Ticket hall, accessible platforms and passenger shelter",
+      "asset_id": null
+    },
+    {
+      "id": "svc-3-harbor-authority",
+      "agency_id": "harbor-authority",
+      "name": "Brookfield Service Office",
+      "type": "service_office",
+      "borough": "Northridge",
+      "district": "Brookfield",
+      "coordinates": null,
+      "open_hours": "05:00\u201301:00",
+      "interior_brief": "Public counter, dispatch office and staff yard",
+      "asset_id": null
+    },
+    {
+      "id": "svc-4-ihpd",
+      "agency_id": "ihpd",
+      "name": "Eastgate Precinct",
+      "type": "precinct",
+      "borough": "Eastborough",
+      "district": "Eastgate",
+      "coordinates": null,
+      "open_hours": "24/7",
+      "interior_brief": "Public reception, interview rooms and staff garage",
+      "asset_id": null
+    },
+    {
+      "id": "svc-4-ihfr",
+      "agency_id": "ihfr",
+      "name": "Foundry Heights Fire Station",
+      "type": "fire_station",
+      "borough": "Eastborough",
+      "district": "Foundry Heights",
+      "coordinates": null,
+      "open_hours": "24/7",
+      "interior_brief": "Apparatus bays, crew quarters and equipment room",
+      "asset_id": null
+    },
+    {
+      "id": "svc-4-havencare",
+      "agency_id": "havencare",
+      "name": "Kingsfield Hospital",
+      "type": "hospital",
+      "borough": "Eastborough",
+      "district": "Kingsfield",
+      "coordinates": null,
+      "open_hours": "24/7",
+      "interior_brief": "Reception, treatment bays and ambulance entrance",
+      "asset_id": null
+    },
+    {
+      "id": "svc-4-hmt",
+      "agency_id": "hmt",
+      "name": "Redstone Transit Hub",
+      "type": "transit_hub",
+      "borough": "Eastborough",
+      "district": "Redstone",
+      "coordinates": null,
+      "open_hours": "05:00\u201301:00",
+      "interior_brief": "Ticket hall, accessible platforms and passenger shelter",
+      "asset_id": null
+    },
+    {
+      "id": "svc-4-harbor-authority",
+      "agency_id": "harbor-authority",
+      "name": "Union Terrace Service Office",
+      "type": "service_office",
+      "borough": "Eastborough",
+      "district": "Union Terrace",
+      "coordinates": null,
+      "open_hours": "05:00\u201301:00",
+      "interior_brief": "Public counter, dispatch office and staff yard",
+      "asset_id": null
+    },
+    {
+      "id": "svc-5-ihpd",
+      "agency_id": "ihpd",
+      "name": "Freight Harbor Precinct",
+      "type": "precinct",
+      "borough": "Iron Docks",
+      "district": "Freight Harbor",
+      "coordinates": null,
+      "open_hours": "24/7",
+      "interior_brief": "Public reception, interview rooms and staff garage",
+      "asset_id": null
+    },
+    {
+      "id": "svc-5-ihfr",
+      "agency_id": "ihfr",
+      "name": "Steelworks Fire Station",
+      "type": "fire_station",
+      "borough": "Iron Docks",
+      "district": "Steelworks",
+      "coordinates": null,
+      "open_hours": "24/7",
+      "interior_brief": "Apparatus bays, crew quarters and equipment room",
+      "asset_id": null
+    },
+    {
+      "id": "svc-5-havencare",
+      "agency_id": "havencare",
+      "name": "Dockside Hospital",
+      "type": "hospital",
+      "borough": "Iron Docks",
+      "district": "Dockside",
+      "coordinates": null,
+      "open_hours": "24/7",
+      "interior_brief": "Reception, treatment bays and ambulance entrance",
+      "asset_id": null
+    },
+    {
+      "id": "svc-5-hmt",
+      "agency_id": "hmt",
+      "name": "Blackwater Transit Hub",
+      "type": "transit_hub",
+      "borough": "Iron Docks",
+      "district": "Blackwater",
+      "coordinates": null,
+      "open_hours": "05:00\u201301:00",
+      "interior_brief": "Ticket hall, accessible platforms and passenger shelter",
+      "asset_id": null
+    },
+    {
+      "id": "svc-5-harbor-authority",
+      "agency_id": "harbor-authority",
+      "name": "Terminal Nine Service Office",
+      "type": "service_office",
+      "borough": "Iron Docks",
+      "district": "Terminal Nine",
+      "coordinates": null,
+      "open_hours": "05:00\u201301:00",
+      "interior_brief": "Public counter, dispatch office and staff yard",
+      "asset_id": null
+    }
+  ],
+  "vehicles": [
+    {
+      "id": "svc-vehicle-patrol",
+      "agency_id": "ihpd",
+      "name": "Marshal Patrol",
+      "base_vehicle_id": "bravern-marshal",
+      "seats": 4,
+      "top_speed_kmh": 210,
+      "livery": "navy white with original agency lettering",
+      "asset_id": null,
+      "requires_specialized_model": true,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "svc-vehicle-response",
+      "agency_id": "ihpd",
+      "name": "Meridian Response",
+      "base_vehicle_id": "kanzori-meridian",
+      "seats": 4,
+      "top_speed_kmh": 190,
+      "livery": "navy silver with original agency lettering",
+      "asset_id": null,
+      "requires_specialized_model": true,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "svc-vehicle-supervisor",
+      "agency_id": "ihpd",
+      "name": "Concorde Supervisor",
+      "base_vehicle_id": "hoshin-concorde",
+      "seats": 4,
+      "top_speed_kmh": 180,
+      "livery": "silver navy with original agency lettering",
+      "asset_id": null,
+      "requires_specialized_model": true,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "svc-vehicle-rescue",
+      "agency_id": "ihfr",
+      "name": "Rescue Carrier",
+      "base_vehicle_id": "rammont-cargojet",
+      "seats": 4,
+      "top_speed_kmh": 120,
+      "livery": "crimson ivory with original agency lettering",
+      "asset_id": null,
+      "requires_specialized_model": true,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "svc-vehicle-engine",
+      "agency_id": "ihfr",
+      "name": "Fire Engine",
+      "base_vehicle_id": null,
+      "seats": 6,
+      "top_speed_kmh": 100,
+      "livery": "crimson ivory with original agency lettering",
+      "asset_id": null,
+      "requires_specialized_model": true,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "svc-vehicle-ladder",
+      "agency_id": "ihfr",
+      "name": "Ladder Truck",
+      "base_vehicle_id": null,
+      "seats": 4,
+      "top_speed_kmh": 95,
+      "livery": "crimson ivory with original agency lettering",
+      "asset_id": null,
+      "requires_specialized_model": true,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "svc-vehicle-ambulance",
+      "agency_id": "havencare",
+      "name": "Medical Transport",
+      "base_vehicle_id": "gravemont-atlas-cargo",
+      "seats": 4,
+      "top_speed_kmh": 130,
+      "livery": "white teal with original agency lettering",
+      "asset_id": null,
+      "requires_specialized_model": true,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "svc-vehicle-medical-response",
+      "agency_id": "havencare",
+      "name": "Medical Response",
+      "base_vehicle_id": "kanzori-meridian",
+      "seats": 4,
+      "top_speed_kmh": 160,
+      "livery": "white teal with original agency lettering",
+      "asset_id": null,
+      "requires_specialized_model": true,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "svc-vehicle-citybus",
+      "agency_id": "hmt",
+      "name": "City Bus",
+      "base_vehicle_id": null,
+      "seats": 40,
+      "top_speed_kmh": 90,
+      "livery": "blue amber with original agency lettering",
+      "asset_id": null,
+      "requires_specialized_model": true,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "svc-vehicle-rail",
+      "agency_id": "hmt",
+      "name": "Metro Railcar",
+      "base_vehicle_id": null,
+      "seats": 80,
+      "top_speed_kmh": 80,
+      "livery": "blue silver with original agency lettering",
+      "asset_id": null,
+      "requires_specialized_model": true,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "svc-vehicle-portvan",
+      "agency_id": "harbor-authority",
+      "name": "Port Service Van",
+      "base_vehicle_id": "rammont-cargojet",
+      "seats": 3,
+      "top_speed_kmh": 110,
+      "livery": "slate orange with original agency lettering",
+      "asset_id": null,
+      "requires_specialized_model": true,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "svc-vehicle-porttruck",
+      "agency_id": "harbor-authority",
+      "name": "Port Utility Truck",
+      "base_vehicle_id": null,
+      "seats": 3,
+      "top_speed_kmh": 100,
+      "livery": "slate orange with original agency lettering",
+      "asset_id": null,
+      "requires_specialized_model": true,
+      "implementation_status": "design_only"
+    }
+  ],
+  "transit_routes": [
+    {
+      "id": "hmt-bus-1",
+      "name": "Crown Island Bus Loop",
+      "mode": "bus",
+      "agency_id": "hmt",
+      "stops": [
+        {
+          "id": "stop-1-1-1",
+          "borough": "Crown Island",
+          "district": "Capital Square",
+          "coordinates": null
+        },
+        {
+          "id": "stop-1-1-2",
+          "borough": "Crown Island",
+          "district": "Meridian Heights",
+          "coordinates": null
+        },
+        {
+          "id": "stop-1-1-3",
+          "borough": "Crown Island",
+          "district": "Neon Quarter",
+          "coordinates": null
+        },
+        {
+          "id": "stop-1-1-4",
+          "borough": "Crown Island",
+          "district": "Exchange District",
+          "coordinates": null
+        },
+        {
+          "id": "stop-1-1-5",
+          "borough": "Crown Island",
+          "district": "Harbor Point",
+          "coordinates": null
+        },
+        {
+          "id": "stop-1-1-6",
+          "borough": "Crown Island",
+          "district": "Royal Park",
+          "coordinates": null
+        }
+      ],
+      "fare_cents": 250,
+      "headway_game_minutes": 15,
+      "service_start": "05:00",
+      "service_end": "01:00",
+      "vehicle_id": "svc-vehicle-citybus",
+      "road_or_track_binding": null
+    },
+    {
+      "id": "hmt-rail-1",
+      "name": "Crown Island Rail Loop",
+      "mode": "rail",
+      "agency_id": "hmt",
+      "stops": [
+        {
+          "id": "stop-1-2-1",
+          "borough": "Crown Island",
+          "district": "Capital Square",
+          "coordinates": null
+        },
+        {
+          "id": "stop-1-2-2",
+          "borough": "Crown Island",
+          "district": "Neon Quarter",
+          "coordinates": null
+        },
+        {
+          "id": "stop-1-2-3",
+          "borough": "Crown Island",
+          "district": "Harbor Point",
+          "coordinates": null
+        },
+        {
+          "id": "stop-1-2-4",
+          "borough": "Crown Island",
+          "district": "Royal Park",
+          "coordinates": null
+        }
+      ],
+      "fare_cents": 325,
+      "headway_game_minutes": 25,
+      "service_start": "05:00",
+      "service_end": "01:00",
+      "vehicle_id": "svc-vehicle-rail",
+      "road_or_track_binding": null
+    },
+    {
+      "id": "hmt-bus-2",
+      "name": "Westport Bus Loop",
+      "mode": "bus",
+      "agency_id": "hmt",
+      "stops": [
+        {
+          "id": "stop-2-1-1",
+          "borough": "Westport",
+          "district": "Brickhaven",
+          "coordinates": null
+        },
+        {
+          "id": "stop-2-1-2",
+          "borough": "Westport",
+          "district": "Millstone",
+          "coordinates": null
+        },
+        {
+          "id": "stop-2-1-3",
+          "borough": "Westport",
+          "district": "Copper Hill",
+          "coordinates": null
+        },
+        {
+          "id": "stop-2-1-4",
+          "borough": "Westport",
+          "district": "Old Junction",
+          "coordinates": null
+        },
+        {
+          "id": "stop-2-1-5",
+          "borough": "Westport",
+          "district": "Riverside",
+          "coordinates": null
+        },
+        {
+          "id": "stop-2-1-6",
+          "borough": "Westport",
+          "district": "Ashwood",
+          "coordinates": null
+        }
+      ],
+      "fare_cents": 250,
+      "headway_game_minutes": 15,
+      "service_start": "05:00",
+      "service_end": "01:00",
+      "vehicle_id": "svc-vehicle-citybus",
+      "road_or_track_binding": null
+    },
+    {
+      "id": "hmt-rail-2",
+      "name": "Westport Rail Loop",
+      "mode": "rail",
+      "agency_id": "hmt",
+      "stops": [
+        {
+          "id": "stop-2-2-1",
+          "borough": "Westport",
+          "district": "Brickhaven",
+          "coordinates": null
+        },
+        {
+          "id": "stop-2-2-2",
+          "borough": "Westport",
+          "district": "Copper Hill",
+          "coordinates": null
+        },
+        {
+          "id": "stop-2-2-3",
+          "borough": "Westport",
+          "district": "Riverside",
+          "coordinates": null
+        },
+        {
+          "id": "stop-2-2-4",
+          "borough": "Westport",
+          "district": "Ashwood",
+          "coordinates": null
+        }
+      ],
+      "fare_cents": 325,
+      "headway_game_minutes": 25,
+      "service_start": "05:00",
+      "service_end": "01:00",
+      "vehicle_id": "svc-vehicle-rail",
+      "road_or_track_binding": null
+    },
+    {
+      "id": "hmt-bus-3",
+      "name": "Northridge Bus Loop",
+      "mode": "bus",
+      "agency_id": "hmt",
+      "stops": [
+        {
+          "id": "stop-3-1-1",
+          "borough": "Northridge",
+          "district": "Silver Oaks",
+          "coordinates": null
+        },
+        {
+          "id": "stop-3-1-2",
+          "borough": "Northridge",
+          "district": "Northgate",
+          "coordinates": null
+        },
+        {
+          "id": "stop-3-1-3",
+          "borough": "Northridge",
+          "district": "Cedar Park",
+          "coordinates": null
+        },
+        {
+          "id": "stop-3-1-4",
+          "borough": "Northridge",
+          "district": "Skyline Airport",
+          "coordinates": null
+        },
+        {
+          "id": "stop-3-1-5",
+          "borough": "Northridge",
+          "district": "Brookfield",
+          "coordinates": null
+        },
+        {
+          "id": "stop-3-1-6",
+          "borough": "Northridge",
+          "district": "Summit Hills",
+          "coordinates": null
+        }
+      ],
+      "fare_cents": 250,
+      "headway_game_minutes": 15,
+      "service_start": "05:00",
+      "service_end": "01:00",
+      "vehicle_id": "svc-vehicle-citybus",
+      "road_or_track_binding": null
+    },
+    {
+      "id": "hmt-rail-3",
+      "name": "Northridge Rail Loop",
+      "mode": "rail",
+      "agency_id": "hmt",
+      "stops": [
+        {
+          "id": "stop-3-2-1",
+          "borough": "Northridge",
+          "district": "Silver Oaks",
+          "coordinates": null
+        },
+        {
+          "id": "stop-3-2-2",
+          "borough": "Northridge",
+          "district": "Cedar Park",
+          "coordinates": null
+        },
+        {
+          "id": "stop-3-2-3",
+          "borough": "Northridge",
+          "district": "Brookfield",
+          "coordinates": null
+        },
+        {
+          "id": "stop-3-2-4",
+          "borough": "Northridge",
+          "district": "Summit Hills",
+          "coordinates": null
+        }
+      ],
+      "fare_cents": 325,
+      "headway_game_minutes": 25,
+      "service_start": "05:00",
+      "service_end": "01:00",
+      "vehicle_id": "svc-vehicle-rail",
+      "road_or_track_binding": null
+    },
+    {
+      "id": "hmt-bus-4",
+      "name": "Eastborough Bus Loop",
+      "mode": "bus",
+      "agency_id": "hmt",
+      "stops": [
+        {
+          "id": "stop-4-1-1",
+          "borough": "Eastborough",
+          "district": "Eastgate",
+          "coordinates": null
+        },
+        {
+          "id": "stop-4-1-2",
+          "borough": "Eastborough",
+          "district": "Foundry Heights",
+          "coordinates": null
+        },
+        {
+          "id": "stop-4-1-3",
+          "borough": "Eastborough",
+          "district": "Kingsfield",
+          "coordinates": null
+        },
+        {
+          "id": "stop-4-1-4",
+          "borough": "Eastborough",
+          "district": "Redstone",
+          "coordinates": null
+        },
+        {
+          "id": "stop-4-1-5",
+          "borough": "Eastborough",
+          "district": "Union Terrace",
+          "coordinates": null
+        },
+        {
+          "id": "stop-4-1-6",
+          "borough": "Eastborough",
+          "district": "Belmont",
+          "coordinates": null
+        }
+      ],
+      "fare_cents": 250,
+      "headway_game_minutes": 15,
+      "service_start": "05:00",
+      "service_end": "01:00",
+      "vehicle_id": "svc-vehicle-citybus",
+      "road_or_track_binding": null
+    },
+    {
+      "id": "hmt-rail-4",
+      "name": "Eastborough Rail Loop",
+      "mode": "rail",
+      "agency_id": "hmt",
+      "stops": [
+        {
+          "id": "stop-4-2-1",
+          "borough": "Eastborough",
+          "district": "Eastgate",
+          "coordinates": null
+        },
+        {
+          "id": "stop-4-2-2",
+          "borough": "Eastborough",
+          "district": "Kingsfield",
+          "coordinates": null
+        },
+        {
+          "id": "stop-4-2-3",
+          "borough": "Eastborough",
+          "district": "Union Terrace",
+          "coordinates": null
+        },
+        {
+          "id": "stop-4-2-4",
+          "borough": "Eastborough",
+          "district": "Belmont",
+          "coordinates": null
+        }
+      ],
+      "fare_cents": 325,
+      "headway_game_minutes": 25,
+      "service_start": "05:00",
+      "service_end": "01:00",
+      "vehicle_id": "svc-vehicle-rail",
+      "road_or_track_binding": null
+    },
+    {
+      "id": "hmt-bus-5",
+      "name": "Iron Docks Bus Loop",
+      "mode": "bus",
+      "agency_id": "hmt",
+      "stops": [
+        {
+          "id": "stop-5-1-1",
+          "borough": "Iron Docks",
+          "district": "Freight Harbor",
+          "coordinates": null
+        },
+        {
+          "id": "stop-5-1-2",
+          "borough": "Iron Docks",
+          "district": "Steelworks",
+          "coordinates": null
+        },
+        {
+          "id": "stop-5-1-3",
+          "borough": "Iron Docks",
+          "district": "Dockside",
+          "coordinates": null
+        },
+        {
+          "id": "stop-5-1-4",
+          "borough": "Iron Docks",
+          "district": "Blackwater",
+          "coordinates": null
+        },
+        {
+          "id": "stop-5-1-5",
+          "borough": "Iron Docks",
+          "district": "Terminal Nine",
+          "coordinates": null
+        },
+        {
+          "id": "stop-5-1-6",
+          "borough": "Iron Docks",
+          "district": "Southpoint",
+          "coordinates": null
+        }
+      ],
+      "fare_cents": 250,
+      "headway_game_minutes": 15,
+      "service_start": "05:00",
+      "service_end": "01:00",
+      "vehicle_id": "svc-vehicle-citybus",
+      "road_or_track_binding": null
+    },
+    {
+      "id": "hmt-rail-5",
+      "name": "Iron Docks Rail Loop",
+      "mode": "rail",
+      "agency_id": "hmt",
+      "stops": [
+        {
+          "id": "stop-5-2-1",
+          "borough": "Iron Docks",
+          "district": "Freight Harbor",
+          "coordinates": null
+        },
+        {
+          "id": "stop-5-2-2",
+          "borough": "Iron Docks",
+          "district": "Dockside",
+          "coordinates": null
+        },
+        {
+          "id": "stop-5-2-3",
+          "borough": "Iron Docks",
+          "district": "Terminal Nine",
+          "coordinates": null
+        },
+        {
+          "id": "stop-5-2-4",
+          "borough": "Iron Docks",
+          "district": "Southpoint",
+          "coordinates": null
+        }
+      ],
+      "fare_cents": 325,
+      "headway_game_minutes": 25,
+      "service_start": "05:00",
+      "service_end": "01:00",
+      "vehicle_id": "svc-vehicle-rail",
+      "road_or_track_binding": null
+    },
+    {
+      "id": "hmt-link-1",
+      "name": "Crown Island \u2013 Westport Express",
+      "mode": "bus",
+      "agency_id": "hmt",
+      "stops": [
+        {
+          "id": "link-stop-1-1",
+          "borough": "Crown Island",
+          "district": "Exchange District",
+          "coordinates": null
+        },
+        {
+          "id": "link-stop-1-2",
+          "borough": "Westport",
+          "district": "Old Junction",
+          "coordinates": null
+        }
+      ],
+      "fare_cents": 400,
+      "headway_game_minutes": 30,
+      "service_start": "05:00",
+      "service_end": "01:00",
+      "vehicle_id": "svc-vehicle-citybus",
+      "road_or_track_binding": null
+    },
+    {
+      "id": "hmt-link-2",
+      "name": "Westport \u2013 Northridge Express",
+      "mode": "bus",
+      "agency_id": "hmt",
+      "stops": [
+        {
+          "id": "link-stop-2-1",
+          "borough": "Westport",
+          "district": "Old Junction",
+          "coordinates": null
+        },
+        {
+          "id": "link-stop-2-2",
+          "borough": "Northridge",
+          "district": "Skyline Airport",
+          "coordinates": null
+        }
+      ],
+      "fare_cents": 400,
+      "headway_game_minutes": 30,
+      "service_start": "05:00",
+      "service_end": "01:00",
+      "vehicle_id": "svc-vehicle-citybus",
+      "road_or_track_binding": null
+    },
+    {
+      "id": "hmt-link-3",
+      "name": "Northridge \u2013 Eastborough Express",
+      "mode": "bus",
+      "agency_id": "hmt",
+      "stops": [
+        {
+          "id": "link-stop-3-1",
+          "borough": "Northridge",
+          "district": "Skyline Airport",
+          "coordinates": null
+        },
+        {
+          "id": "link-stop-3-2",
+          "borough": "Eastborough",
+          "district": "Redstone",
+          "coordinates": null
+        }
+      ],
+      "fare_cents": 400,
+      "headway_game_minutes": 30,
+      "service_start": "05:00",
+      "service_end": "01:00",
+      "vehicle_id": "svc-vehicle-citybus",
+      "road_or_track_binding": null
+    },
+    {
+      "id": "hmt-link-4",
+      "name": "Eastborough \u2013 Iron Docks Express",
+      "mode": "bus",
+      "agency_id": "hmt",
+      "stops": [
+        {
+          "id": "link-stop-4-1",
+          "borough": "Eastborough",
+          "district": "Redstone",
+          "coordinates": null
+        },
+        {
+          "id": "link-stop-4-2",
+          "borough": "Iron Docks",
+          "district": "Blackwater",
+          "coordinates": null
+        }
+      ],
+      "fare_cents": 400,
+      "headway_game_minutes": 30,
+      "service_start": "05:00",
+      "service_end": "01:00",
+      "vehicle_id": "svc-vehicle-citybus",
+      "road_or_track_binding": null
+    }
+  ],
+  "wanted": {
+    "levels": [
+      {
+        "stars": 0,
+        "label": "Normal",
+        "max_active_units": 0,
+        "search_game_seconds": 0
+      },
+      {
+        "stars": 1,
+        "label": "Investigation",
+        "max_active_units": 1,
+        "search_game_seconds": 30
+      },
+      {
+        "stars": 2,
+        "label": "Local pursuit",
+        "max_active_units": 2,
+        "search_game_seconds": 45
+      },
+      {
+        "stars": 3,
+        "label": "Expanded response",
+        "max_active_units": 3,
+        "search_game_seconds": 60
+      },
+      {
+        "stars": 4,
+        "label": "Special response",
+        "max_active_units": 4,
+        "search_game_seconds": 75
+      },
+      {
+        "stars": 5,
+        "label": "Major incident",
+        "max_active_units": 6,
+        "search_game_seconds": 90
+      },
+      {
+        "stars": 6,
+        "label": "Maximum response",
+        "max_active_units": 8,
+        "search_game_seconds": 120
+      }
+    ],
+    "states": [
+      "idle",
+      "investigate",
+      "pursue",
+      "search",
+      "resolved"
+    ],
+    "transitions": [
+      {
+        "from": "idle",
+        "event": "fictional_incident_confirmed",
+        "to": "investigate"
+      },
+      {
+        "from": "investigate",
+        "event": "game_detection",
+        "to": "pursue"
+      },
+      {
+        "from": "pursue",
+        "event": "game_detection_lost",
+        "to": "search"
+      },
+      {
+        "from": "search",
+        "event": "game_detection",
+        "to": "pursue"
+      },
+      {
+        "from": "search",
+        "event": "search_timer_complete",
+        "to": "resolved"
+      },
+      {
+        "from": "resolved",
+        "event": "reset",
+        "to": "idle"
+      }
+    ],
+    "rules": [
+      "Clamp stars to 0\u20136; incident severity is a game-defined integer.",
+      "Only advance search timer while simulation active and detection false.",
+      "On search completion reduce one star, reset timer; resolve at zero.",
+      "Pause freezes timers; arrest or respawn clears encounter state.",
+      "Respect global NPC budget; no real-world police tactics modeled."
+    ]
+  },
+  "dispatch": [
+    {
+      "id": "dispatch-01",
+      "agency_id": "ihpd",
+      "event": "incident",
+      "script": "Central to patrol: a new incident marker is available."
+    },
+    {
+      "id": "dispatch-02",
+      "agency_id": "ihpd",
+      "event": "pursuit",
+      "script": "Central: active encounter. Follow the game objective."
+    },
+    {
+      "id": "dispatch-03",
+      "agency_id": "ihpd",
+      "event": "search",
+      "script": "Central: search phase active."
+    },
+    {
+      "id": "dispatch-04",
+      "agency_id": "ihpd",
+      "event": "resolved",
+      "script": "Central: incident closed. Resume patrol."
+    },
+    {
+      "id": "dispatch-05",
+      "agency_id": "ihfr",
+      "event": "fire",
+      "script": "Rescue dispatch: a building needs assistance."
+    },
+    {
+      "id": "dispatch-06",
+      "agency_id": "ihfr",
+      "event": "complete",
+      "script": "Rescue dispatch: scene cleared. Return to station."
+    },
+    {
+      "id": "dispatch-07",
+      "agency_id": "havencare",
+      "event": "medical",
+      "script": "Medical dispatch: patient pickup available."
+    },
+    {
+      "id": "dispatch-08",
+      "agency_id": "havencare",
+      "event": "arrival",
+      "script": "HavenCare: treatment bay ready."
+    },
+    {
+      "id": "dispatch-09",
+      "agency_id": "hmt",
+      "event": "delay",
+      "script": "Transit control: service delay. Check route display."
+    },
+    {
+      "id": "dispatch-10",
+      "agency_id": "hmt",
+      "event": "arrival",
+      "script": "Transit control: next stop is ready."
+    },
+    {
+      "id": "dispatch-11",
+      "agency_id": "harbor-authority",
+      "event": "cargo",
+      "script": "Harbor control: a cargo service request is available."
+    },
+    {
+      "id": "dispatch-12",
+      "agency_id": "harbor-authority",
+      "event": "complete",
+      "script": "Harbor control: service request completed."
+    }
+  ],
+  "activities": [
+    {
+      "id": "service-ihpd",
+      "agency_id": "ihpd",
+      "objective": "Complete fictional patrol checkpoint course",
+      "required_capabilities": [
+        "navigation",
+        "incident_events"
+      ],
+      "reward_cents": 0,
+      "existing_job_id": null,
+      "failure_conditions": [
+        "player cancels",
+        "required entity unavailable",
+        "objective timer expires"
+      ],
+      "status": "design_only"
+    },
+    {
+      "id": "service-ihfr",
+      "agency_id": "ihfr",
+      "objective": "Complete rescue interaction and return to station",
+      "required_capabilities": [
+        "navigation",
+        "rescue_interaction"
+      ],
+      "reward_cents": 0,
+      "existing_job_id": null,
+      "failure_conditions": [
+        "player cancels",
+        "required entity unavailable",
+        "objective timer expires"
+      ],
+      "status": "design_only"
+    },
+    {
+      "id": "service-havencare",
+      "agency_id": "havencare",
+      "objective": "Transport patient to assigned hospital",
+      "required_capabilities": [
+        "vehicle",
+        "patient_interaction"
+      ],
+      "reward_cents": 70000,
+      "existing_job_id": "job-24",
+      "failure_conditions": [
+        "player cancels",
+        "required entity unavailable",
+        "objective timer expires"
+      ],
+      "status": "design_only"
+    },
+    {
+      "id": "service-hmt",
+      "agency_id": "hmt",
+      "objective": "Complete scheduled passenger stops",
+      "required_capabilities": [
+        "vehicle",
+        "passenger_interaction"
+      ],
+      "reward_cents": 48000,
+      "existing_job_id": "job-09",
+      "failure_conditions": [
+        "player cancels",
+        "required entity unavailable",
+        "objective timer expires"
+      ],
+      "status": "design_only"
+    },
+    {
+      "id": "service-harbor-authority",
+      "agency_id": "harbor-authority",
+      "objective": "Complete dock cargo assignment",
+      "required_capabilities": [
+        "cargo_interaction"
+      ],
+      "reward_cents": 52000,
+      "existing_job_id": "job-14",
+      "failure_conditions": [
+        "player cancels",
+        "required entity unavailable",
+        "objective timer expires"
+      ],
+      "status": "design_only"
+    }
+  ],
+  "integration": {
+    "coordinates": "unbound; require actual world graph",
+    "dispatch": "fictional event bus; deduplicate incident IDs; cap active entities",
+    "medical_recovery_fee_cents": 15000,
+    "fee_status": "new proposed balancing value",
+    "billing": "integer cents; no offline accrual; existing job rewards authoritative",
+    "audio": "original scripts only; recordings pending",
+    "transit": "validate connected graph before enabling routes; no real travel estimates"
+  },
+  "validation": {
+    "reference_simulation_cases_passed": 5
+  }
+}

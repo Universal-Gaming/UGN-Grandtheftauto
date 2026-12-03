@@ -1,0 +1,193 @@
+{
+  "schema_version": "1.0.0",
+  "universe": "UGN: Ironhaven",
+  "name": "Ironhaven City",
+  "state": "Eastmont",
+  "world_size_m": [
+    8000,
+    8000
+  ],
+  "implementation_status": "design_only",
+  "boroughs": [
+    {
+      "id": "crown-island",
+      "name": "Crown Island",
+      "districts": [
+        {
+          "id": "capital-square",
+          "name": "Capital Square",
+          "coordinates": null
+        },
+        {
+          "id": "meridian-heights",
+          "name": "Meridian Heights",
+          "coordinates": null
+        },
+        {
+          "id": "neon-quarter",
+          "name": "Neon Quarter",
+          "coordinates": null
+        },
+        {
+          "id": "exchange-district",
+          "name": "Exchange District",
+          "coordinates": null
+        },
+        {
+          "id": "harbor-point",
+          "name": "Harbor Point",
+          "coordinates": null
+        },
+        {
+          "id": "royal-park",
+          "name": "Royal Park",
+          "coordinates": null
+        }
+      ]
+    },
+    {
+      "id": "westport",
+      "name": "Westport",
+      "districts": [
+        {
+          "id": "brickhaven",
+          "name": "Brickhaven",
+          "coordinates": null
+        },
+        {
+          "id": "millstone",
+          "name": "Millstone",
+          "coordinates": null
+        },
+        {
+          "id": "copper-hill",
+          "name": "Copper Hill",
+          "coordinates": null
+        },
+        {
+          "id": "old-junction",
+          "name": "Old Junction",
+          "coordinates": null
+        },
+        {
+          "id": "riverside",
+          "name": "Riverside",
+          "coordinates": null
+        },
+        {
+          "id": "ashwood",
+          "name": "Ashwood",
+          "coordinates": null
+        }
+      ]
+    },
+    {
+      "id": "northridge",
+      "name": "Northridge",
+      "districts": [
+        {
+          "id": "silver-oaks",
+          "name": "Silver Oaks",
+          "coordinates": null
+        },
+        {
+          "id": "northgate",
+          "name": "Northgate",
+          "coordinates": null
+        },
+        {
+          "id": "cedar-park",
+          "name": "Cedar Park",
+          "coordinates": null
+        },
+        {
+          "id": "skyline-airport",
+          "name": "Skyline Airport",
+          "coordinates": null
+        },
+        {
+          "id": "brookfield",
+          "name": "Brookfield",
+          "coordinates": null
+        },
+        {
+          "id": "summit-hills",
+          "name": "Summit Hills",
+          "coordinates": null
+        }
+      ]
+    },
+    {
+      "id": "eastborough",
+      "name": "Eastborough",
+      "districts": [
+        {
+          "id": "eastgate",
+          "name": "Eastgate",
+          "coordinates": null
+        },
+        {
+          "id": "foundry-heights",
+          "name": "Foundry Heights",
+          "coordinates": null
+        },
+        {
+          "id": "kingsfield",
+          "name": "Kingsfield",
+          "coordinates": null
+        },
+        {
+          "id": "redstone",
+          "name": "Redstone",
+          "coordinates": null
+        },
+        {
+          "id": "union-terrace",
+          "name": "Union Terrace",
+          "coordinates": null
+        },
+        {
+          "id": "belmont",
+          "name": "Belmont",
+          "coordinates": null
+        }
+      ]
+    },
+    {
+      "id": "iron-docks",
+      "name": "Iron Docks",
+      "districts": [
+        {
+          "id": "freight-harbor",
+          "name": "Freight Harbor",
+          "coordinates": null
+        },
+        {
+          "id": "steelworks",
+          "name": "Steelworks",
+          "coordinates": null
+        },
+        {
+          "id": "dockside",
+          "name": "Dockside",
+          "coordinates": null
+        },
+        {
+          "id": "blackwater",
+          "name": "Blackwater",
+          "coordinates": null
+        },
+        {
+          "id": "terminal-nine",
+          "name": "Terminal Nine",
+          "coordinates": null
+        },
+        {
+          "id": "southpoint",
+          "name": "Southpoint",
+          "coordinates": null
+        }
+      ]
+    }
+  ]
+}

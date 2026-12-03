@@ -1,0 +1,4290 @@
+{
+  "schema_version": "1.0.0",
+  "universe": "UGN: Ironhaven",
+  "organizations": [
+    {
+      "id": "independent",
+      "name": "Independent residents",
+      "type": "civilian",
+      "member_ids": [
+        "alex-mercer",
+        "mara-voss",
+        "iris-chen",
+        "dex-rowan",
+        "mina-park",
+        "theo-grant",
+        "luca-ferris",
+        "anya-reed",
+        "hector-moss",
+        "june-ellis",
+        "pia-lane",
+        "dina-marsh",
+        "oscar-wynn",
+        "clara-moss",
+        "faye-mercer",
+        "sloane-mercer",
+        "tariq-noble",
+        "ellis-crane",
+        "penny-shaw",
+        "rhea-sol",
+        "jules-marin",
+        "ned-rowan",
+        "alma-reyes",
+        "nora-vick",
+        "mack-doyle",
+        "zoe-vale"
+      ]
+    },
+    {
+      "id": "golden-mile",
+      "name": "Golden Mile Taxi",
+      "type": "business",
+      "member_ids": [
+        "eli-ward",
+        "rosa-ward",
+        "miles-keene"
+      ]
+    },
+    {
+      "id": "pike-garage",
+      "name": "Pike Garage",
+      "type": "business",
+      "member_ids": [
+        "jonah-pike",
+        "tessa-pike",
+        "owen-flint",
+        "finn-lake"
+      ]
+    },
+    {
+      "id": "vale-circle",
+      "name": "Vale Circle",
+      "type": "fictional criminal network",
+      "member_ids": [
+        "dorian-vale",
+        "cal-rook",
+        "vera-knox",
+        "silas-trent"
+      ]
+    },
+    {
+      "id": "meridian-consortium",
+      "name": "Meridian Development Consortium",
+      "type": "corporate",
+      "member_ids": [
+        "celeste-wynn",
+        "gideon-shaw",
+        "wes-alder",
+        "cyrus-vale"
+      ]
+    },
+    {
+      "id": "ihpd",
+      "name": "Ironhaven Police Department",
+      "type": "public service",
+      "member_ids": [
+        "detective-lena-ortiz",
+        "imani-cross",
+        "aaron-beck",
+        "mae-sutter",
+        "noah-finch"
+      ]
+    },
+    {
+      "id": "harbor-union",
+      "name": "Ironhaven Harbor Workers Union",
+      "type": "labor",
+      "member_ids": [
+        "nina-serrano",
+        "rafael-cruz",
+        "bea-holloway",
+        "perry-holt",
+        "gus-merritt"
+      ]
+    },
+    {
+      "id": "free-press",
+      "name": "Haven Free Press",
+      "type": "media",
+      "member_ids": [
+        "samir-bell",
+        "remy-fox",
+        "edwin-price"
+      ]
+    },
+    {
+      "id": "redstone-crew",
+      "name": "Redstone Motor Club",
+      "type": "street racing group",
+      "member_ids": [
+        "nolan-vick",
+        "jade-marlow"
+      ]
+    },
+    {
+      "id": "hmt",
+      "name": "Haven Metropolitan Transit",
+      "type": "public service",
+      "member_ids": [
+        "dale-foster",
+        "sana-brooks",
+        "milo-penn",
+        "felix-arden"
+      ]
+    },
+    {
+      "id": "harbor-authority",
+      "name": "Ironhaven Harbor Authority",
+      "type": "public service",
+      "member_ids": [
+        "ruth-calder"
+      ]
+    },
+    {
+      "id": "ihfr",
+      "name": "Ironhaven Fire & Rescue",
+      "type": "public service",
+      "member_ids": [
+        "cora-hale",
+        "benji-cole"
+      ]
+    },
+    {
+      "id": "havencare",
+      "name": "HavenCare Medical",
+      "type": "public service",
+      "member_ids": [
+        "leah-ames",
+        "dr-simon-hart",
+        "avery-stone"
+      ]
+    },
+    {
+      "id": "city-hall",
+      "name": "Ironhaven City Hall",
+      "type": "government",
+      "member_ids": [
+        "mabel-frost",
+        "victor-sloane",
+        "hana-wells"
+      ]
+    },
+    {
+      "id": "haven-air",
+      "name": "Haven Air Radio",
+      "type": "media",
+      "member_ids": [
+        "lila-monroe",
+        "marcus-dawn",
+        "seth-quinn"
+      ]
+    },
+    {
+      "id": "blackwater-syndicate",
+      "name": "Blackwater Syndicate",
+      "type": "fictional criminal network",
+      "member_ids": [
+        "ronan-black",
+        "kira-slate",
+        "brett-kade"
+      ]
+    }
+  ],
+  "characters": [
+    {
+      "id": "alex-mercer",
+      "name": "Alex Mercer",
+      "age": 32,
+      "occupation": "Customizable protagonist",
+      "home": {
+        "borough": "Westport",
+        "district": "Brickhaven"
+      },
+      "affiliation_id": "independent",
+      "relationships": [
+        {
+          "character_id": "mara-voss",
+          "type": "old friend"
+        }
+      ],
+      "biography": "Returns to Ironhaven seeking steady work and a fresh start; must choose between influence and independence.",
+      "personality": "guarded, adaptable",
+      "appearance": "customizable adult build and features",
+      "clothing": "customizable practical streetwear",
+      "voice_direction": "restrained, reflective",
+      "daily_schedule": [],
+      "mission_ids": [
+        "m001",
+        "m002",
+        "m003",
+        "m004",
+        "m005",
+        "m006",
+        "m007",
+        "m008",
+        "m009",
+        "m010",
+        "m011",
+        "m012",
+        "m013",
+        "m014",
+        "m015",
+        "m016",
+        "m017",
+        "m018",
+        "m019",
+        "m020",
+        "m021",
+        "m022",
+        "m023",
+        "m024",
+        "m025",
+        "m026",
+        "m027",
+        "m028",
+        "m029",
+        "m030",
+        "m031",
+        "m032",
+        "m033",
+        "m034",
+        "m035",
+        "m036",
+        "m037",
+        "m038",
+        "m039",
+        "m040",
+        "m041",
+        "m042",
+        "m043",
+        "m044",
+        "m045",
+        "m046",
+        "m047",
+        "m048",
+        "m049",
+        "m050",
+        "m051",
+        "m052",
+        "m053",
+        "m054",
+        "m055",
+        "m056",
+        "m057",
+        "m058",
+        "m059",
+        "m060",
+        "m061",
+        "m062",
+        "m063",
+        "m064",
+        "m065",
+        "m066",
+        "m067",
+        "m068",
+        "m069",
+        "m070",
+        "m071",
+        "m072",
+        "m073",
+        "m074",
+        "m075",
+        "m076",
+        "m077",
+        "m078",
+        "m079",
+        "m080",
+        "m081",
+        "m082",
+        "m083",
+        "m084",
+        "m085",
+        "m086",
+        "m087",
+        "m088",
+        "m089",
+        "m090",
+        "m091",
+        "m092",
+        "m093",
+        "m094",
+        "m095",
+        "m096",
+        "m097",
+        "m098",
+        "m099",
+        "m100"
+      ],
+      "npc_behavior": {
+        "role": "player",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "mara-voss",
+      "name": "Mara Voss",
+      "age": 31,
+      "occupation": "Freelance dispatcher",
+      "home": {
+        "borough": "Westport",
+        "district": "Brickhaven"
+      },
+      "affiliation_id": "independent",
+      "relationships": [
+        {
+          "character_id": "alex-mercer",
+          "type": "old friend"
+        }
+      ],
+      "biography": "Promises Alex a room and work while struggling with debts of her own.",
+      "personality": "resourceful, anxious",
+      "appearance": "dark bob, tired eyes",
+      "clothing": "leather jacket and jeans",
+      "voice_direction": "quick, warm with nervous pauses",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Freelance dispatcher",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [
+        "m001",
+        "m002",
+        "m005",
+        "m009",
+        "m018",
+        "m024",
+        "m032",
+        "m044",
+        "m051",
+        "m058",
+        "m077",
+        "m080",
+        "m091",
+        "m098",
+        "m099",
+        "m100"
+      ],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "mission_contact",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "eli-ward",
+      "name": "Eli Ward",
+      "age": 49,
+      "occupation": "Taxi driver",
+      "home": {
+        "borough": "Westport",
+        "district": "Old Junction"
+      },
+      "affiliation_id": "golden-mile",
+      "relationships": [
+        {
+          "character_id": "alex-mercer",
+          "type": "mentor"
+        }
+      ],
+      "biography": "Has driven the city for decades and wants to retire without owing anyone.",
+      "personality": "patient, wry",
+      "appearance": "broad face, graying curls",
+      "clothing": "taxi polo and windbreaker",
+      "voice_direction": "low, conversational",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Taxi driver",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [
+        "m003",
+        "m004",
+        "m007",
+        "m021",
+        "m028",
+        "m037",
+        "m041",
+        "m049",
+        "m053",
+        "m065",
+        "m072",
+        "m079",
+        "m087",
+        "m095"
+      ],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "mission_contact",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "jonah-pike",
+      "name": "Jonah Pike",
+      "age": 43,
+      "occupation": "Mechanic",
+      "home": {
+        "borough": "Westport",
+        "district": "Millstone"
+      },
+      "affiliation_id": "pike-garage",
+      "relationships": [
+        {
+          "character_id": "alex-mercer",
+          "type": "business ally"
+        }
+      ],
+      "biography": "Built a garage from salvaged equipment and is fighting to keep its lease.",
+      "personality": "practical, stubborn",
+      "appearance": "stocky, short beard",
+      "clothing": "oil-stained coveralls",
+      "voice_direction": "dry, gravelly",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Mechanic",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [
+        "m006",
+        "m008",
+        "m012",
+        "m017",
+        "m025",
+        "m033",
+        "m043",
+        "m052",
+        "m071",
+        "m074",
+        "m084",
+        "m092"
+      ],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "mission_contact",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "dorian-vale",
+      "name": "Dorian Vale",
+      "age": 52,
+      "occupation": "Business investor",
+      "home": {
+        "borough": "Crown Island",
+        "district": "Meridian Heights"
+      },
+      "affiliation_id": "vale-circle",
+      "relationships": [
+        {
+          "character_id": "alex-mercer",
+          "type": "patron with strings"
+        }
+      ],
+      "biography": "Uses investments and personal favors to maintain influence over the city's underground economy.",
+      "personality": "polished, controlling",
+      "appearance": "silver temples, lean build",
+      "clothing": "charcoal tailored suit",
+      "voice_direction": "measured, quietly commanding",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Business investor",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [
+        "m010",
+        "m011",
+        "m016",
+        "m020",
+        "m038",
+        "m046",
+        "m059",
+        "m068",
+        "m082",
+        "m089",
+        "m097"
+      ],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "mission_contact",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "celeste-wynn",
+      "name": "Celeste Wynn",
+      "age": 39,
+      "occupation": "Financial specialist",
+      "home": {
+        "borough": "Crown Island",
+        "district": "Exchange District"
+      },
+      "affiliation_id": "meridian-consortium",
+      "relationships": [
+        {
+          "character_id": "dorian-vale",
+          "type": "uneasy associate"
+        }
+      ],
+      "biography": "Understands the city's financial networks and seeks leverage against corrupt partners.",
+      "personality": "analytical, ambitious",
+      "appearance": "angular face, neat hair",
+      "clothing": "navy tailored suit",
+      "voice_direction": "precise, cool",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Financial specialist",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [
+        "m022",
+        "m023",
+        "m029",
+        "m030",
+        "m031",
+        "m034",
+        "m040",
+        "m042",
+        "m048",
+        "m054",
+        "m062",
+        "m067",
+        "m081",
+        "m088",
+        "m093"
+      ],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "mission_contact",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "detective-lena-ortiz",
+      "name": "Detective Lena Ortiz",
+      "age": 41,
+      "occupation": "Police detective",
+      "home": {
+        "borough": "Eastborough",
+        "district": "Eastgate"
+      },
+      "affiliation_id": "ihpd",
+      "relationships": [
+        {
+          "character_id": "samir-bell",
+          "type": "investigative contact"
+        }
+      ],
+      "biography": "Investigates corruption despite pressure from senior officials.",
+      "personality": "persistent, skeptical",
+      "appearance": "short dark hair, athletic build",
+      "clothing": "plainclothes coat and badge",
+      "voice_direction": "direct, controlled",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Police detective",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [
+        "m026",
+        "m036",
+        "m050",
+        "m055",
+        "m063",
+        "m070",
+        "m075",
+        "m085",
+        "m090"
+      ],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "mission_contact",
+        "routine": "day_shift",
+        "incident_response": "follow agency simulation",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "nina-serrano",
+      "name": "Nina Serrano",
+      "age": 36,
+      "occupation": "Harbor workers representative",
+      "home": {
+        "borough": "Iron Docks",
+        "district": "Dockside"
+      },
+      "affiliation_id": "harbor-union",
+      "relationships": [
+        {
+          "character_id": "alex-mercer",
+          "type": "potential ally"
+        }
+      ],
+      "biography": "Organizes workers seeking missing wages and fair contracts.",
+      "personality": "forthright, protective",
+      "appearance": "curly hair, strong shoulders",
+      "clothing": "work jacket and boots",
+      "voice_direction": "firm, energetic",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Harbor workers representative",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [
+        "m013",
+        "m014",
+        "m015",
+        "m019",
+        "m047",
+        "m057",
+        "m064",
+        "m069",
+        "m073",
+        "m076",
+        "m083",
+        "m094"
+      ],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "mission_contact",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "samir-bell",
+      "name": "Samir Bell",
+      "age": 38,
+      "occupation": "Investigative journalist",
+      "home": {
+        "borough": "Crown Island",
+        "district": "Neon Quarter"
+      },
+      "affiliation_id": "free-press",
+      "relationships": [
+        {
+          "character_id": "detective-lena-ortiz",
+          "type": "professional contact"
+        }
+      ],
+      "biography": "Follows financial corruption stories while protecting vulnerable sources.",
+      "personality": "curious, meticulous",
+      "appearance": "glasses, narrow face",
+      "clothing": "wool coat and messenger bag",
+      "voice_direction": "thoughtful, rapid when excited",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Investigative journalist",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [
+        "m027",
+        "m035",
+        "m039",
+        "m045",
+        "m056",
+        "m060",
+        "m061",
+        "m066",
+        "m078",
+        "m086",
+        "m096"
+      ],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "mission_contact",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "rosa-ward",
+      "name": "Rosa Ward",
+      "age": 47,
+      "occupation": "Taxi dispatcher",
+      "home": {
+        "borough": "Westport",
+        "district": "Riverside"
+      },
+      "affiliation_id": "golden-mile",
+      "relationships": [
+        {
+          "character_id": "eli-ward",
+          "type": "sister"
+        }
+      ],
+      "biography": "Keeps the dispatch office afloat and hopes to modernize its aging fleet.",
+      "personality": "organized, blunt",
+      "appearance": "round glasses, cropped hair",
+      "clothing": "cardigan and headset",
+      "voice_direction": "brisk, friendly",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Taxi dispatcher",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "miles-keene",
+      "name": "Miles Keene",
+      "age": 28,
+      "occupation": "Taxi driver",
+      "home": {
+        "borough": "Westport",
+        "district": "Ashwood"
+      },
+      "affiliation_id": "golden-mile",
+      "relationships": [
+        {
+          "character_id": "eli-ward",
+          "type": "trainee"
+        }
+      ],
+      "biography": "Works nights to fund a vocational course.",
+      "personality": "optimistic, restless",
+      "appearance": "tall, freckles",
+      "clothing": "yellow polo and sneakers",
+      "voice_direction": "bright, informal",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Taxi driver",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "tessa-pike",
+      "name": "Tessa Pike",
+      "age": 26,
+      "occupation": "Parts specialist",
+      "home": {
+        "borough": "Westport",
+        "district": "Copper Hill"
+      },
+      "affiliation_id": "pike-garage",
+      "relationships": [
+        {
+          "character_id": "jonah-pike",
+          "type": "niece"
+        }
+      ],
+      "biography": "Tracks rare parts and wants to launch her own restoration shop.",
+      "personality": "inventive, impatient",
+      "appearance": "shaved sides, small frame",
+      "clothing": "utility vest and boots",
+      "voice_direction": "fast, playful",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Parts specialist",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "owen-flint",
+      "name": "Owen Flint",
+      "age": 34,
+      "occupation": "Tow operator",
+      "home": {
+        "borough": "Westport",
+        "district": "Millstone"
+      },
+      "affiliation_id": "pike-garage",
+      "relationships": [
+        {
+          "character_id": "jonah-pike",
+          "type": "colleague"
+        }
+      ],
+      "biography": "Recovered from a failed trucking venture and now values dependable work.",
+      "personality": "loyal, quiet",
+      "appearance": "heavyset, close beard",
+      "clothing": "reflective jacket",
+      "voice_direction": "slow, reassuring",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Tow operator",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "gideon-shaw",
+      "name": "Gideon Shaw",
+      "age": 56,
+      "occupation": "Property broker",
+      "home": {
+        "borough": "Crown Island",
+        "district": "Royal Park"
+      },
+      "affiliation_id": "meridian-consortium",
+      "relationships": [
+        {
+          "character_id": "celeste-wynn",
+          "type": "rival"
+        }
+      ],
+      "biography": "Built a portfolio through redevelopment and fears losing his reputation.",
+      "personality": "vain, cautious",
+      "appearance": "white hair, narrow eyes",
+      "clothing": "cream blazer",
+      "voice_direction": "formal, clipped",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Property broker",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "iris-chen",
+      "name": "Iris Chen",
+      "age": 33,
+      "occupation": "Accountant",
+      "home": {
+        "borough": "Northridge",
+        "district": "Silver Oaks"
+      },
+      "affiliation_id": "independent",
+      "relationships": [
+        {
+          "character_id": "celeste-wynn",
+          "type": "former colleague"
+        }
+      ],
+      "biography": "Keeps meticulous records after leaving a questionable employer.",
+      "personality": "careful, principled",
+      "appearance": "straight shoulder-length hair",
+      "clothing": "gray cardigan and slacks",
+      "voice_direction": "soft, exact",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Accountant",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "rafael-cruz",
+      "name": "Rafael Cruz",
+      "age": 45,
+      "occupation": "Dock foreman",
+      "home": {
+        "borough": "Iron Docks",
+        "district": "Freight Harbor"
+      },
+      "affiliation_id": "harbor-union",
+      "relationships": [
+        {
+          "character_id": "nina-serrano",
+          "type": "colleague"
+        }
+      ],
+      "biography": "Balances shipment deadlines with the safety of his crew.",
+      "personality": "stern, fair",
+      "appearance": "weathered face, thick arms",
+      "clothing": "hard hat and orange vest",
+      "voice_direction": "deep, practical",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Dock foreman",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "bea-holloway",
+      "name": "Bea Holloway",
+      "age": 58,
+      "occupation": "Union treasurer",
+      "home": {
+        "borough": "Iron Docks",
+        "district": "Steelworks"
+      },
+      "affiliation_id": "harbor-union",
+      "relationships": [
+        {
+          "character_id": "nina-serrano",
+          "type": "mentor"
+        }
+      ],
+      "biography": "Has negotiated contracts for thirty years and wants younger workers to lead.",
+      "personality": "patient, formidable",
+      "appearance": "silver braids",
+      "clothing": "denim jacket and work trousers",
+      "voice_direction": "steady, emphatic",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Union treasurer",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "cal-rook",
+      "name": "Cal Rook",
+      "age": 37,
+      "occupation": "Warehouse manager",
+      "home": {
+        "borough": "Iron Docks",
+        "district": "Terminal Nine"
+      },
+      "affiliation_id": "vale-circle",
+      "relationships": [
+        {
+          "character_id": "dorian-vale",
+          "type": "employee"
+        }
+      ],
+      "biography": "Took a lucrative management job and now regrets its obligations.",
+      "personality": "nervous, evasive",
+      "appearance": "receding hair, lanky",
+      "clothing": "warehouse polo",
+      "voice_direction": "hesitant, low",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Warehouse manager",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "vera-knox",
+      "name": "Vera Knox",
+      "age": 44,
+      "occupation": "Nightclub owner",
+      "home": {
+        "borough": "Crown Island",
+        "district": "Neon Quarter"
+      },
+      "affiliation_id": "vale-circle",
+      "relationships": [
+        {
+          "character_id": "dorian-vale",
+          "type": "business associate"
+        }
+      ],
+      "biography": "Runs a successful venue while trying to distance herself from old debts.",
+      "personality": "charismatic, guarded",
+      "appearance": "sleek black hair",
+      "clothing": "burgundy evening suit",
+      "voice_direction": "smooth, sardonic",
+      "daily_schedule": [
+        {
+          "start": "22:00",
+          "end": "04:00",
+          "activity": "Nightclub owner",
+          "location_binding": null
+        },
+        {
+          "start": "04:00",
+          "end": "06:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "06:00",
+          "end": "22:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "night_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "silas-trent",
+      "name": "Silas Trent",
+      "age": 40,
+      "occupation": "Private security manager",
+      "home": {
+        "borough": "Crown Island",
+        "district": "Harbor Point"
+      },
+      "affiliation_id": "vale-circle",
+      "relationships": [
+        {
+          "character_id": "dorian-vale",
+          "type": "associate"
+        }
+      ],
+      "biography": "Treats loyalty as a contract and worries about being discarded.",
+      "personality": "reserved, calculating",
+      "appearance": "square jaw, shaved head",
+      "clothing": "dark field jacket",
+      "voice_direction": "flat, deliberate",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Private security manager",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "nolan-vick",
+      "name": "Nolan Vick",
+      "age": 29,
+      "occupation": "Street racer",
+      "home": {
+        "borough": "Eastborough",
+        "district": "Redstone"
+      },
+      "affiliation_id": "redstone-crew",
+      "relationships": [
+        {
+          "character_id": "tessa-pike",
+          "type": "customer"
+        }
+      ],
+      "biography": "Wants recognition on the racing scene without losing his day job.",
+      "personality": "competitive, impulsive",
+      "appearance": "lean, curly hair",
+      "clothing": "racing jacket",
+      "voice_direction": "excitable, teasing",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Street racer",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "jade-marlow",
+      "name": "Jade Marlow",
+      "age": 30,
+      "occupation": "Custom paint technician",
+      "home": {
+        "borough": "Eastborough",
+        "district": "Foundry Heights"
+      },
+      "affiliation_id": "redstone-crew",
+      "relationships": [
+        {
+          "character_id": "nolan-vick",
+          "type": "rival"
+        }
+      ],
+      "biography": "Turns damaged cars into showpieces and dislikes reckless clients.",
+      "personality": "creative, blunt",
+      "appearance": "dyed copper hair",
+      "clothing": "paint-marked overalls",
+      "voice_direction": "dry, confident",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Custom paint technician",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "dex-rowan",
+      "name": "Dex Rowan",
+      "age": 35,
+      "occupation": "Used car dealer",
+      "home": {
+        "borough": "Westport",
+        "district": "Brickhaven"
+      },
+      "affiliation_id": "independent",
+      "relationships": [
+        {
+          "character_id": "jonah-pike",
+          "type": "referral partner"
+        }
+      ],
+      "biography": "Sells affordable cars and hopes to escape a reputation for unreliable stock.",
+      "personality": "talkative, shrewd",
+      "appearance": "round face, slick hair",
+      "clothing": "checked shirt",
+      "voice_direction": "rapid sales cadence",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Used car dealer",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "perry-holt",
+      "name": "Perry Holt",
+      "age": 42,
+      "occupation": "Truck dispatcher",
+      "home": {
+        "borough": "Iron Docks",
+        "district": "Southpoint"
+      },
+      "affiliation_id": "harbor-union",
+      "relationships": [
+        {
+          "character_id": "rafael-cruz",
+          "type": "colleague"
+        }
+      ],
+      "biography": "Knows every freight schedule and wants predictable shifts.",
+      "personality": "methodical, weary",
+      "appearance": "balding, broad build",
+      "clothing": "work shirt and radio",
+      "voice_direction": "matter-of-fact",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Truck dispatcher",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "mina-park",
+      "name": "Mina Park",
+      "age": 27,
+      "occupation": "Coffee shop manager",
+      "home": {
+        "borough": "Crown Island",
+        "district": "Capital Square"
+      },
+      "affiliation_id": "independent",
+      "relationships": [
+        {
+          "character_id": "mara-voss",
+          "type": "friend"
+        }
+      ],
+      "biography": "Saves for a second cafe while listening to office workers' gossip.",
+      "personality": "observant, cheerful",
+      "appearance": "short wavy hair",
+      "clothing": "apron and rolled sleeves",
+      "voice_direction": "lively, clear",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Coffee shop manager",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "theo-grant",
+      "name": "Theo Grant",
+      "age": 24,
+      "occupation": "Courier",
+      "home": {
+        "borough": "Northridge",
+        "district": "Brookfield"
+      },
+      "affiliation_id": "independent",
+      "relationships": [
+        {
+          "character_id": "mina-park",
+          "type": "regular customer"
+        }
+      ],
+      "biography": "Juggles delivery shifts and dreams of becoming a photographer.",
+      "personality": "curious, distracted",
+      "appearance": "slim, long fringe",
+      "clothing": "rain shell and backpack",
+      "voice_direction": "casual, quick",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Courier",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "luca-ferris",
+      "name": "Luca Ferris",
+      "age": 46,
+      "occupation": "Restaurant owner",
+      "home": {
+        "borough": "Eastborough",
+        "district": "Belmont"
+      },
+      "affiliation_id": "independent",
+      "relationships": [
+        {
+          "character_id": "eli-ward",
+          "type": "old customer"
+        }
+      ],
+      "biography": "Inherited a struggling diner and refuses to sell it.",
+      "personality": "generous, proud",
+      "appearance": "salt-and-pepper beard",
+      "clothing": "white apron",
+      "voice_direction": "warm, expressive",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Restaurant owner",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "anya-reed",
+      "name": "Anya Reed",
+      "age": 29,
+      "occupation": "Retail supervisor",
+      "home": {
+        "borough": "Northridge",
+        "district": "Northgate"
+      },
+      "affiliation_id": "independent",
+      "relationships": [
+        {
+          "character_id": "theo-grant",
+          "type": "friend"
+        }
+      ],
+      "biography": "Trains new staff and wants a management qualification.",
+      "personality": "patient, ambitious",
+      "appearance": "long braid, medium build",
+      "clothing": "store polo",
+      "voice_direction": "clear, encouraging",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Retail supervisor",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "hector-moss",
+      "name": "Hector Moss",
+      "age": 51,
+      "occupation": "Fuel station manager",
+      "home": {
+        "borough": "Iron Docks",
+        "district": "Blackwater"
+      },
+      "affiliation_id": "independent",
+      "relationships": [
+        {
+          "character_id": "perry-holt",
+          "type": "customer contact"
+        }
+      ],
+      "biography": "Keeps a roadside station open through difficult winters.",
+      "personality": "laconic, dependable",
+      "appearance": "weathered skin, mustache",
+      "clothing": "work vest",
+      "voice_direction": "slow, dry",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Fuel station manager",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "june-ellis",
+      "name": "June Ellis",
+      "age": 62,
+      "occupation": "Apartment caretaker",
+      "home": {
+        "borough": "Westport",
+        "district": "Brickhaven"
+      },
+      "affiliation_id": "independent",
+      "relationships": [
+        {
+          "character_id": "mara-voss",
+          "type": "neighbor"
+        }
+      ],
+      "biography": "Knows every tenant and wants repairs completed before winter.",
+      "personality": "nosy, kind",
+      "appearance": "silver curls",
+      "clothing": "knitted sweater",
+      "voice_direction": "warm, emphatic",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Apartment caretaker",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "dale-foster",
+      "name": "Dale Foster",
+      "age": 48,
+      "occupation": "Bus driver",
+      "home": {
+        "borough": "Eastborough",
+        "district": "Union Terrace"
+      },
+      "affiliation_id": "hmt",
+      "relationships": [
+        {
+          "character_id": "eli-ward",
+          "type": "friend"
+        }
+      ],
+      "biography": "Has driven the same route for years and campaigns for safer stops.",
+      "personality": "calm, punctual",
+      "appearance": "broad shoulders, glasses",
+      "clothing": "transit uniform",
+      "voice_direction": "even, friendly",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Bus driver",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "sana-brooks",
+      "name": "Sana Brooks",
+      "age": 32,
+      "occupation": "Transit planner",
+      "home": {
+        "borough": "Eastborough",
+        "district": "Eastgate"
+      },
+      "affiliation_id": "hmt",
+      "relationships": [
+        {
+          "character_id": "dale-foster",
+          "type": "colleague"
+        }
+      ],
+      "biography": "Wants to reconnect underserved districts with reliable bus routes.",
+      "personality": "analytical, idealistic",
+      "appearance": "short curls",
+      "clothing": "smart casual blazer",
+      "voice_direction": "precise, upbeat",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Transit planner",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "milo-penn",
+      "name": "Milo Penn",
+      "age": 23,
+      "occupation": "Rail attendant",
+      "home": {
+        "borough": "Westport",
+        "district": "Old Junction"
+      },
+      "affiliation_id": "hmt",
+      "relationships": [
+        {
+          "character_id": "sana-brooks",
+          "type": "colleague"
+        }
+      ],
+      "biography": "Studies engineering between shifts and collects old rail maps.",
+      "personality": "earnest, shy",
+      "appearance": "thin, round glasses",
+      "clothing": "transit vest",
+      "voice_direction": "gentle, hesitant",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Rail attendant",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "ruth-calder",
+      "name": "Ruth Calder",
+      "age": 55,
+      "occupation": "Airport operations chief",
+      "home": {
+        "borough": "Northridge",
+        "district": "Skyline Airport"
+      },
+      "affiliation_id": "harbor-authority",
+      "relationships": [
+        {
+          "character_id": "perry-holt",
+          "type": "professional contact"
+        }
+      ],
+      "biography": "Coordinates disruptions and values safety above schedules.",
+      "personality": "decisive, strict",
+      "appearance": "gray bob",
+      "clothing": "operations uniform",
+      "voice_direction": "authoritative, concise",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Airport operations chief",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "felix-arden",
+      "name": "Felix Arden",
+      "age": 31,
+      "occupation": "Airport shuttle driver",
+      "home": {
+        "borough": "Northridge",
+        "district": "Cedar Park"
+      },
+      "affiliation_id": "hmt",
+      "relationships": [
+        {
+          "character_id": "ruth-calder",
+          "type": "contractor"
+        }
+      ],
+      "biography": "Hopes to buy a shuttle business after years of contract work.",
+      "personality": "friendly, persistent",
+      "appearance": "tall, stubble",
+      "clothing": "blue jacket",
+      "voice_direction": "relaxed, bright",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Airport shuttle driver",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "imani-cross",
+      "name": "Imani Cross",
+      "age": 37,
+      "occupation": "Patrol sergeant",
+      "home": {
+        "borough": "Eastborough",
+        "district": "Kingsfield"
+      },
+      "affiliation_id": "ihpd",
+      "relationships": [
+        {
+          "character_id": "detective-lena-ortiz",
+          "type": "colleague"
+        }
+      ],
+      "biography": "Mentors recruits and insists on accurate incident reports.",
+      "personality": "disciplined, empathetic",
+      "appearance": "athletic, braided hair",
+      "clothing": "police uniform",
+      "voice_direction": "firm, measured",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Patrol sergeant",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "follow agency simulation",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "aaron-beck",
+      "name": "Aaron Beck",
+      "age": 25,
+      "occupation": "Patrol officer",
+      "home": {
+        "borough": "Eastborough",
+        "district": "Eastgate"
+      },
+      "affiliation_id": "ihpd",
+      "relationships": [
+        {
+          "character_id": "imani-cross",
+          "type": "trainee"
+        }
+      ],
+      "biography": "New to the department and determined to earn community trust.",
+      "personality": "earnest, cautious",
+      "appearance": "young face, short hair",
+      "clothing": "police uniform",
+      "voice_direction": "clear, slightly nervous",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Patrol officer",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "follow agency simulation",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "mae-sutter",
+      "name": "Mae Sutter",
+      "age": 46,
+      "occupation": "Police captain",
+      "home": {
+        "borough": "Crown Island",
+        "district": "Harbor Point"
+      },
+      "affiliation_id": "ihpd",
+      "relationships": [
+        {
+          "character_id": "detective-lena-ortiz",
+          "type": "supervisor"
+        }
+      ],
+      "biography": "Faces political pressure while trying to preserve investigative independence.",
+      "personality": "strategic, guarded",
+      "appearance": "short gray hair",
+      "clothing": "command uniform",
+      "voice_direction": "controlled, authoritative",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Police captain",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "follow agency simulation",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "noah-finch",
+      "name": "Noah Finch",
+      "age": 34,
+      "occupation": "Emergency dispatcher",
+      "home": {
+        "borough": "Eastborough",
+        "district": "Belmont"
+      },
+      "affiliation_id": "ihpd",
+      "relationships": [
+        {
+          "character_id": "imani-cross",
+          "type": "colleague"
+        }
+      ],
+      "biography": "Manages stressful calls and advocates better dispatch staffing.",
+      "personality": "focused, compassionate",
+      "appearance": "thin face, glasses",
+      "clothing": "headset and uniform shirt",
+      "voice_direction": "calm, concise",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Emergency dispatcher",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "follow agency simulation",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "cora-hale",
+      "name": "Cora Hale",
+      "age": 39,
+      "occupation": "Fire lieutenant",
+      "home": {
+        "borough": "Eastborough",
+        "district": "Redstone"
+      },
+      "affiliation_id": "ihfr",
+      "relationships": [
+        {
+          "character_id": "mae-sutter",
+          "type": "agency contact"
+        }
+      ],
+      "biography": "Leads a rescue crew and trains volunteers in storm preparedness.",
+      "personality": "brave, practical",
+      "appearance": "muscular, cropped hair",
+      "clothing": "fire service uniform",
+      "voice_direction": "strong, reassuring",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Fire lieutenant",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "follow agency simulation",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "benji-cole",
+      "name": "Benji Cole",
+      "age": 27,
+      "occupation": "Firefighter",
+      "home": {
+        "borough": "Eastborough",
+        "district": "Foundry Heights"
+      },
+      "affiliation_id": "ihfr",
+      "relationships": [
+        {
+          "character_id": "cora-hale",
+          "type": "crew member"
+        }
+      ],
+      "biography": "Joined after a neighborhood fire and wants to qualify for rescue duty.",
+      "personality": "enthusiastic, loyal",
+      "appearance": "stocky, curly hair",
+      "clothing": "station uniform",
+      "voice_direction": "energetic, direct",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Firefighter",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "follow agency simulation",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "leah-ames",
+      "name": "Leah Ames",
+      "age": 35,
+      "occupation": "Paramedic",
+      "home": {
+        "borough": "Eastborough",
+        "district": "Union Terrace"
+      },
+      "affiliation_id": "havencare",
+      "relationships": [
+        {
+          "character_id": "cora-hale",
+          "type": "response partner"
+        }
+      ],
+      "biography": "Works long shifts and pushes for better emergency coverage.",
+      "personality": "compassionate, decisive",
+      "appearance": "dark ponytail",
+      "clothing": "medical response uniform",
+      "voice_direction": "steady, soothing",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Paramedic",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "follow agency simulation",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "dr-simon-hart",
+      "name": "Dr. Simon Hart",
+      "age": 53,
+      "occupation": "Hospital physician",
+      "home": {
+        "borough": "Crown Island",
+        "district": "Meridian Heights"
+      },
+      "affiliation_id": "havencare",
+      "relationships": [
+        {
+          "character_id": "leah-ames",
+          "type": "colleague"
+        }
+      ],
+      "biography": "Runs an overstretched emergency ward and mentors junior staff.",
+      "personality": "thoughtful, tired",
+      "appearance": "gray beard, glasses",
+      "clothing": "scrubs and coat",
+      "voice_direction": "gentle, precise",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Hospital physician",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "follow agency simulation",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "avery-stone",
+      "name": "Avery Stone",
+      "age": 30,
+      "occupation": "Nurse",
+      "home": {
+        "borough": "Northridge",
+        "district": "Cedar Park"
+      },
+      "affiliation_id": "havencare",
+      "relationships": [
+        {
+          "character_id": "dr-simon-hart",
+          "type": "colleague"
+        }
+      ],
+      "biography": "Advocates for patients who cannot afford follow-up care.",
+      "personality": "assertive, kind",
+      "appearance": "short curls",
+      "clothing": "teal scrubs",
+      "voice_direction": "warm, direct",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Nurse",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "follow agency simulation",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "mabel-frost",
+      "name": "Mabel Frost",
+      "age": 60,
+      "occupation": "City council member",
+      "home": {
+        "borough": "Crown Island",
+        "district": "Royal Park"
+      },
+      "affiliation_id": "city-hall",
+      "relationships": [
+        {
+          "character_id": "gideon-shaw",
+          "type": "political opponent"
+        }
+      ],
+      "biography": "Represents long-term residents and opposes opaque redevelopment deals.",
+      "personality": "principled, stubborn",
+      "appearance": "silver hair, upright posture",
+      "clothing": "formal coat",
+      "voice_direction": "deliberate, resonant",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "City council member",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "victor-sloane",
+      "name": "Victor Sloane",
+      "age": 57,
+      "occupation": "Deputy mayor",
+      "home": {
+        "borough": "Crown Island",
+        "district": "Capital Square"
+      },
+      "affiliation_id": "city-hall",
+      "relationships": [
+        {
+          "character_id": "gideon-shaw",
+          "type": "political ally"
+        }
+      ],
+      "biography": "Seeks a higher office and carefully manages public appearances.",
+      "personality": "ambitious, evasive",
+      "appearance": "neat gray hair",
+      "clothing": "dark suit",
+      "voice_direction": "polished, rehearsed",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Deputy mayor",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "hana-wells",
+      "name": "Hana Wells",
+      "age": 28,
+      "occupation": "Council researcher",
+      "home": {
+        "borough": "Crown Island",
+        "district": "Exchange District"
+      },
+      "affiliation_id": "city-hall",
+      "relationships": [
+        {
+          "character_id": "mabel-frost",
+          "type": "staff member"
+        }
+      ],
+      "biography": "Reads public records and wants transparent city budgeting.",
+      "personality": "meticulous, idealistic",
+      "appearance": "glasses, long hair",
+      "clothing": "office cardigan",
+      "voice_direction": "quick, precise",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Council researcher",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "gus-merritt",
+      "name": "Gus Merritt",
+      "age": 64,
+      "occupation": "Retired dockworker",
+      "home": {
+        "borough": "Iron Docks",
+        "district": "Dockside"
+      },
+      "affiliation_id": "harbor-union",
+      "relationships": [
+        {
+          "character_id": "bea-holloway",
+          "type": "old friend"
+        }
+      ],
+      "biography": "Remembers the harbor before redevelopment and shares its history.",
+      "personality": "nostalgic, stubborn",
+      "appearance": "white beard, stooped",
+      "clothing": "old work coat",
+      "voice_direction": "rough, storytelling",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Retired dockworker",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "pia-lane",
+      "name": "Pia Lane",
+      "age": 33,
+      "occupation": "Community organizer",
+      "home": {
+        "borough": "Westport",
+        "district": "Riverside"
+      },
+      "affiliation_id": "independent",
+      "relationships": [
+        {
+          "character_id": "nina-serrano",
+          "type": "ally"
+        }
+      ],
+      "biography": "Helps displaced tenants find housing and organize public meetings.",
+      "personality": "energetic, empathetic",
+      "appearance": "short auburn hair",
+      "clothing": "canvas jacket",
+      "voice_direction": "passionate, clear",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Community organizer",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "remy-fox",
+      "name": "Remy Fox",
+      "age": 26,
+      "occupation": "Photographer",
+      "home": {
+        "borough": "Crown Island",
+        "district": "Neon Quarter"
+      },
+      "affiliation_id": "free-press",
+      "relationships": [
+        {
+          "character_id": "samir-bell",
+          "type": "colleague"
+        }
+      ],
+      "biography": "Documents street life and wants a permanent reporting position.",
+      "personality": "bold, curious",
+      "appearance": "messy curls",
+      "clothing": "camera vest",
+      "voice_direction": "quick, amused",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Photographer",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "edwin-price",
+      "name": "Edwin Price",
+      "age": 59,
+      "occupation": "News editor",
+      "home": {
+        "borough": "Crown Island",
+        "district": "Harbor Point"
+      },
+      "affiliation_id": "free-press",
+      "relationships": [
+        {
+          "character_id": "samir-bell",
+          "type": "editor"
+        }
+      ],
+      "biography": "Protects the paper's independence despite falling revenue.",
+      "personality": "skeptical, protective",
+      "appearance": "bald, thick glasses",
+      "clothing": "rolled sleeve shirt",
+      "voice_direction": "dry, authoritative",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "News editor",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "lila-monroe",
+      "name": "Lila Monroe",
+      "age": 34,
+      "occupation": "Radio host",
+      "home": {
+        "borough": "Crown Island",
+        "district": "Capital Square"
+      },
+      "affiliation_id": "haven-air",
+      "relationships": [
+        {
+          "character_id": "remy-fox",
+          "type": "friend"
+        }
+      ],
+      "biography": "Hosts a late-night call-in show about the city's changing neighborhoods.",
+      "personality": "witty, empathetic",
+      "appearance": "long waves",
+      "clothing": "bright blazer",
+      "voice_direction": "smooth broadcast cadence",
+      "daily_schedule": [
+        {
+          "start": "22:00",
+          "end": "04:00",
+          "activity": "Radio host",
+          "location_binding": null
+        },
+        {
+          "start": "04:00",
+          "end": "06:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "06:00",
+          "end": "22:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "night_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "marcus-dawn",
+      "name": "Marcus Dawn",
+      "age": 42,
+      "occupation": "Radio producer",
+      "home": {
+        "borough": "Crown Island",
+        "district": "Neon Quarter"
+      },
+      "affiliation_id": "haven-air",
+      "relationships": [
+        {
+          "character_id": "lila-monroe",
+          "type": "colleague"
+        }
+      ],
+      "biography": "Collects local music and wants to give unknown artists airtime.",
+      "personality": "creative, patient",
+      "appearance": "beard, headphones",
+      "clothing": "black hoodie",
+      "voice_direction": "relaxed, rhythmic",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Radio producer",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "seth-quinn",
+      "name": "Seth Quinn",
+      "age": 29,
+      "occupation": "Club DJ",
+      "home": {
+        "borough": "Crown Island",
+        "district": "Neon Quarter"
+      },
+      "affiliation_id": "haven-air",
+      "relationships": [
+        {
+          "character_id": "vera-knox",
+          "type": "contractor"
+        }
+      ],
+      "biography": "Balances nightclub sets with producing original tracks.",
+      "personality": "outgoing, ambitious",
+      "appearance": "short dyed hair",
+      "clothing": "graphic tee",
+      "voice_direction": "animated, playful",
+      "daily_schedule": [
+        {
+          "start": "22:00",
+          "end": "04:00",
+          "activity": "Club DJ",
+          "location_binding": null
+        },
+        {
+          "start": "04:00",
+          "end": "06:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "06:00",
+          "end": "22:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "night_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "dina-marsh",
+      "name": "Dina Marsh",
+      "age": 38,
+      "occupation": "Gym owner",
+      "home": {
+        "borough": "Northridge",
+        "district": "Summit Hills"
+      },
+      "affiliation_id": "independent",
+      "relationships": [
+        {
+          "character_id": "jade-marlow",
+          "type": "friend"
+        }
+      ],
+      "biography": "Opened a neighborhood gym after leaving competitive sports.",
+      "personality": "disciplined, supportive",
+      "appearance": "athletic, tied hair",
+      "clothing": "training gear",
+      "voice_direction": "upbeat, firm",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Gym owner",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "oscar-wynn",
+      "name": "Oscar Wynn",
+      "age": 44,
+      "occupation": "Hotel manager",
+      "home": {
+        "borough": "Crown Island",
+        "district": "Meridian Heights"
+      },
+      "affiliation_id": "independent",
+      "relationships": [
+        {
+          "character_id": "celeste-wynn",
+          "type": "brother"
+        }
+      ],
+      "biography": "Prefers hospitality to finance and tries to avoid family disputes.",
+      "personality": "diplomatic, anxious",
+      "appearance": "neat beard",
+      "clothing": "hotel suit",
+      "voice_direction": "polite, careful",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Hotel manager",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "clara-moss",
+      "name": "Clara Moss",
+      "age": 22,
+      "occupation": "Student",
+      "home": {
+        "borough": "Northridge",
+        "district": "Brookfield"
+      },
+      "affiliation_id": "independent",
+      "relationships": [
+        {
+          "character_id": "hector-moss",
+          "type": "daughter"
+        }
+      ],
+      "biography": "Studies urban planning and volunteers at community events.",
+      "personality": "curious, idealistic",
+      "appearance": "curly bob",
+      "clothing": "denim jacket",
+      "voice_direction": "bright, thoughtful",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Student",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "wes-alder",
+      "name": "Wes Alder",
+      "age": 50,
+      "occupation": "Construction supervisor",
+      "home": {
+        "borough": "Iron Docks",
+        "district": "Steelworks"
+      },
+      "affiliation_id": "meridian-consortium",
+      "relationships": [
+        {
+          "character_id": "gideon-shaw",
+          "type": "contractor"
+        }
+      ],
+      "biography": "Wants stable contracts without sacrificing worker safety.",
+      "personality": "practical, conflicted",
+      "appearance": "thick mustache",
+      "clothing": "hard hat and vest",
+      "voice_direction": "rough, direct",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Construction supervisor",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "faye-mercer",
+      "name": "Faye Mercer",
+      "age": 35,
+      "occupation": "Bookkeeper",
+      "home": {
+        "borough": "Westport",
+        "district": "Ashwood"
+      },
+      "affiliation_id": "independent",
+      "relationships": [
+        {
+          "character_id": "alex-mercer",
+          "type": "cousin"
+        }
+      ],
+      "biography": "Moved to Ironhaven earlier and keeps distance from risky business dealings.",
+      "personality": "protective, pragmatic",
+      "appearance": "customizable family resemblance",
+      "clothing": "casual office wear",
+      "voice_direction": "warm, blunt",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Bookkeeper",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "ronan-black",
+      "name": "Ronan Black",
+      "age": 47,
+      "occupation": "Freight company owner",
+      "home": {
+        "borough": "Iron Docks",
+        "district": "Southpoint"
+      },
+      "affiliation_id": "blackwater-syndicate",
+      "relationships": [
+        {
+          "character_id": "dorian-vale",
+          "type": "rival"
+        }
+      ],
+      "biography": "Uses his shipping business to cultivate illicit influence and fears public scrutiny.",
+      "personality": "calculating, proud",
+      "appearance": "heavy build, gray beard",
+      "clothing": "dark wool coat",
+      "voice_direction": "low, deliberate",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Freight company owner",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "kira-slate",
+      "name": "Kira Slate",
+      "age": 32,
+      "occupation": "Freight coordinator",
+      "home": {
+        "borough": "Iron Docks",
+        "district": "Blackwater"
+      },
+      "affiliation_id": "blackwater-syndicate",
+      "relationships": [
+        {
+          "character_id": "ronan-black",
+          "type": "employee"
+        }
+      ],
+      "biography": "Wants to leave a compromising job without losing her livelihood.",
+      "personality": "guarded, capable",
+      "appearance": "short black hair",
+      "clothing": "utility jacket",
+      "voice_direction": "quiet, precise",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Freight coordinator",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "brett-kade",
+      "name": "Brett Kade",
+      "age": 36,
+      "occupation": "Warehouse supervisor",
+      "home": {
+        "borough": "Iron Docks",
+        "district": "Terminal Nine"
+      },
+      "affiliation_id": "blackwater-syndicate",
+      "relationships": [
+        {
+          "character_id": "kira-slate",
+          "type": "colleague"
+        }
+      ],
+      "biography": "Feels trapped by loyalty to his employer and resents unpredictable demands.",
+      "personality": "irritable, loyal",
+      "appearance": "broad face, buzz cut",
+      "clothing": "work vest",
+      "voice_direction": "abrupt, tense",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Warehouse supervisor",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "sloane-mercer",
+      "name": "Sloane Mercer",
+      "age": 28,
+      "occupation": "Legal assistant",
+      "home": {
+        "borough": "Crown Island",
+        "district": "Exchange District"
+      },
+      "affiliation_id": "independent",
+      "relationships": [
+        {
+          "character_id": "faye-mercer",
+          "type": "sibling"
+        }
+      ],
+      "biography": "Helps tenants understand paperwork and hopes to qualify as a lawyer.",
+      "personality": "patient, incisive",
+      "appearance": "short hair, glasses",
+      "clothing": "office jacket",
+      "voice_direction": "clear, thoughtful",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Legal assistant",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "tariq-noble",
+      "name": "Tariq Noble",
+      "age": 40,
+      "occupation": "Clothing shop owner",
+      "home": {
+        "borough": "Northridge",
+        "district": "Silver Oaks"
+      },
+      "affiliation_id": "independent",
+      "relationships": [
+        {
+          "character_id": "anya-reed",
+          "type": "business contact"
+        }
+      ],
+      "biography": "Builds a local clothing label and mentors young designers.",
+      "personality": "creative, generous",
+      "appearance": "tall, trimmed beard",
+      "clothing": "tailored casual wear",
+      "voice_direction": "warm, expressive",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Clothing shop owner",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "ellis-crane",
+      "name": "Ellis Crane",
+      "age": 31,
+      "occupation": "Electronics technician",
+      "home": {
+        "borough": "Northridge",
+        "district": "Northgate"
+      },
+      "affiliation_id": "independent",
+      "relationships": [
+        {
+          "character_id": "theo-grant",
+          "type": "friend"
+        }
+      ],
+      "biography": "Repairs phones and computers while saving for a workshop.",
+      "personality": "inventive, reserved",
+      "appearance": "slim, messy hair",
+      "clothing": "utility apron",
+      "voice_direction": "soft, technical",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Electronics technician",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "penny-shaw",
+      "name": "Penny Shaw",
+      "age": 25,
+      "occupation": "Bank teller",
+      "home": {
+        "borough": "Crown Island",
+        "district": "Exchange District"
+      },
+      "affiliation_id": "independent",
+      "relationships": [
+        {
+          "character_id": "gideon-shaw",
+          "type": "estranged daughter"
+        }
+      ],
+      "biography": "Wants financial independence from her father's property business.",
+      "personality": "principled, reserved",
+      "appearance": "blonde bob",
+      "clothing": "bank uniform",
+      "voice_direction": "polite, firm",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Bank teller",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "rhea-sol",
+      "name": "Rhea Sol",
+      "age": 43,
+      "occupation": "Bank branch manager",
+      "home": {
+        "borough": "Crown Island",
+        "district": "Capital Square"
+      },
+      "affiliation_id": "independent",
+      "relationships": [
+        {
+          "character_id": "penny-shaw",
+          "type": "supervisor"
+        }
+      ],
+      "biography": "Insists on transparent accounts and trains new staff.",
+      "personality": "methodical, fair",
+      "appearance": "dark curls, glasses",
+      "clothing": "navy suit",
+      "voice_direction": "measured, reassuring",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Bank branch manager",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "jules-marin",
+      "name": "Jules Marin",
+      "age": 29,
+      "occupation": "Delivery rider",
+      "home": {
+        "borough": "Westport",
+        "district": "Copper Hill"
+      },
+      "affiliation_id": "independent",
+      "relationships": [
+        {
+          "character_id": "theo-grant",
+          "type": "colleague"
+        }
+      ],
+      "biography": "Knows the city's side streets and wants a reliable delivery contract.",
+      "personality": "adventurous, friendly",
+      "appearance": "lean, short curls",
+      "clothing": "helmet and rain jacket",
+      "voice_direction": "quick, cheerful",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Delivery rider",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "ned-rowan",
+      "name": "Ned Rowan",
+      "age": 61,
+      "occupation": "Boat mechanic",
+      "home": {
+        "borough": "Iron Docks",
+        "district": "Freight Harbor"
+      },
+      "affiliation_id": "independent",
+      "relationships": [
+        {
+          "character_id": "nolan-vick",
+          "type": "uncle"
+        }
+      ],
+      "biography": "Repairs harbor equipment and worries about his nephew's racing ambitions.",
+      "personality": "gruff, caring",
+      "appearance": "white stubble",
+      "clothing": "waterproof coveralls",
+      "voice_direction": "slow, gravelly",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Boat mechanic",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "alma-reyes",
+      "name": "Alma Reyes",
+      "age": 48,
+      "occupation": "Shelter coordinator",
+      "home": {
+        "borough": "Eastborough",
+        "district": "Union Terrace"
+      },
+      "affiliation_id": "independent",
+      "relationships": [
+        {
+          "character_id": "pia-lane",
+          "type": "colleague"
+        }
+      ],
+      "biography": "Organizes temporary housing during storms and redevelopment disputes.",
+      "personality": "compassionate, organized",
+      "appearance": "dark hair with gray streaks",
+      "clothing": "fleece jacket",
+      "voice_direction": "steady, warm",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Shelter coordinator",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "cyrus-vale",
+      "name": "Cyrus Vale",
+      "age": 27,
+      "occupation": "Junior property analyst",
+      "home": {
+        "borough": "Crown Island",
+        "district": "Meridian Heights"
+      },
+      "affiliation_id": "meridian-consortium",
+      "relationships": [
+        {
+          "character_id": "dorian-vale",
+          "type": "son"
+        }
+      ],
+      "biography": "Questions the family's business methods and wants an independent career.",
+      "personality": "conflicted, thoughtful",
+      "appearance": "lean, neat hair",
+      "clothing": "casual suit",
+      "voice_direction": "hesitant, articulate",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Junior property analyst",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "nora-vick",
+      "name": "Nora Vick",
+      "age": 33,
+      "occupation": "Driving instructor",
+      "home": {
+        "borough": "Eastborough",
+        "district": "Kingsfield"
+      },
+      "affiliation_id": "independent",
+      "relationships": [
+        {
+          "character_id": "nolan-vick",
+          "type": "sister"
+        }
+      ],
+      "biography": "Teaches safe driving and dislikes her brother's reckless reputation.",
+      "personality": "patient, strict",
+      "appearance": "athletic, ponytail",
+      "clothing": "instructor polo",
+      "voice_direction": "clear, firm",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Driving instructor",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "mack-doyle",
+      "name": "Mack Doyle",
+      "age": 54,
+      "occupation": "Garage landlord",
+      "home": {
+        "borough": "Westport",
+        "district": "Millstone"
+      },
+      "affiliation_id": "independent",
+      "relationships": [
+        {
+          "character_id": "jonah-pike",
+          "type": "landlord"
+        }
+      ],
+      "biography": "Depends on rent for retirement but is open to a fair purchase offer.",
+      "personality": "cautious, pragmatic",
+      "appearance": "heavyset, gray hair",
+      "clothing": "plaid jacket",
+      "voice_direction": "slow, blunt",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Garage landlord",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "zoe-vale",
+      "name": "Zoe Vale",
+      "age": 30,
+      "occupation": "Art curator",
+      "home": {
+        "borough": "Crown Island",
+        "district": "Royal Park"
+      },
+      "affiliation_id": "independent",
+      "relationships": [
+        {
+          "character_id": "cyrus-vale",
+          "type": "sister"
+        }
+      ],
+      "biography": "Uses gallery events to support local artists and avoids family politics.",
+      "personality": "independent, observant",
+      "appearance": "long dark hair",
+      "clothing": "minimalist black outfit",
+      "voice_direction": "soft, dry",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Art curator",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "finn-lake",
+      "name": "Finn Lake",
+      "age": 21,
+      "occupation": "Apprentice mechanic",
+      "home": {
+        "borough": "Westport",
+        "district": "Ashwood"
+      },
+      "affiliation_id": "pike-garage",
+      "relationships": [
+        {
+          "character_id": "tessa-pike",
+          "type": "trainee"
+        }
+      ],
+      "biography": "Wants to become a qualified mechanic and restore his first car.",
+      "personality": "eager, distractible",
+      "appearance": "freckles, slim build",
+      "clothing": "clean coveralls",
+      "voice_direction": "bright, tentative",
+      "daily_schedule": [
+        {
+          "start": "09:00",
+          "end": "17:00",
+          "activity": "Apprentice mechanic",
+          "location_binding": null
+        },
+        {
+          "start": "17:00",
+          "end": "22:00",
+          "activity": "personal time",
+          "location_binding": null
+        },
+        {
+          "start": "22:00",
+          "end": "09:00",
+          "activity": "home and rest",
+          "location_binding": null
+        }
+      ],
+      "mission_ids": [],
+      "npc_behavior": {
+        "role": "scheduled_npc",
+        "interaction": "ambient_dialogue",
+        "routine": "day_shift",
+        "incident_response": "seek safety and resume routine when safe",
+        "relationship_reactivity": true
+      },
+      "asset_id": null,
+      "implementation_status": "design_only"
+    }
+  ],
+  "notes": [
+    "Existing campaign contacts preserved; new NPCs have no assigned campaign missions until integration.",
+    "Schedules are local game time, end exclusive, wrap at midnight; exact world bindings pending.",
+    "Organizations and characters are fictional design definitions."
+  ]
+}

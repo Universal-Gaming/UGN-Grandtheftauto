@@ -3,6 +3,7 @@ import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { dirname, resolve, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateAssets } from './check-assets.mjs';
+import { buildIronhaven } from './build-ironhaven.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const output = resolve(root, 'public');
@@ -69,4 +70,5 @@ menu = menu.replace(/<a\b(?=[^>]*(?:data-classic-link|href=["']\.\/index\.html["
 await writeFile(join(output, 'menu.html'), menu);
 await writeFile(join(output, 'index.html'), menu);
 await writeFile(join(output, '.nojekyll'), '');
+await buildIronhaven(root, output);
 console.log(`Built the licensed public game in ${output}; Three.js ${threePackage.version} is bundled locally.`);

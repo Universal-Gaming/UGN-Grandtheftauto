@@ -34,7 +34,12 @@
     "test:wanted": "node ./test/wanted.mjs",
     "test:driving": "node ./test/driving.mjs",
     "test:weapons": "node ./test/weapons.mjs",
-    "test:walk": "node ./test/walk.mjs"
+    "test:walk": "node ./test/walk.mjs",
+    "check:ironhaven": "python tools/check-ironhaven.py",
+    "test:ironhaven:unit": "node --test test/ironhaven-content.test.mjs test/ironhaven-runtime.test.mjs test/gameplay-core.test.mjs",
+    "test:ironhaven": "node test/ironhaven-browser.mjs",
+    "test:ironhaven:shift": "node test/ironhaven-browser.mjs --full-shift",
+    "preview:ironhaven": "node tools/build-ironhaven-preview.mjs"
   },
   "dependencies": {
     "three": "0.185.1"

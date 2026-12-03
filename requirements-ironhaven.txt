@@ -1,0 +1,2 @@
+# Development-only validation. No Python packages are shipped to browsers.
+jsonschema==4.26.0

@@ -1,0 +1,4009 @@
+{
+  "schema_version": "1.0.0",
+  "universe": "UGN: Ironhaven",
+  "currency": "USD",
+  "price_unit": "integer cents",
+  "brands": [
+    {
+      "id": "bun-borough",
+      "name": "Bun Borough",
+      "category": "fast_food",
+      "design_reference": "McDonald's",
+      "slogan": "Big bites for busy streets",
+      "visual_identity": {
+        "palette": [
+          "amber",
+          "navy"
+        ],
+        "logo_brief": "Original custom wordmark for Bun Borough; no reference-brand marks"
+      },
+      "storefront_description": "Amber canopy and tiled counter",
+      "products": [
+        {
+          "id": "bun-borough-01",
+          "name": "Double stack meal",
+          "price_cents": 849,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "bun-borough-capital-square",
+          "borough": "Crown Island",
+          "district": "Capital Square",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "bun-borough-northgate",
+          "borough": "Northridge",
+          "district": "Northgate",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "flame-regent",
+      "name": "Flame Regent",
+      "category": "fast_food",
+      "design_reference": "Burger King",
+      "slogan": "Rule your appetite",
+      "visual_identity": {
+        "palette": [
+          "burgundy",
+          "cream"
+        ],
+        "logo_brief": "Original custom wordmark for Flame Regent; no reference-brand marks"
+      },
+      "storefront_description": "Brick facade and open grill",
+      "products": [
+        {
+          "id": "flame-regent-01",
+          "name": "Flame grilled burger meal",
+          "price_cents": 949,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "flame-regent-brickhaven",
+          "borough": "Westport",
+          "district": "Brickhaven",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "flame-regent-foundry-heights",
+          "borough": "Eastborough",
+          "district": "Foundry Heights",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "copper-patty",
+      "name": "Copper Patty",
+      "category": "fast_food",
+      "design_reference": "Wendy's",
+      "slogan": "Fresh off the griddle",
+      "visual_identity": {
+        "palette": [
+          "copper",
+          "teal"
+        ],
+        "logo_brief": "Original custom wordmark for Copper Patty; no reference-brand marks"
+      },
+      "storefront_description": "Copper panels and booth seating",
+      "products": [
+        {
+          "id": "copper-patty-01",
+          "name": "Square beef burger",
+          "price_cents": 649,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "copper-patty-silver-oaks",
+          "borough": "Northridge",
+          "district": "Silver Oaks",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "copper-patty-steelworks",
+          "borough": "Iron Docks",
+          "district": "Steelworks",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "crisp-roost",
+      "name": "Crisp Roost",
+      "category": "fast_food",
+      "design_reference": "KFC",
+      "slogan": "Crunch worth crossing town for",
+      "visual_identity": {
+        "palette": [
+          "plum",
+          "gold"
+        ],
+        "logo_brief": "Original custom wordmark for Crisp Roost; no reference-brand marks"
+      },
+      "storefront_description": "Rooster mural and pickup window",
+      "products": [
+        {
+          "id": "crisp-roost-01",
+          "name": "Chicken bucket",
+          "price_cents": 1999,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "crisp-roost-eastgate",
+          "borough": "Eastborough",
+          "district": "Eastgate",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "crisp-roost-meridian-heights",
+          "borough": "Crown Island",
+          "district": "Meridian Heights",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "mesa-moon",
+      "name": "Mesa Moon",
+      "category": "fast_food",
+      "design_reference": "Taco Bell",
+      "slogan": "Late nights need spice",
+      "visual_identity": {
+        "palette": [
+          "indigo",
+          "lime"
+        ],
+        "logo_brief": "Original custom wordmark for Mesa Moon; no reference-brand marks"
+      },
+      "storefront_description": "Angular stucco and neon crescent",
+      "products": [
+        {
+          "id": "mesa-moon-01",
+          "name": "Three taco combo",
+          "price_cents": 799,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "mesa-moon-freight-harbor",
+          "borough": "Iron Docks",
+          "district": "Freight Harbor",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "mesa-moon-millstone",
+          "borough": "Westport",
+          "district": "Millstone",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "trackside-subs",
+      "name": "Trackside Subs",
+      "category": "fast_food",
+      "design_reference": "Subway",
+      "slogan": "Build your own route",
+      "visual_identity": {
+        "palette": [
+          "forest",
+          "orange"
+        ],
+        "logo_brief": "Original custom wordmark for Trackside Subs; no reference-brand marks"
+      },
+      "storefront_description": "Long glass counter and rail motif",
+      "products": [
+        {
+          "id": "trackside-subs-01",
+          "name": "Footlong sandwich",
+          "price_cents": 999,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "trackside-subs-meridian-heights",
+          "borough": "Crown Island",
+          "district": "Meridian Heights",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "trackside-subs-cedar-park",
+          "borough": "Northridge",
+          "district": "Cedar Park",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "slice-circuit",
+      "name": "Slice Circuit",
+      "category": "fast_food",
+      "design_reference": "Domino's",
+      "slogan": "Hot slices on the move",
+      "visual_identity": {
+        "palette": [
+          "cyan",
+          "brick"
+        ],
+        "logo_brief": "Original custom wordmark for Slice Circuit; no reference-brand marks"
+      },
+      "storefront_description": "Blue awning and dispatch shelves",
+      "products": [
+        {
+          "id": "slice-circuit-01",
+          "name": "Large pepperoni pizza",
+          "price_cents": 1599,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "slice-circuit-millstone",
+          "borough": "Westport",
+          "district": "Millstone",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "slice-circuit-kingsfield",
+          "borough": "Eastborough",
+          "district": "Kingsfield",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "oven-quarter",
+      "name": "Oven Quarter",
+      "category": "fast_food",
+      "design_reference": "Pizza Hut",
+      "slogan": "Gather around the crust",
+      "visual_identity": {
+        "palette": [
+          "terracotta",
+          "cream"
+        ],
+        "logo_brief": "Original custom wordmark for Oven Quarter; no reference-brand marks"
+      },
+      "storefront_description": "Low brick roof and warm dining room",
+      "products": [
+        {
+          "id": "oven-quarter-01",
+          "name": "Pan pizza",
+          "price_cents": 1799,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "oven-quarter-northgate",
+          "borough": "Northridge",
+          "district": "Northgate",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "oven-quarter-dockside",
+          "borough": "Iron Docks",
+          "district": "Dockside",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "bayou-crunch",
+      "name": "Bayou Crunch",
+      "category": "fast_food",
+      "design_reference": "Popeyes",
+      "slogan": "Southern heat on every street",
+      "visual_identity": {
+        "palette": [
+          "ochre",
+          "green"
+        ],
+        "logo_brief": "Original custom wordmark for Bayou Crunch; no reference-brand marks"
+      },
+      "storefront_description": "Porch trim and patterned tiles",
+      "products": [
+        {
+          "id": "bayou-crunch-01",
+          "name": "Spicy chicken sandwich",
+          "price_cents": 699,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "bayou-crunch-foundry-heights",
+          "borough": "Eastborough",
+          "district": "Foundry Heights",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "bayou-crunch-neon-quarter",
+          "borough": "Crown Island",
+          "district": "Neon Quarter",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "ember-bowl",
+      "name": "Ember Bowl",
+      "category": "fast_food",
+      "design_reference": "Chipotle",
+      "slogan": "Build a better bowl",
+      "visual_identity": {
+        "palette": [
+          "charcoal",
+          "coral"
+        ],
+        "logo_brief": "Original custom wordmark for Ember Bowl; no reference-brand marks"
+      },
+      "storefront_description": "Steel counter and reclaimed wood",
+      "products": [
+        {
+          "id": "ember-bowl-01",
+          "name": "Rice and steak bowl",
+          "price_cents": 1249,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "ember-bowl-steelworks",
+          "borough": "Iron Docks",
+          "district": "Steelworks",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "ember-bowl-copper-hill",
+          "borough": "Westport",
+          "district": "Copper Hill",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "harbor-bean",
+      "name": "Harbor Bean",
+      "category": "cafe",
+      "design_reference": "Starbucks",
+      "slogan": "Find your daily harbor",
+      "visual_identity": {
+        "palette": [
+          "petrol",
+          "cream"
+        ],
+        "logo_brief": "Original custom wordmark for Harbor Bean; no reference-brand marks"
+      },
+      "storefront_description": "Round anchor emblem and wood windows",
+      "products": [
+        {
+          "id": "harbor-bean-01",
+          "name": "Latte",
+          "price_cents": 475,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "harbor-bean-neon-quarter",
+          "borough": "Crown Island",
+          "district": "Neon Quarter",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "harbor-bean-skyline-airport",
+          "borough": "Northridge",
+          "district": "Skyline Airport",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "dawn-rings",
+      "name": "Dawn Rings",
+      "category": "cafe",
+      "design_reference": "Dunkin'",
+      "slogan": "Start before the city",
+      "visual_identity": {
+        "palette": [
+          "peach",
+          "navy"
+        ],
+        "logo_brief": "Original custom wordmark for Dawn Rings; no reference-brand marks"
+      },
+      "storefront_description": "Bright corner kiosk",
+      "products": [
+        {
+          "id": "dawn-rings-01",
+          "name": "Coffee and doughnut",
+          "price_cents": 449,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "dawn-rings-copper-hill",
+          "borough": "Westport",
+          "district": "Copper Hill",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "dawn-rings-redstone",
+          "borough": "Eastborough",
+          "district": "Redstone",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "northcup",
+      "name": "Northcup",
+      "category": "cafe",
+      "design_reference": "Tim Hortons",
+      "slogan": "Warm up your morning",
+      "visual_identity": {
+        "palette": [
+          "maroon",
+          "sand"
+        ],
+        "logo_brief": "Original custom wordmark for Northcup; no reference-brand marks"
+      },
+      "storefront_description": "Timber trim and bakery display",
+      "products": [
+        {
+          "id": "northcup-01",
+          "name": "Breakfast coffee combo",
+          "price_cents": 549,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "northcup-cedar-park",
+          "borough": "Northridge",
+          "district": "Cedar Park",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "northcup-blackwater",
+          "borough": "Iron Docks",
+          "district": "Blackwater",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "glaze-works",
+      "name": "Glaze Works",
+      "category": "cafe",
+      "design_reference": "Krispy Kreme",
+      "slogan": "Fresh from the glaze line",
+      "visual_identity": {
+        "palette": [
+          "mint",
+          "bronze"
+        ],
+        "logo_brief": "Original custom wordmark for Glaze Works; no reference-brand marks"
+      },
+      "storefront_description": "Visible bakery conveyor",
+      "products": [
+        {
+          "id": "glaze-works-01",
+          "name": "Dozen glazed rings",
+          "price_cents": 1299,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "glaze-works-kingsfield",
+          "borough": "Eastborough",
+          "district": "Kingsfield",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "glaze-works-exchange-district",
+          "borough": "Crown Island",
+          "district": "Exchange District",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "rush-current",
+      "name": "Rush Current",
+      "category": "cafe",
+      "design_reference": "Dutch Bros",
+      "slogan": "Fuel your next move",
+      "visual_identity": {
+        "palette": [
+          "electric blue",
+          "yellow"
+        ],
+        "logo_brief": "Original custom wordmark for Rush Current; no reference-brand marks"
+      },
+      "storefront_description": "Drive-through with wave signage",
+      "products": [
+        {
+          "id": "rush-current-01",
+          "name": "Iced energy coffee",
+          "price_cents": 599,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "rush-current-dockside",
+          "borough": "Iron Docks",
+          "district": "Dockside",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "rush-current-old-junction",
+          "borough": "Westport",
+          "district": "Old Junction",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "widebasket",
+      "name": "Widebasket",
+      "category": "retail",
+      "design_reference": "Walmart",
+      "slogan": "Everything within reach",
+      "visual_identity": {
+        "palette": [
+          "blue",
+          "amber"
+        ],
+        "logo_brief": "Original custom wordmark for Widebasket; no reference-brand marks"
+      },
+      "storefront_description": "Large warehouse facade",
+      "products": [
+        {
+          "id": "widebasket-01",
+          "name": "Household essentials pack",
+          "price_cents": 2499,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "widebasket-exchange-district",
+          "borough": "Crown Island",
+          "district": "Exchange District",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "widebasket-brookfield",
+          "borough": "Northridge",
+          "district": "Brookfield",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "spotlane",
+      "name": "Spotlane",
+      "category": "retail",
+      "design_reference": "Target",
+      "slogan": "Everyday finds with style",
+      "visual_identity": {
+        "palette": [
+          "coral",
+          "white"
+        ],
+        "logo_brief": "Original custom wordmark for Spotlane; no reference-brand marks"
+      },
+      "storefront_description": "Clean facade with striped emblem",
+      "products": [
+        {
+          "id": "spotlane-01",
+          "name": "Home starter kit",
+          "price_cents": 3999,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "spotlane-old-junction",
+          "borough": "Westport",
+          "district": "Old Junction",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "spotlane-union-terrace",
+          "borough": "Eastborough",
+          "district": "Union Terrace",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "bulk-harbor",
+      "name": "Bulk Harbor",
+      "category": "retail",
+      "design_reference": "Costco",
+      "slogan": "More for the whole household",
+      "visual_identity": {
+        "palette": [
+          "navy",
+          "orange"
+        ],
+        "logo_brief": "Original custom wordmark for Bulk Harbor; no reference-brand marks"
+      },
+      "storefront_description": "Membership warehouse and loading bays",
+      "products": [
+        {
+          "id": "bulk-harbor-01",
+          "name": "Bulk grocery crate",
+          "price_cents": 4999,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "bulk-harbor-skyline-airport",
+          "borough": "Northridge",
+          "district": "Skyline Airport",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "bulk-harbor-terminal-nine",
+          "borough": "Iron Docks",
+          "district": "Terminal Nine",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "value-dock",
+      "name": "Value Dock",
+      "category": "retail",
+      "design_reference": "Aldi",
+      "slogan": "Good goods less fuss",
+      "visual_identity": {
+        "palette": [
+          "teal",
+          "yellow"
+        ],
+        "logo_brief": "Original custom wordmark for Value Dock; no reference-brand marks"
+      },
+      "storefront_description": "Compact market with simple shelving",
+      "products": [
+        {
+          "id": "value-dock-01",
+          "name": "Weekly grocery basket",
+          "price_cents": 2999,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "value-dock-redstone",
+          "borough": "Eastborough",
+          "district": "Redstone",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "value-dock-harbor-point",
+          "borough": "Crown Island",
+          "district": "Harbor Point",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "root-river",
+      "name": "Root & River",
+      "category": "retail",
+      "design_reference": "Whole Foods",
+      "slogan": "Naturally city grown",
+      "visual_identity": {
+        "palette": [
+          "olive",
+          "cream"
+        ],
+        "logo_brief": "Original custom wordmark for Root & River; no reference-brand marks"
+      },
+      "storefront_description": "Plants and timber produce displays",
+      "products": [
+        {
+          "id": "root-river-01",
+          "name": "Organic produce basket",
+          "price_cents": 2299,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "root-river-blackwater",
+          "borough": "Iron Docks",
+          "district": "Blackwater",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "root-river-riverside",
+          "borough": "Westport",
+          "district": "Riverside",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "market-mariner",
+      "name": "Market Mariner",
+      "category": "retail",
+      "design_reference": "Trader Joe's",
+      "slogan": "Find something different",
+      "visual_identity": {
+        "palette": [
+          "rust",
+          "navy"
+        ],
+        "logo_brief": "Original custom wordmark for Market Mariner; no reference-brand marks"
+      },
+      "storefront_description": "Nautical chalkboard storefront",
+      "products": [
+        {
+          "id": "market-mariner-01",
+          "name": "Imported snack bundle",
+          "price_cents": 1499,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "market-mariner-harbor-point",
+          "borough": "Crown Island",
+          "district": "Harbor Point",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "market-mariner-summit-hills",
+          "borough": "Northridge",
+          "district": "Summit Hills",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "night-nook",
+      "name": "Night Nook",
+      "category": "retail",
+      "design_reference": "7-Eleven",
+      "slogan": "Open when the city is",
+      "visual_identity": {
+        "palette": [
+          "violet",
+          "mint"
+        ],
+        "logo_brief": "Original custom wordmark for Night Nook; no reference-brand marks"
+      },
+      "storefront_description": "Illuminated corner convenience store",
+      "products": [
+        {
+          "id": "night-nook-01",
+          "name": "Snack and soda",
+          "price_cents": 499,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "night-nook-riverside",
+          "borough": "Westport",
+          "district": "Riverside",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "night-nook-belmont",
+          "borough": "Eastborough",
+          "district": "Belmont",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "care-corner",
+      "name": "Care Corner",
+      "category": "retail",
+      "design_reference": "CVS",
+      "slogan": "Everyday care close by",
+      "visual_identity": {
+        "palette": [
+          "blue",
+          "coral"
+        ],
+        "logo_brief": "Original custom wordmark for Care Corner; no reference-brand marks"
+      },
+      "storefront_description": "Pharmacy cross and glass entrance",
+      "products": [
+        {
+          "id": "care-corner-01",
+          "name": "First aid kit",
+          "price_cents": 1499,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "care-corner-brookfield",
+          "borough": "Northridge",
+          "district": "Brookfield",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "care-corner-southpoint",
+          "borough": "Iron Docks",
+          "district": "Southpoint",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "wellward",
+      "name": "Wellward",
+      "category": "retail",
+      "design_reference": "Walgreens",
+      "slogan": "Your neighborhood wellness stop",
+      "visual_identity": {
+        "palette": [
+          "plum",
+          "white"
+        ],
+        "logo_brief": "Original custom wordmark for Wellward; no reference-brand marks"
+      },
+      "storefront_description": "Rounded pharmacy signage",
+      "products": [
+        {
+          "id": "wellward-01",
+          "name": "Bandage pack",
+          "price_cents": 599,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "wellward-union-terrace",
+          "borough": "Eastborough",
+          "district": "Union Terrace",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "wellward-royal-park",
+          "borough": "Crown Island",
+          "district": "Royal Park",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "penny-pier",
+      "name": "Penny Pier",
+      "category": "retail",
+      "design_reference": "Dollar General",
+      "slogan": "Small prices big possibilities",
+      "visual_identity": {
+        "palette": [
+          "gold",
+          "slate"
+        ],
+        "logo_brief": "Original custom wordmark for Penny Pier; no reference-brand marks"
+      },
+      "storefront_description": "Simple discount shopfront",
+      "products": [
+        {
+          "id": "penny-pier-01",
+          "name": "Cleaning supplies",
+          "price_cents": 500,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "penny-pier-terminal-nine",
+          "borough": "Iron Docks",
+          "district": "Terminal Nine",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "penny-pier-ashwood",
+          "borough": "Westport",
+          "district": "Ashwood",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "orchard-arc",
+      "name": "Orchard Arc",
+      "category": "technology",
+      "design_reference": "Apple",
+      "slogan": "Designed around you",
+      "visual_identity": {
+        "palette": [
+          "silver",
+          "midnight"
+        ],
+        "logo_brief": "Original custom wordmark for Orchard Arc; no reference-brand marks"
+      },
+      "storefront_description": "Minimal glass showroom",
+      "products": [
+        {
+          "id": "orchard-arc-01",
+          "name": "Arc One smartphone",
+          "price_cents": 99900,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "orchard-arc-royal-park",
+          "borough": "Crown Island",
+          "district": "Royal Park",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "orchard-arc-silver-oaks",
+          "borough": "Northridge",
+          "district": "Silver Oaks",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "nexora",
+      "name": "Nexora",
+      "category": "technology",
+      "design_reference": "Samsung",
+      "slogan": "See beyond the screen",
+      "visual_identity": {
+        "palette": [
+          "indigo",
+          "silver"
+        ],
+        "logo_brief": "Original custom wordmark for Nexora; no reference-brand marks"
+      },
+      "storefront_description": "LED product wall and blue glass",
+      "products": [
+        {
+          "id": "nexora-01",
+          "name": "Nexora Prism phone",
+          "price_cents": 89900,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "nexora-ashwood",
+          "borough": "Westport",
+          "district": "Ashwood",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "nexora-eastgate",
+          "borough": "Eastborough",
+          "district": "Eastgate",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "windowcrest",
+      "name": "Windowcrest",
+      "category": "technology",
+      "design_reference": "Microsoft",
+      "slogan": "Work without boundaries",
+      "visual_identity": {
+        "palette": [
+          "teal",
+          "orange"
+        ],
+        "logo_brief": "Original custom wordmark for Windowcrest; no reference-brand marks"
+      },
+      "storefront_description": "Modern enterprise showroom",
+      "products": [
+        {
+          "id": "windowcrest-01",
+          "name": "Office software license",
+          "price_cents": 11900,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "windowcrest-summit-hills",
+          "borough": "Northridge",
+          "district": "Summit Hills",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "windowcrest-freight-harbor",
+          "borough": "Iron Docks",
+          "district": "Freight Harbor",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "query-harbor",
+      "name": "Query Harbor",
+      "category": "technology",
+      "design_reference": "Google",
+      "slogan": "Find your next answer",
+      "visual_identity": {
+        "palette": [
+          "cyan",
+          "amber",
+          "plum"
+        ],
+        "logo_brief": "Original custom wordmark for Query Harbor; no reference-brand marks"
+      },
+      "storefront_description": "Colorful technology campus",
+      "products": [
+        {
+          "id": "query-harbor-01",
+          "name": "Cloud storage month",
+          "price_cents": 299,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "query-harbor-belmont",
+          "borough": "Eastborough",
+          "district": "Belmont",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "query-harbor-capital-square",
+          "borough": "Crown Island",
+          "district": "Capital Square",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "sonic-vale",
+      "name": "Sonic Vale",
+      "category": "technology",
+      "design_reference": "Sony",
+      "slogan": "Enter another world",
+      "visual_identity": {
+        "palette": [
+          "black",
+          "cobalt"
+        ],
+        "logo_brief": "Original custom wordmark for Sonic Vale; no reference-brand marks"
+      },
+      "storefront_description": "Dark demo theater and display wall",
+      "products": [
+        {
+          "id": "sonic-vale-01",
+          "name": "ValeStation console",
+          "price_cents": 49900,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "sonic-vale-southpoint",
+          "borough": "Iron Docks",
+          "district": "Southpoint",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "sonic-vale-brickhaven",
+          "borough": "Westport",
+          "district": "Brickhaven",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "playseed",
+      "name": "Playseed",
+      "category": "technology",
+      "design_reference": "Nintendo",
+      "slogan": "Small worlds big adventures",
+      "visual_identity": {
+        "palette": [
+          "mint",
+          "red"
+        ],
+        "logo_brief": "Original custom wordmark for Playseed; no reference-brand marks"
+      },
+      "storefront_description": "Playful rounded display fixtures",
+      "products": [
+        {
+          "id": "playseed-01",
+          "name": "Playseed handheld",
+          "price_cents": 29900,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "playseed-capital-square",
+          "borough": "Crown Island",
+          "district": "Capital Square",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "playseed-northgate",
+          "borough": "Northridge",
+          "district": "Northgate",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "lumagrid",
+      "name": "LumaGrid",
+      "category": "technology",
+      "design_reference": "LG",
+      "slogan": "Life in clearer detail",
+      "visual_identity": {
+        "palette": [
+          "wine",
+          "silver"
+        ],
+        "logo_brief": "Original custom wordmark for LumaGrid; no reference-brand marks"
+      },
+      "storefront_description": "Wide illuminated electronics showroom",
+      "products": [
+        {
+          "id": "lumagrid-01",
+          "name": "55 inch television",
+          "price_cents": 54900,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "lumagrid-brickhaven",
+          "borough": "Westport",
+          "district": "Brickhaven",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "lumagrid-foundry-heights",
+          "borough": "Eastborough",
+          "district": "Foundry Heights",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "corebridge",
+      "name": "Corebridge",
+      "category": "technology",
+      "design_reference": "Dell",
+      "slogan": "Built for the work ahead",
+      "visual_identity": {
+        "palette": [
+          "navy",
+          "cyan"
+        ],
+        "logo_brief": "Original custom wordmark for Corebridge; no reference-brand marks"
+      },
+      "storefront_description": "Corporate computer display",
+      "products": [
+        {
+          "id": "corebridge-01",
+          "name": "Business laptop",
+          "price_cents": 74900,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "corebridge-silver-oaks",
+          "borough": "Northridge",
+          "district": "Silver Oaks",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "corebridge-steelworks",
+          "borough": "Iron Docks",
+          "district": "Steelworks",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "printforge",
+      "name": "Printforge",
+      "category": "technology",
+      "design_reference": "HP",
+      "slogan": "Make ideas tangible",
+      "visual_identity": {
+        "palette": [
+          "blue",
+          "white"
+        ],
+        "logo_brief": "Original custom wordmark for Printforge; no reference-brand marks"
+      },
+      "storefront_description": "Printer demonstration counter",
+      "products": [
+        {
+          "id": "printforge-01",
+          "name": "Home printer",
+          "price_cents": 12900,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "printforge-eastgate",
+          "borough": "Eastborough",
+          "district": "Eastgate",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "printforge-meridian-heights",
+          "borough": "Crown Island",
+          "district": "Meridian Heights",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "circuit-depot",
+      "name": "Circuit Depot",
+      "category": "technology",
+      "design_reference": "Best Buy",
+      "slogan": "Find your next upgrade",
+      "visual_identity": {
+        "palette": [
+          "indigo",
+          "amber"
+        ],
+        "logo_brief": "Original custom wordmark for Circuit Depot; no reference-brand marks"
+      },
+      "storefront_description": "Large electronics warehouse",
+      "products": [
+        {
+          "id": "circuit-depot-01",
+          "name": "Wireless headphones",
+          "price_cents": 7900,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "circuit-depot-freight-harbor",
+          "borough": "Iron Docks",
+          "district": "Freight Harbor",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "circuit-depot-millstone",
+          "borough": "Westport",
+          "district": "Millstone",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "stridemark",
+      "name": "Stridemark",
+      "category": "clothing",
+      "design_reference": "Nike",
+      "slogan": "Move your own way",
+      "visual_identity": {
+        "palette": [
+          "black",
+          "volt"
+        ],
+        "logo_brief": "Original custom wordmark for Stridemark; no reference-brand marks"
+      },
+      "storefront_description": "Track-inspired displays",
+      "products": [
+        {
+          "id": "stridemark-01",
+          "name": "Running shoes",
+          "price_cents": 11000,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "stridemark-meridian-heights",
+          "borough": "Crown Island",
+          "district": "Meridian Heights",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "stridemark-cedar-park",
+          "borough": "Northridge",
+          "district": "Cedar Park",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "triarch-sport",
+      "name": "Triarch Sport",
+      "category": "clothing",
+      "design_reference": "Adidas",
+      "slogan": "Every stride counts",
+      "visual_identity": {
+        "palette": [
+          "navy",
+          "white"
+        ],
+        "logo_brief": "Original custom wordmark for Triarch Sport; no reference-brand marks"
+      },
+      "storefront_description": "Geometric arch signage",
+      "products": [
+        {
+          "id": "triarch-sport-01",
+          "name": "Training sneakers",
+          "price_cents": 9500,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "triarch-sport-millstone",
+          "borough": "Westport",
+          "district": "Millstone",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "triarch-sport-kingsfield",
+          "borough": "Eastborough",
+          "district": "Kingsfield",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "fleet-lynx",
+      "name": "Fleet Lynx",
+      "category": "clothing",
+      "design_reference": "Puma",
+      "slogan": "Fast by nature",
+      "visual_identity": {
+        "palette": [
+          "red",
+          "graphite"
+        ],
+        "logo_brief": "Original custom wordmark for Fleet Lynx; no reference-brand marks"
+      },
+      "storefront_description": "Angular feline emblem",
+      "products": [
+        {
+          "id": "fleet-lynx-01",
+          "name": "Track jacket",
+          "price_cents": 7500,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "fleet-lynx-northgate",
+          "borough": "Northridge",
+          "district": "Northgate",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "fleet-lynx-dockside",
+          "borough": "Iron Docks",
+          "district": "Dockside",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "ironweave",
+      "name": "Ironweave",
+      "category": "clothing",
+      "design_reference": "Under Armour",
+      "slogan": "Built for the grind",
+      "visual_identity": {
+        "palette": [
+          "charcoal",
+          "orange"
+        ],
+        "logo_brief": "Original custom wordmark for Ironweave; no reference-brand marks"
+      },
+      "storefront_description": "Industrial athletic displays",
+      "products": [
+        {
+          "id": "ironweave-01",
+          "name": "Compression shirt",
+          "price_cents": 4500,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "ironweave-foundry-heights",
+          "borough": "Eastborough",
+          "district": "Foundry Heights",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "ironweave-neon-quarter",
+          "borough": "Crown Island",
+          "district": "Neon Quarter",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "pace-union",
+      "name": "Pace Union",
+      "category": "clothing",
+      "design_reference": "New Balance",
+      "slogan": "Comfort in motion",
+      "visual_identity": {
+        "palette": [
+          "grey",
+          "burgundy"
+        ],
+        "logo_brief": "Original custom wordmark for Pace Union; no reference-brand marks"
+      },
+      "storefront_description": "Neutral shoe wall",
+      "products": [
+        {
+          "id": "pace-union-01",
+          "name": "Walking sneakers",
+          "price_cents": 9000,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "pace-union-steelworks",
+          "borough": "Iron Docks",
+          "district": "Steelworks",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "pace-union-copper-hill",
+          "borough": "Westport",
+          "district": "Copper Hill",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "vellaro",
+      "name": "Vellaro",
+      "category": "clothing",
+      "design_reference": "Gucci",
+      "slogan": "Wear distinction",
+      "visual_identity": {
+        "palette": [
+          "emerald",
+          "bronze"
+        ],
+        "logo_brief": "Original custom wordmark for Vellaro; no reference-brand marks"
+      },
+      "storefront_description": "Stone facade and brass fittings",
+      "products": [
+        {
+          "id": "vellaro-01",
+          "name": "Designer handbag",
+          "price_cents": 180000,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "vellaro-neon-quarter",
+          "borough": "Crown Island",
+          "district": "Neon Quarter",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "vellaro-skyline-airport",
+          "borough": "Northridge",
+          "district": "Skyline Airport",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "maison-corvelle",
+      "name": "Maison Corvelle",
+      "category": "clothing",
+      "design_reference": "Louis Vuitton",
+      "slogan": "Travel with character",
+      "visual_identity": {
+        "palette": [
+          "cognac",
+          "cream"
+        ],
+        "logo_brief": "Original custom wordmark for Maison Corvelle; no reference-brand marks"
+      },
+      "storefront_description": "Patterned leather displays",
+      "products": [
+        {
+          "id": "maison-corvelle-01",
+          "name": "Luxury travel bag",
+          "price_cents": 240000,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "maison-corvelle-copper-hill",
+          "borough": "Westport",
+          "district": "Copper Hill",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "maison-corvelle-redstone",
+          "borough": "Eastborough",
+          "district": "Redstone",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "thread-avenue",
+      "name": "Thread Avenue",
+      "category": "clothing",
+      "design_reference": "H&M",
+      "slogan": "Style for every block",
+      "visual_identity": {
+        "palette": [
+          "coral",
+          "grey"
+        ],
+        "logo_brief": "Original custom wordmark for Thread Avenue; no reference-brand marks"
+      },
+      "storefront_description": "Bright urban clothing store",
+      "products": [
+        {
+          "id": "thread-avenue-01",
+          "name": "Casual outfit",
+          "price_cents": 4900,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "thread-avenue-cedar-park",
+          "borough": "Northridge",
+          "district": "Cedar Park",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "thread-avenue-blackwater",
+          "borough": "Iron Docks",
+          "district": "Blackwater",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "linea-vale",
+      "name": "Linea Vale",
+      "category": "clothing",
+      "design_reference": "Zara",
+      "slogan": "Modern lines everyday",
+      "visual_identity": {
+        "palette": [
+          "black",
+          "ivory"
+        ],
+        "logo_brief": "Original custom wordmark for Linea Vale; no reference-brand marks"
+      },
+      "storefront_description": "Minimal monochrome boutique",
+      "products": [
+        {
+          "id": "linea-vale-01",
+          "name": "Tailored coat",
+          "price_cents": 12900,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "linea-vale-kingsfield",
+          "borough": "Eastborough",
+          "district": "Kingsfield",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "linea-vale-exchange-district",
+          "borough": "Crown Island",
+          "district": "Exchange District",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "rivet-rail",
+      "name": "Rivet & Rail",
+      "category": "clothing",
+      "design_reference": "Levi's",
+      "slogan": "Denim built to last",
+      "visual_identity": {
+        "palette": [
+          "indigo",
+          "copper"
+        ],
+        "logo_brief": "Original custom wordmark for Rivet & Rail; no reference-brand marks"
+      },
+      "storefront_description": "Brick and denim wall",
+      "products": [
+        {
+          "id": "rivet-rail-01",
+          "name": "Denim jeans",
+          "price_cents": 6900,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "rivet-rail-dockside",
+          "borough": "Iron Docks",
+          "district": "Dockside",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "rivet-rail-old-junction",
+          "borough": "Westport",
+          "district": "Old Junction",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "suncrest-fuel",
+      "name": "Suncrest Fuel",
+      "category": "fuel",
+      "design_reference": "Shell",
+      "slogan": "Keep the road ahead bright",
+      "visual_identity": {
+        "palette": [
+          "amber",
+          "teal"
+        ],
+        "logo_brief": "Original custom wordmark for Suncrest Fuel; no reference-brand marks"
+      },
+      "storefront_description": "Sunburst canopy and pumps",
+      "products": [
+        {
+          "id": "suncrest-fuel-01",
+          "name": "Fuel gallon",
+          "price_cents": 359,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "suncrest-fuel-exchange-district",
+          "borough": "Crown Island",
+          "district": "Exchange District",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "suncrest-fuel-brookfield",
+          "borough": "Northridge",
+          "district": "Brookfield",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "greenmile",
+      "name": "Greenmile",
+      "category": "fuel",
+      "design_reference": "BP",
+      "slogan": "Energy for every mile",
+      "visual_identity": {
+        "palette": [
+          "green",
+          "cream"
+        ],
+        "logo_brief": "Original custom wordmark for Greenmile; no reference-brand marks"
+      },
+      "storefront_description": "Leaf-pattern canopy",
+      "products": [
+        {
+          "id": "greenmile-01",
+          "name": "Fuel gallon",
+          "price_cents": 349,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "greenmile-old-junction",
+          "borough": "Westport",
+          "district": "Old Junction",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "greenmile-union-terrace",
+          "borough": "Eastborough",
+          "district": "Union Terrace",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "axion-petroleum",
+      "name": "Axion Petroleum",
+      "category": "fuel",
+      "design_reference": "ExxonMobil",
+      "slogan": "Power the distance",
+      "visual_identity": {
+        "palette": [
+          "red",
+          "navy"
+        ],
+        "logo_brief": "Original custom wordmark for Axion Petroleum; no reference-brand marks"
+      },
+      "storefront_description": "Angular red canopy",
+      "products": [
+        {
+          "id": "axion-petroleum-01",
+          "name": "Fuel gallon",
+          "price_cents": 369,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "axion-petroleum-skyline-airport",
+          "borough": "Northridge",
+          "district": "Skyline Airport",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "axion-petroleum-terminal-nine",
+          "borough": "Iron Docks",
+          "district": "Terminal Nine",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "roadcrest-energy",
+      "name": "Roadcrest Energy",
+      "category": "fuel",
+      "design_reference": "Chevron",
+      "slogan": "Go further today",
+      "visual_identity": {
+        "palette": [
+          "blue",
+          "orange"
+        ],
+        "logo_brief": "Original custom wordmark for Roadcrest Energy; no reference-brand marks"
+      },
+      "storefront_description": "Mountain emblem and service bays",
+      "products": [
+        {
+          "id": "roadcrest-energy-01",
+          "name": "Fuel gallon",
+          "price_cents": 355,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "roadcrest-energy-redstone",
+          "borough": "Eastborough",
+          "district": "Redstone",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "roadcrest-energy-harbor-point",
+          "borough": "Crown Island",
+          "district": "Harbor Point",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "loopstop",
+      "name": "Loopstop",
+      "category": "fuel",
+      "design_reference": "Circle K",
+      "slogan": "Your quick stop on the loop",
+      "visual_identity": {
+        "palette": [
+          "orange",
+          "slate"
+        ],
+        "logo_brief": "Original custom wordmark for Loopstop; no reference-brand marks"
+      },
+      "storefront_description": "Circular canopy and snack shop",
+      "products": [
+        {
+          "id": "loopstop-01",
+          "name": "Fuel gallon",
+          "price_cents": 345,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "loopstop-blackwater",
+          "borough": "Iron Docks",
+          "district": "Blackwater",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "loopstop-riverside",
+          "borough": "Westport",
+          "district": "Riverside",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "crownline-bank",
+      "name": "Crownline Bank",
+      "category": "finance",
+      "design_reference": "Chase",
+      "slogan": "Build your next chapter",
+      "visual_identity": {
+        "palette": [
+          "navy",
+          "silver"
+        ],
+        "logo_brief": "Original custom wordmark for Crownline Bank; no reference-brand marks"
+      },
+      "storefront_description": "Stone banking hall",
+      "products": [
+        {
+          "id": "crownline-bank-01",
+          "name": "Account opening deposit",
+          "price_cents": 2500,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "crownline-bank-harbor-point",
+          "borough": "Crown Island",
+          "district": "Harbor Point",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "crownline-bank-summit-hills",
+          "borough": "Northridge",
+          "district": "Summit Hills",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "union-harbor-bank",
+      "name": "Union Harbor Bank",
+      "category": "finance",
+      "design_reference": "Bank of America",
+      "slogan": "Banking for every neighborhood",
+      "visual_identity": {
+        "palette": [
+          "burgundy",
+          "blue"
+        ],
+        "logo_brief": "Original custom wordmark for Union Harbor Bank; no reference-brand marks"
+      },
+      "storefront_description": "Glass branch and ATM vestibule",
+      "products": [
+        {
+          "id": "union-harbor-bank-01",
+          "name": "Account opening deposit",
+          "price_cents": 2500,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "union-harbor-bank-riverside",
+          "borough": "Westport",
+          "district": "Riverside",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "union-harbor-bank-belmont",
+          "borough": "Eastborough",
+          "district": "Belmont",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "stagebridge-financial",
+      "name": "Stagebridge Financial",
+      "category": "finance",
+      "design_reference": "Wells Fargo",
+      "slogan": "Steady through every season",
+      "visual_identity": {
+        "palette": [
+          "ochre",
+          "maroon"
+        ],
+        "logo_brief": "Original custom wordmark for Stagebridge Financial; no reference-brand marks"
+      },
+      "storefront_description": "Traditional brick branch",
+      "products": [
+        {
+          "id": "stagebridge-financial-01",
+          "name": "Account opening deposit",
+          "price_cents": 5000,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "stagebridge-financial-brookfield",
+          "borough": "Northridge",
+          "district": "Brookfield",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "stagebridge-financial-southpoint",
+          "borough": "Iron Docks",
+          "district": "Southpoint",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "first-meridian",
+      "name": "First Meridian",
+      "category": "finance",
+      "design_reference": "Capital One",
+      "slogan": "Make every dollar count",
+      "visual_identity": {
+        "palette": [
+          "cyan",
+          "navy"
+        ],
+        "logo_brief": "Original custom wordmark for First Meridian; no reference-brand marks"
+      },
+      "storefront_description": "Modern cafe-style branch",
+      "products": [
+        {
+          "id": "first-meridian-01",
+          "name": "Account opening deposit",
+          "price_cents": 0,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "first-meridian-union-terrace",
+          "borough": "Eastborough",
+          "district": "Union Terrace",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "first-meridian-royal-park",
+          "borough": "Crown Island",
+          "district": "Royal Park",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "pocket-current",
+      "name": "Pocket Current",
+      "category": "finance",
+      "design_reference": "PayPal",
+      "slogan": "Send value simply",
+      "visual_identity": {
+        "palette": [
+          "teal",
+          "indigo"
+        ],
+        "logo_brief": "Original custom wordmark for Pocket Current; no reference-brand marks"
+      },
+      "storefront_description": "Digital service kiosk",
+      "products": [
+        {
+          "id": "pocket-current-01",
+          "name": "Transfer fee",
+          "price_cents": 100,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "pocket-current-terminal-nine",
+          "borough": "Iron Docks",
+          "district": "Terminal Nine",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "pocket-current-ashwood",
+          "borough": "Westport",
+          "district": "Ashwood",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "crossway-card",
+      "name": "Crossway Card",
+      "category": "finance",
+      "design_reference": "Visa",
+      "slogan": "Across every checkout",
+      "visual_identity": {
+        "palette": [
+          "navy",
+          "gold"
+        ],
+        "logo_brief": "Original custom wordmark for Crossway Card; no reference-brand marks"
+      },
+      "storefront_description": "Payment network office",
+      "products": [
+        {
+          "id": "crossway-card-01",
+          "name": "Replacement card",
+          "price_cents": 500,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "crossway-card-royal-park",
+          "borough": "Crown Island",
+          "district": "Royal Park",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "crossway-card-silver-oaks",
+          "borough": "Northridge",
+          "district": "Silver Oaks",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "parcel-planet",
+      "name": "Parcel Planet",
+      "category": "logistics",
+      "design_reference": "Amazon",
+      "slogan": "Everything comes around",
+      "visual_identity": {
+        "palette": [
+          "charcoal",
+          "orange"
+        ],
+        "logo_brief": "Original custom wordmark for Parcel Planet; no reference-brand marks"
+      },
+      "storefront_description": "Fulfillment warehouse",
+      "products": [
+        {
+          "id": "parcel-planet-01",
+          "name": "Standard delivery",
+          "price_cents": 499,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "parcel-planet-ashwood",
+          "borough": "Westport",
+          "district": "Ashwood",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "parcel-planet-eastgate",
+          "borough": "Eastborough",
+          "district": "Eastgate",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "swift-parcel",
+      "name": "Swift Parcel",
+      "category": "logistics",
+      "design_reference": "FedEx",
+      "slogan": "On time across town",
+      "visual_identity": {
+        "palette": [
+          "violet",
+          "teal"
+        ],
+        "logo_brief": "Original custom wordmark for Swift Parcel; no reference-brand marks"
+      },
+      "storefront_description": "Sorting depot and van bays",
+      "products": [
+        {
+          "id": "swift-parcel-01",
+          "name": "Express parcel",
+          "price_cents": 1999,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "swift-parcel-summit-hills",
+          "borough": "Northridge",
+          "district": "Summit Hills",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "swift-parcel-freight-harbor",
+          "borough": "Iron Docks",
+          "district": "Freight Harbor",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "brownstone-freight",
+      "name": "Brownstone Freight",
+      "category": "logistics",
+      "design_reference": "UPS",
+      "slogan": "Handled with care",
+      "visual_identity": {
+        "palette": [
+          "brown",
+          "copper"
+        ],
+        "logo_brief": "Original custom wordmark for Brownstone Freight; no reference-brand marks"
+      },
+      "storefront_description": "Brick depot and loading dock",
+      "products": [
+        {
+          "id": "brownstone-freight-01",
+          "name": "Ground parcel",
+          "price_cents": 999,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "brownstone-freight-belmont",
+          "borough": "Eastborough",
+          "district": "Belmont",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "brownstone-freight-capital-square",
+          "borough": "Crown Island",
+          "district": "Capital Square",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "rapid-meridian",
+      "name": "Rapid Meridian",
+      "category": "logistics",
+      "design_reference": "DHL",
+      "slogan": "Across borders faster",
+      "visual_identity": {
+        "palette": [
+          "yellow",
+          "navy"
+        ],
+        "logo_brief": "Original custom wordmark for Rapid Meridian; no reference-brand marks"
+      },
+      "storefront_description": "Airport cargo terminal",
+      "products": [
+        {
+          "id": "rapid-meridian-01",
+          "name": "International parcel",
+          "price_cents": 3999,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "rapid-meridian-southpoint",
+          "borough": "Iron Docks",
+          "district": "Southpoint",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "rapid-meridian-brickhaven",
+          "borough": "Westport",
+          "district": "Brickhaven",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "meal-relay",
+      "name": "Meal Relay",
+      "category": "logistics",
+      "design_reference": "DoorDash",
+      "slogan": "Dinner on the doorstep",
+      "visual_identity": {
+        "palette": [
+          "coral",
+          "black"
+        ],
+        "logo_brief": "Original custom wordmark for Meal Relay; no reference-brand marks"
+      },
+      "storefront_description": "Courier pickup hub",
+      "products": [
+        {
+          "id": "meal-relay-01",
+          "name": "Meal delivery fee",
+          "price_cents": 399,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "meal-relay-capital-square",
+          "borough": "Crown Island",
+          "district": "Capital Square",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "meal-relay-northgate",
+          "borough": "Northridge",
+          "district": "Northgate",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "ride-current",
+      "name": "Ride Current",
+      "category": "logistics",
+      "design_reference": "Uber",
+      "slogan": "Your city your ride",
+      "visual_identity": {
+        "palette": [
+          "black",
+          "mint"
+        ],
+        "logo_brief": "Original custom wordmark for Ride Current; no reference-brand marks"
+      },
+      "storefront_description": "Driver support office",
+      "products": [
+        {
+          "id": "ride-current-01",
+          "name": "Local ride base fare",
+          "price_cents": 450,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "ride-current-brickhaven",
+          "borough": "Westport",
+          "district": "Brickhaven",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "ride-current-foundry-heights",
+          "borough": "Eastborough",
+          "district": "Foundry Heights",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "liftlane",
+      "name": "Liftlane",
+      "category": "logistics",
+      "design_reference": "Lyft",
+      "slogan": "A lift around the corner",
+      "visual_identity": {
+        "palette": [
+          "plum",
+          "cream"
+        ],
+        "logo_brief": "Original custom wordmark for Liftlane; no reference-brand marks"
+      },
+      "storefront_description": "Small mobility kiosk",
+      "products": [
+        {
+          "id": "liftlane-01",
+          "name": "Local ride base fare",
+          "price_cents": 425,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "liftlane-silver-oaks",
+          "borough": "Northridge",
+          "district": "Silver Oaks",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "liftlane-steelworks",
+          "borough": "Iron Docks",
+          "district": "Steelworks",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "signal-forge",
+      "name": "Signal Forge",
+      "category": "telecom",
+      "design_reference": "Verizon",
+      "slogan": "Stay connected downtown",
+      "visual_identity": {
+        "palette": [
+          "red",
+          "slate"
+        ],
+        "logo_brief": "Original custom wordmark for Signal Forge; no reference-brand marks"
+      },
+      "storefront_description": "Phone service showroom",
+      "products": [
+        {
+          "id": "signal-forge-01",
+          "name": "Monthly mobile plan",
+          "price_cents": 5500,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "signal-forge-eastgate",
+          "borough": "Eastborough",
+          "district": "Eastgate",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "signal-forge-meridian-heights",
+          "borough": "Crown Island",
+          "district": "Meridian Heights",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "havenwave",
+      "name": "HavenWave",
+      "category": "telecom",
+      "design_reference": "AT&T",
+      "slogan": "Connections that carry",
+      "visual_identity": {
+        "palette": [
+          "cyan",
+          "navy"
+        ],
+        "logo_brief": "Original custom wordmark for HavenWave; no reference-brand marks"
+      },
+      "storefront_description": "Wave emblem and demo phones",
+      "products": [
+        {
+          "id": "havenwave-01",
+          "name": "Monthly mobile plan",
+          "price_cents": 5000,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "havenwave-freight-harbor",
+          "borough": "Iron Docks",
+          "district": "Freight Harbor",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "havenwave-millstone",
+          "borough": "Westport",
+          "district": "Millstone",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "metro-pulse",
+      "name": "Metro Pulse",
+      "category": "telecom",
+      "design_reference": "T-Mobile",
+      "slogan": "More city more signal",
+      "visual_identity": {
+        "palette": [
+          "violet",
+          "white"
+        ],
+        "logo_brief": "Original custom wordmark for Metro Pulse; no reference-brand marks"
+      },
+      "storefront_description": "Bright urban service shop",
+      "products": [
+        {
+          "id": "metro-pulse-01",
+          "name": "Monthly mobile plan",
+          "price_cents": 4500,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "metro-pulse-meridian-heights",
+          "borough": "Crown Island",
+          "district": "Meridian Heights",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "metro-pulse-cedar-park",
+          "borough": "Northridge",
+          "district": "Cedar Park",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "cable-harbor",
+      "name": "Cable Harbor",
+      "category": "telecom",
+      "design_reference": "Comcast",
+      "slogan": "Bring the world home",
+      "visual_identity": {
+        "palette": [
+          "blue",
+          "orange"
+        ],
+        "logo_brief": "Original custom wordmark for Cable Harbor; no reference-brand marks"
+      },
+      "storefront_description": "Neighborhood service office",
+      "products": [
+        {
+          "id": "cable-harbor-01",
+          "name": "Monthly broadband",
+          "price_cents": 6500,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "cable-harbor-millstone",
+          "borough": "Westport",
+          "district": "Millstone",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "cable-harbor-kingsfield",
+          "borough": "Eastborough",
+          "district": "Kingsfield",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "orbit-relay",
+      "name": "Orbit Relay",
+      "category": "telecom",
+      "design_reference": "Starlink",
+      "slogan": "Beyond the city limits",
+      "visual_identity": {
+        "palette": [
+          "black",
+          "silver"
+        ],
+        "logo_brief": "Original custom wordmark for Orbit Relay; no reference-brand marks"
+      },
+      "storefront_description": "Satellite equipment showroom",
+      "products": [
+        {
+          "id": "orbit-relay-01",
+          "name": "Monthly satellite internet",
+          "price_cents": 10000,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "orbit-relay-northgate",
+          "borough": "Northridge",
+          "district": "Northgate",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "orbit-relay-dockside",
+          "borough": "Iron Docks",
+          "district": "Dockside",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "stream-district",
+      "name": "Stream District",
+      "category": "media",
+      "design_reference": "Netflix",
+      "slogan": "Your next great story",
+      "visual_identity": {
+        "palette": [
+          "crimson",
+          "black"
+        ],
+        "logo_brief": "Original custom wordmark for Stream District; no reference-brand marks"
+      },
+      "storefront_description": "Production studio office",
+      "products": [
+        {
+          "id": "stream-district-01",
+          "name": "Monthly streaming",
+          "price_cents": 1299,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "stream-district-foundry-heights",
+          "borough": "Eastborough",
+          "district": "Foundry Heights",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "stream-district-neon-quarter",
+          "borough": "Crown Island",
+          "district": "Neon Quarter",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "sound-current",
+      "name": "Sound Current",
+      "category": "media",
+      "design_reference": "Spotify",
+      "slogan": "Find your city's rhythm",
+      "visual_identity": {
+        "palette": [
+          "teal",
+          "black"
+        ],
+        "logo_brief": "Original custom wordmark for Sound Current; no reference-brand marks"
+      },
+      "storefront_description": "Recording studio and office",
+      "products": [
+        {
+          "id": "sound-current-01",
+          "name": "Monthly music subscription",
+          "price_cents": 1099,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "sound-current-steelworks",
+          "borough": "Iron Docks",
+          "district": "Steelworks",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "sound-current-copper-hill",
+          "borough": "Westport",
+          "district": "Copper Hill",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "clip-harbor",
+      "name": "Clip Harbor",
+      "category": "media",
+      "design_reference": "YouTube",
+      "slogan": "Share your own angle",
+      "visual_identity": {
+        "palette": [
+          "orange",
+          "navy"
+        ],
+        "logo_brief": "Original custom wordmark for Clip Harbor; no reference-brand marks"
+      },
+      "storefront_description": "Creator studio",
+      "products": [
+        {
+          "id": "clip-harbor-01",
+          "name": "Monthly creator subscription",
+          "price_cents": 999,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "clip-harbor-neon-quarter",
+          "borough": "Crown Island",
+          "district": "Neon Quarter",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "clip-harbor-skyline-airport",
+          "borough": "Northridge",
+          "district": "Skyline Airport",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "frame-avenue",
+      "name": "Frame Avenue",
+      "category": "media",
+      "design_reference": "Instagram",
+      "slogan": "Capture the everyday",
+      "visual_identity": {
+        "palette": [
+          "plum",
+          "peach"
+        ],
+        "logo_brief": "Original custom wordmark for Frame Avenue; no reference-brand marks"
+      },
+      "storefront_description": "Photo studio office",
+      "products": [
+        {
+          "id": "frame-avenue-01",
+          "name": "Premium month",
+          "price_cents": 499,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "frame-avenue-copper-hill",
+          "borough": "Westport",
+          "district": "Copper Hill",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "frame-avenue-redstone",
+          "borough": "Eastborough",
+          "district": "Redstone",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "loopbeat",
+      "name": "Loopbeat",
+      "category": "media",
+      "design_reference": "TikTok",
+      "slogan": "Every moment has rhythm",
+      "visual_identity": {
+        "palette": [
+          "cyan",
+          "coral"
+        ],
+        "logo_brief": "Original custom wordmark for Loopbeat; no reference-brand marks"
+      },
+      "storefront_description": "Short video production studio",
+      "products": [
+        {
+          "id": "loopbeat-01",
+          "name": "Creator effects pack",
+          "price_cents": 299,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "loopbeat-cedar-park",
+          "borough": "Northridge",
+          "district": "Cedar Park",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "loopbeat-blackwater",
+          "borough": "Iron Docks",
+          "district": "Blackwater",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "live-circuit",
+      "name": "Live Circuit",
+      "category": "media",
+      "design_reference": "Twitch",
+      "slogan": "Go live go together",
+      "visual_identity": {
+        "palette": [
+          "purple",
+          "slate"
+        ],
+        "logo_brief": "Original custom wordmark for Live Circuit; no reference-brand marks"
+      },
+      "storefront_description": "Broadcast studio",
+      "products": [
+        {
+          "id": "live-circuit-01",
+          "name": "Channel subscription",
+          "price_cents": 499,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "live-circuit-kingsfield",
+          "borough": "Eastborough",
+          "district": "Kingsfield",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "live-circuit-exchange-district",
+          "borough": "Crown Island",
+          "district": "Exchange District",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "ugn-connect",
+      "name": "UGN Connect",
+      "category": "media",
+      "design_reference": "Discord",
+      "slogan": "Your people your place",
+      "visual_identity": {
+        "palette": [
+          "navy",
+          "cyan"
+        ],
+        "logo_brief": "Original custom wordmark for UGN Connect; no reference-brand marks"
+      },
+      "storefront_description": "UGN communications office",
+      "products": [
+        {
+          "id": "ugn-connect-01",
+          "name": "Premium month",
+          "price_cents": 499,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "ugn-connect-dockside",
+          "borough": "Iron Docks",
+          "district": "Dockside",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "ugn-connect-old-junction",
+          "borough": "Westport",
+          "district": "Old Junction",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "orchard-table",
+      "name": "Orchard Table",
+      "category": "restaurant",
+      "design_reference": "Applebee's",
+      "slogan": "Good food good company",
+      "visual_identity": {
+        "palette": [
+          "green",
+          "copper"
+        ],
+        "logo_brief": "Original custom wordmark for Orchard Table; no reference-brand marks"
+      },
+      "storefront_description": "Neighborhood grill",
+      "products": [
+        {
+          "id": "orchard-table-01",
+          "name": "Dinner entree",
+          "price_cents": 1699,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "orchard-table-exchange-district",
+          "borough": "Crown Island",
+          "district": "Exchange District",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "orchard-table-brookfield",
+          "borough": "Northridge",
+          "district": "Brookfield",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "cypress-kitchen",
+      "name": "Cypress Kitchen",
+      "category": "restaurant",
+      "design_reference": "Olive Garden",
+      "slogan": "Gather over pasta",
+      "visual_identity": {
+        "palette": [
+          "olive",
+          "cream"
+        ],
+        "logo_brief": "Original custom wordmark for Cypress Kitchen; no reference-brand marks"
+      },
+      "storefront_description": "Mediterranean dining facade",
+      "products": [
+        {
+          "id": "cypress-kitchen-01",
+          "name": "Pasta dinner",
+          "price_cents": 1899,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "cypress-kitchen-old-junction",
+          "borough": "Westport",
+          "district": "Old Junction",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "cypress-kitchen-union-terrace",
+          "borough": "Eastborough",
+          "district": "Union Terrace",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "pepper-junction",
+      "name": "Pepper Junction",
+      "category": "restaurant",
+      "design_reference": "Chili's",
+      "slogan": "Bring on the flavor",
+      "visual_identity": {
+        "palette": [
+          "red",
+          "teal"
+        ],
+        "logo_brief": "Original custom wordmark for Pepper Junction; no reference-brand marks"
+      },
+      "storefront_description": "Casual grill with patio",
+      "products": [
+        {
+          "id": "pepper-junction-01",
+          "name": "Fajita platter",
+          "price_cents": 1999,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "pepper-junction-skyline-airport",
+          "borough": "Northridge",
+          "district": "Skyline Airport",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "pepper-junction-terminal-nine",
+          "borough": "Iron Docks",
+          "district": "Terminal Nine",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "morning-stack",
+      "name": "Morning Stack",
+      "category": "restaurant",
+      "design_reference": "IHOP",
+      "slogan": "Breakfast any hour",
+      "visual_identity": {
+        "palette": [
+          "blue",
+          "gold"
+        ],
+        "logo_brief": "Original custom wordmark for Morning Stack; no reference-brand marks"
+      },
+      "storefront_description": "All-day diner",
+      "products": [
+        {
+          "id": "morning-stack-01",
+          "name": "Pancake breakfast",
+          "price_cents": 1099,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "morning-stack-redstone",
+          "borough": "Eastborough",
+          "district": "Redstone",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "morning-stack-harbor-point",
+          "borough": "Crown Island",
+          "district": "Harbor Point",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "crossroads-diner",
+      "name": "Crossroads Diner",
+      "category": "restaurant",
+      "design_reference": "Denny's",
+      "slogan": "A seat at any hour",
+      "visual_identity": {
+        "palette": [
+          "amber",
+          "burgundy"
+        ],
+        "logo_brief": "Original custom wordmark for Crossroads Diner; no reference-brand marks"
+      },
+      "storefront_description": "Roadside diner with booths",
+      "products": [
+        {
+          "id": "crossroads-diner-01",
+          "name": "Breakfast platter",
+          "price_cents": 1199,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "crossroads-diner-blackwater",
+          "borough": "Iron Docks",
+          "district": "Blackwater",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "crossroads-diner-riverside",
+          "borough": "Westport",
+          "district": "Riverside",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "rangefire-grill",
+      "name": "Rangefire Grill",
+      "category": "restaurant",
+      "design_reference": "Outback Steakhouse",
+      "slogan": "Bold cuts open flame",
+      "visual_identity": {
+        "palette": [
+          "rust",
+          "black"
+        ],
+        "logo_brief": "Original custom wordmark for Rangefire Grill; no reference-brand marks"
+      },
+      "storefront_description": "Timber and stone steakhouse",
+      "products": [
+        {
+          "id": "rangefire-grill-01",
+          "name": "Steak dinner",
+          "price_cents": 2999,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "rangefire-grill-harbor-point",
+          "borough": "Crown Island",
+          "district": "Harbor Point",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "rangefire-grill-summit-hills",
+          "borough": "Northridge",
+          "district": "Summit Hills",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "tide-claw",
+      "name": "Tide & Claw",
+      "category": "restaurant",
+      "design_reference": "Red Lobster",
+      "slogan": "Fresh from the harbor",
+      "visual_identity": {
+        "palette": [
+          "navy",
+          "coral"
+        ],
+        "logo_brief": "Original custom wordmark for Tide & Claw; no reference-brand marks"
+      },
+      "storefront_description": "Waterfront dining room",
+      "products": [
+        {
+          "id": "tide-claw-01",
+          "name": "Seafood platter",
+          "price_cents": 2899,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "tide-claw-riverside",
+          "borough": "Westport",
+          "district": "Riverside",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "tide-claw-belmont",
+          "borough": "Eastborough",
+          "district": "Belmont",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "velvet-slice",
+      "name": "Velvet Slice",
+      "category": "restaurant",
+      "design_reference": "Cheesecake Factory",
+      "slogan": "Save room for something sweet",
+      "visual_identity": {
+        "palette": [
+          "cream",
+          "plum"
+        ],
+        "logo_brief": "Original custom wordmark for Velvet Slice; no reference-brand marks"
+      },
+      "storefront_description": "Ornate dessert display",
+      "products": [
+        {
+          "id": "velvet-slice-01",
+          "name": "Dessert slice",
+          "price_cents": 999,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "velvet-slice-brookfield",
+          "borough": "Northridge",
+          "district": "Brookfield",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "velvet-slice-southpoint",
+          "borough": "Iron Docks",
+          "district": "Southpoint",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "build-dock",
+      "name": "Build Dock",
+      "category": "home",
+      "design_reference": "Home Depot",
+      "slogan": "Make the next project happen",
+      "visual_identity": {
+        "palette": [
+          "orange",
+          "navy"
+        ],
+        "logo_brief": "Original custom wordmark for Build Dock; no reference-brand marks"
+      },
+      "storefront_description": "Hardware warehouse",
+      "products": [
+        {
+          "id": "build-dock-01",
+          "name": "Basic tool kit",
+          "price_cents": 4999,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "build-dock-union-terrace",
+          "borough": "Eastborough",
+          "district": "Union Terrace",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "build-dock-royal-park",
+          "borough": "Crown Island",
+          "district": "Royal Park",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "housewright",
+      "name": "Housewright",
+      "category": "home",
+      "design_reference": "Lowe's",
+      "slogan": "Build a better home",
+      "visual_identity": {
+        "palette": [
+          "blue",
+          "cream"
+        ],
+        "logo_brief": "Original custom wordmark for Housewright; no reference-brand marks"
+      },
+      "storefront_description": "Home improvement warehouse",
+      "products": [
+        {
+          "id": "housewright-01",
+          "name": "Paint gallon",
+          "price_cents": 3299,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "housewright-terminal-nine",
+          "borough": "Iron Docks",
+          "district": "Terminal Nine",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "housewright-ashwood",
+          "borough": "Westport",
+          "district": "Ashwood",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "nordnest",
+      "name": "Nordnest",
+      "category": "home",
+      "design_reference": "IKEA",
+      "slogan": "Room for everyday life",
+      "visual_identity": {
+        "palette": [
+          "yellow",
+          "teal"
+        ],
+        "logo_brief": "Original custom wordmark for Nordnest; no reference-brand marks"
+      },
+      "storefront_description": "Furniture showroom and warehouse",
+      "products": [
+        {
+          "id": "nordnest-01",
+          "name": "Flat pack desk",
+          "price_cents": 8900,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "nordnest-royal-park",
+          "borough": "Crown Island",
+          "district": "Royal Park",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "nordnest-silver-oaks",
+          "borough": "Northridge",
+          "district": "Silver Oaks",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "corner-forge",
+      "name": "Corner Forge",
+      "category": "home",
+      "design_reference": "Ace Hardware",
+      "slogan": "The right tool nearby",
+      "visual_identity": {
+        "palette": [
+          "red",
+          "slate"
+        ],
+        "logo_brief": "Original custom wordmark for Corner Forge; no reference-brand marks"
+      },
+      "storefront_description": "Local hardware shop",
+      "products": [
+        {
+          "id": "corner-forge-01",
+          "name": "Hand tool set",
+          "price_cents": 2499,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "corner-forge-ashwood",
+          "borough": "Westport",
+          "district": "Ashwood",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "corner-forge-eastgate",
+          "borough": "Eastborough",
+          "district": "Eastgate",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "hearthline",
+      "name": "Hearthline",
+      "category": "home",
+      "design_reference": "Ashley Furniture",
+      "slogan": "Come home to comfort",
+      "visual_identity": {
+        "palette": [
+          "brown",
+          "ivory"
+        ],
+        "logo_brief": "Original custom wordmark for Hearthline; no reference-brand marks"
+      },
+      "storefront_description": "Furniture gallery",
+      "products": [
+        {
+          "id": "hearthline-01",
+          "name": "Living room sofa",
+          "price_cents": 59900,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "hearthline-summit-hills",
+          "borough": "Northridge",
+          "district": "Summit Hills",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "hearthline-freight-harbor",
+          "borough": "Iron Docks",
+          "district": "Freight Harbor",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "crownstay",
+      "name": "Crownstay",
+      "category": "travel",
+      "design_reference": "Hilton",
+      "slogan": "Rest above the city",
+      "visual_identity": {
+        "palette": [
+          "navy",
+          "gold"
+        ],
+        "logo_brief": "Original custom wordmark for Crownstay; no reference-brand marks"
+      },
+      "storefront_description": "Upscale hotel lobby",
+      "products": [
+        {
+          "id": "crownstay-01",
+          "name": "Hotel night",
+          "price_cents": 15900,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "crownstay-belmont",
+          "borough": "Eastborough",
+          "district": "Belmont",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "crownstay-capital-square",
+          "borough": "Crown Island",
+          "district": "Capital Square",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "meridian-house",
+      "name": "Meridian House",
+      "category": "travel",
+      "design_reference": "Marriott",
+      "slogan": "Stay somewhere memorable",
+      "visual_identity": {
+        "palette": [
+          "burgundy",
+          "silver"
+        ],
+        "logo_brief": "Original custom wordmark for Meridian House; no reference-brand marks"
+      },
+      "storefront_description": "Business hotel tower",
+      "products": [
+        {
+          "id": "meridian-house-01",
+          "name": "Hotel night",
+          "price_cents": 17900,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "meridian-house-southpoint",
+          "borough": "Iron Docks",
+          "district": "Southpoint",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "meridian-house-brickhaven",
+          "borough": "Westport",
+          "district": "Brickhaven",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "sixth-mile-inn",
+      "name": "Sixth Mile Inn",
+      "category": "travel",
+      "design_reference": "Motel 6",
+      "slogan": "Rest for less",
+      "visual_identity": {
+        "palette": [
+          "teal",
+          "amber"
+        ],
+        "logo_brief": "Original custom wordmark for Sixth Mile Inn; no reference-brand marks"
+      },
+      "storefront_description": "Roadside motel",
+      "products": [
+        {
+          "id": "sixth-mile-inn-01",
+          "name": "Motel night",
+          "price_cents": 5900,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "sixth-mile-inn-capital-square",
+          "borough": "Crown Island",
+          "district": "Capital Square",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "sixth-mile-inn-northgate",
+          "borough": "Northridge",
+          "district": "Northgate",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "fleet-harbor",
+      "name": "Fleet Harbor",
+      "category": "travel",
+      "design_reference": "Enterprise",
+      "slogan": "A vehicle for every trip",
+      "visual_identity": {
+        "palette": [
+          "green",
+          "navy"
+        ],
+        "logo_brief": "Original custom wordmark for Fleet Harbor; no reference-brand marks"
+      },
+      "storefront_description": "Rental lot and counter",
+      "products": [
+        {
+          "id": "fleet-harbor-01",
+          "name": "Daily compact rental",
+          "price_cents": 3900,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "fleet-harbor-brickhaven",
+          "borough": "Westport",
+          "district": "Brickhaven",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "fleet-harbor-foundry-heights",
+          "borough": "Eastborough",
+          "district": "Foundry Heights",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "golden-key-rentals",
+      "name": "Golden Key Rentals",
+      "category": "travel",
+      "design_reference": "Hertz",
+      "slogan": "Take the next turn",
+      "visual_identity": {
+        "palette": [
+          "gold",
+          "black"
+        ],
+        "logo_brief": "Original custom wordmark for Golden Key Rentals; no reference-brand marks"
+      },
+      "storefront_description": "Airport rental desk",
+      "products": [
+        {
+          "id": "golden-key-rentals-01",
+          "name": "Daily sedan rental",
+          "price_cents": 4900,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "golden-key-rentals-silver-oaks",
+          "borough": "Northridge",
+          "district": "Silver Oaks",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "golden-key-rentals-steelworks",
+          "borough": "Iron Docks",
+          "district": "Steelworks",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "motor-shelf",
+      "name": "Motor Shelf",
+      "category": "services",
+      "design_reference": "AutoZone",
+      "slogan": "Parts for the road ahead",
+      "visual_identity": {
+        "palette": [
+          "orange",
+          "graphite"
+        ],
+        "logo_brief": "Original custom wordmark for Motor Shelf; no reference-brand marks"
+      },
+      "storefront_description": "Auto parts shop",
+      "products": [
+        {
+          "id": "motor-shelf-01",
+          "name": "Replacement battery",
+          "price_cents": 12900,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "motor-shelf-eastgate",
+          "borough": "Eastborough",
+          "district": "Eastgate",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "motor-shelf-meridian-heights",
+          "borough": "Crown Island",
+          "district": "Meridian Heights",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "quick-sump",
+      "name": "Quick Sump",
+      "category": "services",
+      "design_reference": "Jiffy Lube",
+      "slogan": "Back on the road sooner",
+      "visual_identity": {
+        "palette": [
+          "red",
+          "cream"
+        ],
+        "logo_brief": "Original custom wordmark for Quick Sump; no reference-brand marks"
+      },
+      "storefront_description": "Drive-through service bays",
+      "products": [
+        {
+          "id": "quick-sump-01",
+          "name": "Oil change",
+          "price_cents": 4900,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "quick-sump-freight-harbor",
+          "borough": "Iron Docks",
+          "district": "Freight Harbor",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "quick-sump-millstone",
+          "borough": "Westport",
+          "district": "Millstone",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "orbit-gym",
+      "name": "Orbit Gym",
+      "category": "services",
+      "design_reference": "Planet Fitness",
+      "slogan": "Find your own strength",
+      "visual_identity": {
+        "palette": [
+          "purple",
+          "amber"
+        ],
+        "logo_brief": "Original custom wordmark for Orbit Gym; no reference-brand marks"
+      },
+      "storefront_description": "Gym with broad glass frontage",
+      "products": [
+        {
+          "id": "orbit-gym-01",
+          "name": "Monthly membership",
+          "price_cents": 1500,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "orbit-gym-meridian-heights",
+          "borough": "Crown Island",
+          "district": "Meridian Heights",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "orbit-gym-cedar-park",
+          "borough": "Northridge",
+          "district": "Cedar Park",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "clip-quarter",
+      "name": "Clip Quarter",
+      "category": "services",
+      "design_reference": "Great Clips",
+      "slogan": "A fresh cut around the corner",
+      "visual_identity": {
+        "palette": [
+          "teal",
+          "white"
+        ],
+        "logo_brief": "Original custom wordmark for Clip Quarter; no reference-brand marks"
+      },
+      "storefront_description": "Neighborhood salon",
+      "products": [
+        {
+          "id": "clip-quarter-01",
+          "name": "Haircut",
+          "price_cents": 1900,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "clip-quarter-millstone",
+          "borough": "Westport",
+          "district": "Millstone",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "clip-quarter-kingsfield",
+          "borough": "Eastborough",
+          "district": "Kingsfield",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "paw-harbor",
+      "name": "Paw Harbor",
+      "category": "services",
+      "design_reference": "PetSmart",
+      "slogan": "Care for every companion",
+      "visual_identity": {
+        "palette": [
+          "blue",
+          "coral"
+        ],
+        "logo_brief": "Original custom wordmark for Paw Harbor; no reference-brand marks"
+      },
+      "storefront_description": "Pet supply storefront",
+      "products": [
+        {
+          "id": "paw-harbor-01",
+          "name": "Pet supplies bundle",
+          "price_cents": 2900,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "paw-harbor-northgate",
+          "borough": "Northridge",
+          "district": "Northgate",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "paw-harbor-dockside",
+          "borough": "Iron Docks",
+          "district": "Dockside",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "game-vault",
+      "name": "Game Vault",
+      "category": "services",
+      "design_reference": "GameStop",
+      "slogan": "Your next adventure awaits",
+      "visual_identity": {
+        "palette": [
+          "black",
+          "cyan"
+        ],
+        "logo_brief": "Original custom wordmark for Game Vault; no reference-brand marks"
+      },
+      "storefront_description": "Game retail shop",
+      "products": [
+        {
+          "id": "game-vault-01",
+          "name": "Used game",
+          "price_cents": 2499,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "game-vault-foundry-heights",
+          "borough": "Eastborough",
+          "district": "Foundry Heights",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "game-vault-neon-quarter",
+          "borough": "Crown Island",
+          "district": "Neon Quarter",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "crown-cinema",
+      "name": "Crown Cinema",
+      "category": "services",
+      "design_reference": "AMC Theatres",
+      "slogan": "Big stories big screens",
+      "visual_identity": {
+        "palette": [
+          "burgundy",
+          "gold"
+        ],
+        "logo_brief": "Original custom wordmark for Crown Cinema; no reference-brand marks"
+      },
+      "storefront_description": "Marquee and theater lobby",
+      "products": [
+        {
+          "id": "crown-cinema-01",
+          "name": "Movie ticket",
+          "price_cents": 1350,
+          "currency": "USD"
+        }
+      ],
+      "locations": [
+        {
+          "id": "crown-cinema-steelworks",
+          "borough": "Iron Docks",
+          "district": "Steelworks",
+          "coordinates": null,
+          "status": "planned"
+        },
+        {
+          "id": "crown-cinema-copper-hill",
+          "borough": "Westport",
+          "district": "Copper Hill",
+          "coordinates": null,
+          "status": "planned"
+        }
+      ],
+      "implementation_status": "design_only"
+    }
+  ]
+}

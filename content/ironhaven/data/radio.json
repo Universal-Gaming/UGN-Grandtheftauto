@@ -1,0 +1,1198 @@
+{
+  "schema_version": "1.0.0",
+  "universe": "UGN: Ironhaven",
+  "implementation_status": "design_only",
+  "source_sha256": {
+    "ironhaven_vehicles.json": "174aad176de989acf14edccda2b868b109c29dee5fd8384a170a2e006b9c4c42",
+    "ironhaven_campaign.json": "3e6d3b703273e11262e0792abdad8eb3e0be533106c482d83bf510af8e3c3b03",
+    "ironhaven_economy.json": "5e121a1f74cbdeb10ed9ab5114dd1474ceb2dffabe9a1ec5a7f9f6867ffe829c",
+    "ironhaven_characters.json": "51ff8f401cdd23fcecf9460d6ea74c10b4a8f0b7490e909405b774eb3897606e",
+    "ironhaven_properties.json": "101b4c8e1a8317283d37cbde4966b54b960aeef4ddb620a33680270b2cac229e",
+    "ironhaven_brands.json": "39c4ace3bea3a54e366e11f0dc36095a185b66f1caa68e55eade08a45346034a"
+  },
+  "stations": [
+    {
+      "id": "radio-01",
+      "name": "Iron Frequency",
+      "frequency_mhz": 88.1,
+      "band": "FM",
+      "genre": "Alternative rock",
+      "slogan": "Steel strings, city streets",
+      "host_id": "radio-host-01",
+      "format": "A guitar-driven commute for people who work late.",
+      "schedule": [
+        {
+          "start_hour": 0,
+          "end_hour": 6,
+          "program": "Overnight replay"
+        },
+        {
+          "start_hour": 6,
+          "end_hour": 10,
+          "program": "Iron Frequency morning drive"
+        },
+        {
+          "start_hour": 10,
+          "end_hour": 16,
+          "program": "Daytime Alternative rock"
+        },
+        {
+          "start_hour": 16,
+          "end_hour": 20,
+          "program": "City commute"
+        },
+        {
+          "start_hour": 20,
+          "end_hour": 24,
+          "program": "After hours Alternative rock"
+        }
+      ],
+      "host_dialogue": [
+        "You're tuned to Iron Frequency. Steel strings, city streets.",
+        "A guitar-driven commute for people who work late.",
+        "Keep your eyes on the road. We will be back after this message."
+      ],
+      "ad_ids": [
+        "ad-01"
+      ],
+      "song_concepts": [
+        {
+          "id": "radio-01-track-01",
+          "title": "Rust on the Rails",
+          "arrangement": "Distorted guitar, live drums, 124 BPM",
+          "asset_id": null,
+          "status": "composition_brief_only"
+        },
+        {
+          "id": "radio-01-track-02",
+          "title": "Iron Frequency Sessions",
+          "arrangement": "Original Alternative rock instrumental or program bed, contrasting tempo and arrangement; no borrowed melodies.",
+          "asset_id": null,
+          "status": "composition_brief_only"
+        }
+      ]
+    },
+    {
+      "id": "radio-02",
+      "name": "Harbor Soul",
+      "frequency_mhz": 89.3,
+      "band": "FM",
+      "genre": "Soul and R&B",
+      "slogan": "Let the harbor breathe",
+      "host_id": "radio-host-02",
+      "format": "Warm records and late-night dedications.",
+      "schedule": [
+        {
+          "start_hour": 0,
+          "end_hour": 6,
+          "program": "Overnight replay"
+        },
+        {
+          "start_hour": 6,
+          "end_hour": 10,
+          "program": "Harbor Soul morning drive"
+        },
+        {
+          "start_hour": 10,
+          "end_hour": 16,
+          "program": "Daytime Soul and R&B"
+        },
+        {
+          "start_hour": 16,
+          "end_hour": 20,
+          "program": "City commute"
+        },
+        {
+          "start_hour": 20,
+          "end_hour": 24,
+          "program": "After hours Soul and R&B"
+        }
+      ],
+      "host_dialogue": [
+        "You're tuned to Harbor Soul. Let the harbor breathe.",
+        "Warm records and late-night dedications.",
+        "Keep your eyes on the road. We will be back after this message."
+      ],
+      "ad_ids": [
+        "ad-02"
+      ],
+      "song_concepts": [
+        {
+          "id": "radio-02-track-01",
+          "title": "Window Light",
+          "arrangement": "Electric piano, bass, brushed drums, 82 BPM",
+          "asset_id": null,
+          "status": "composition_brief_only"
+        },
+        {
+          "id": "radio-02-track-02",
+          "title": "Harbor Soul Sessions",
+          "arrangement": "Original Soul and R&B instrumental or program bed, contrasting tempo and arrangement; no borrowed melodies.",
+          "asset_id": null,
+          "status": "composition_brief_only"
+        }
+      ]
+    },
+    {
+      "id": "radio-03",
+      "name": "Crown Classics",
+      "frequency_mhz": 90.5,
+      "band": "FM",
+      "genre": "Classic rock",
+      "slogan": "The city never forgets",
+      "host_id": "radio-host-03",
+      "format": "Album cuts and stories from the old neighborhoods.",
+      "schedule": [
+        {
+          "start_hour": 0,
+          "end_hour": 6,
+          "program": "Overnight replay"
+        },
+        {
+          "start_hour": 6,
+          "end_hour": 10,
+          "program": "Crown Classics morning drive"
+        },
+        {
+          "start_hour": 10,
+          "end_hour": 16,
+          "program": "Daytime Classic rock"
+        },
+        {
+          "start_hour": 16,
+          "end_hour": 20,
+          "program": "City commute"
+        },
+        {
+          "start_hour": 20,
+          "end_hour": 24,
+          "program": "After hours Classic rock"
+        }
+      ],
+      "host_dialogue": [
+        "You're tuned to Crown Classics. The city never forgets.",
+        "Album cuts and stories from the old neighborhoods.",
+        "Keep your eyes on the road. We will be back after this message."
+      ],
+      "ad_ids": [
+        "ad-03"
+      ],
+      "song_concepts": [
+        {
+          "id": "radio-03-track-01",
+          "title": "Concrete Horizon",
+          "arrangement": "Organ, guitar harmonies, 108 BPM",
+          "asset_id": null,
+          "status": "composition_brief_only"
+        },
+        {
+          "id": "radio-03-track-02",
+          "title": "Crown Classics Sessions",
+          "arrangement": "Original Classic rock instrumental or program bed, contrasting tempo and arrangement; no borrowed melodies.",
+          "asset_id": null,
+          "status": "composition_brief_only"
+        }
+      ]
+    },
+    {
+      "id": "radio-04",
+      "name": "Haven Public Radio",
+      "frequency_mhz": 91.7,
+      "band": "FM",
+      "genre": "News and talk",
+      "slogan": "Your city, on the record",
+      "host_id": "edwin-price",
+      "format": "Local reporting with corrections and community interviews.",
+      "schedule": [
+        {
+          "start_hour": 0,
+          "end_hour": 6,
+          "program": "Overnight replay"
+        },
+        {
+          "start_hour": 6,
+          "end_hour": 10,
+          "program": "Haven Public Radio morning drive"
+        },
+        {
+          "start_hour": 10,
+          "end_hour": 16,
+          "program": "Daytime News and talk"
+        },
+        {
+          "start_hour": 16,
+          "end_hour": 20,
+          "program": "City commute"
+        },
+        {
+          "start_hour": 20,
+          "end_hour": 24,
+          "program": "After hours News and talk"
+        }
+      ],
+      "host_dialogue": [
+        "You're tuned to Haven Public Radio. Your city, on the record.",
+        "Local reporting with corrections and community interviews.",
+        "Keep your eyes on the road. We will be back after this message."
+      ],
+      "ad_ids": [
+        "ad-04"
+      ],
+      "song_concepts": [
+        {
+          "id": "radio-04-track-01",
+          "title": "Morning Bulletin",
+          "arrangement": "Original instrumental news bed, 96 BPM",
+          "asset_id": null,
+          "status": "composition_brief_only"
+        },
+        {
+          "id": "radio-04-track-02",
+          "title": "Haven Public Radio Sessions",
+          "arrangement": "Original News and talk instrumental or program bed, contrasting tempo and arrangement; no borrowed melodies.",
+          "asset_id": null,
+          "status": "composition_brief_only"
+        }
+      ]
+    },
+    {
+      "id": "radio-05",
+      "name": "Westport 92",
+      "frequency_mhz": 92.9,
+      "band": "FM",
+      "genre": "Hip-hop",
+      "slogan": "Every block has a voice",
+      "host_id": "radio-host-05",
+      "format": "Local lyricists and independent beatmakers.",
+      "schedule": [
+        {
+          "start_hour": 0,
+          "end_hour": 6,
+          "program": "Overnight replay"
+        },
+        {
+          "start_hour": 6,
+          "end_hour": 10,
+          "program": "Westport 92 morning drive"
+        },
+        {
+          "start_hour": 10,
+          "end_hour": 16,
+          "program": "Daytime Hip-hop"
+        },
+        {
+          "start_hour": 16,
+          "end_hour": 20,
+          "program": "City commute"
+        },
+        {
+          "start_hour": 20,
+          "end_hour": 24,
+          "program": "After hours Hip-hop"
+        }
+      ],
+      "host_dialogue": [
+        "You're tuned to Westport 92. Every block has a voice.",
+        "Local lyricists and independent beatmakers.",
+        "Keep your eyes on the road. We will be back after this message."
+      ],
+      "ad_ids": [
+        "ad-05"
+      ],
+      "song_concepts": [
+        {
+          "id": "radio-05-track-01",
+          "title": "Brick by Brick",
+          "arrangement": "Original drum break, bass, 92 BPM",
+          "asset_id": null,
+          "status": "composition_brief_only"
+        },
+        {
+          "id": "radio-05-track-02",
+          "title": "Westport 92 Sessions",
+          "arrangement": "Original Hip-hop instrumental or program bed, contrasting tempo and arrangement; no borrowed melodies.",
+          "asset_id": null,
+          "status": "composition_brief_only"
+        }
+      ]
+    },
+    {
+      "id": "radio-06",
+      "name": "Neon Current",
+      "frequency_mhz": 94.1,
+      "band": "FM",
+      "genre": "House and techno",
+      "slogan": "After dark, stay awake",
+      "host_id": "seth-quinn",
+      "format": "Club mixes and late-night electronic sets.",
+      "schedule": [
+        {
+          "start_hour": 0,
+          "end_hour": 6,
+          "program": "Overnight replay"
+        },
+        {
+          "start_hour": 6,
+          "end_hour": 10,
+          "program": "Neon Current morning drive"
+        },
+        {
+          "start_hour": 10,
+          "end_hour": 16,
+          "program": "Daytime House and techno"
+        },
+        {
+          "start_hour": 16,
+          "end_hour": 20,
+          "program": "City commute"
+        },
+        {
+          "start_hour": 20,
+          "end_hour": 24,
+          "program": "After hours House and techno"
+        }
+      ],
+      "host_dialogue": [
+        "You're tuned to Neon Current. After dark, stay awake.",
+        "Club mixes and late-night electronic sets.",
+        "Keep your eyes on the road. We will be back after this message."
+      ],
+      "ad_ids": [
+        "ad-06"
+      ],
+      "song_concepts": [
+        {
+          "id": "radio-06-track-01",
+          "title": "Signal After Midnight",
+          "arrangement": "Four-on-the-floor, synth arpeggios, 126 BPM",
+          "asset_id": null,
+          "status": "composition_brief_only"
+        },
+        {
+          "id": "radio-06-track-02",
+          "title": "Neon Current Sessions",
+          "arrangement": "Original House and techno instrumental or program bed, contrasting tempo and arrangement; no borrowed melodies.",
+          "asset_id": null,
+          "status": "composition_brief_only"
+        }
+      ]
+    },
+    {
+      "id": "radio-07",
+      "name": "Open Highway",
+      "frequency_mhz": 95.3,
+      "band": "FM",
+      "genre": "Country and Americana",
+      "slogan": "Miles worth remembering",
+      "host_id": "radio-host-07",
+      "format": "Road songs and dispatches from the freight routes.",
+      "schedule": [
+        {
+          "start_hour": 0,
+          "end_hour": 6,
+          "program": "Overnight replay"
+        },
+        {
+          "start_hour": 6,
+          "end_hour": 10,
+          "program": "Open Highway morning drive"
+        },
+        {
+          "start_hour": 10,
+          "end_hour": 16,
+          "program": "Daytime Country and Americana"
+        },
+        {
+          "start_hour": 16,
+          "end_hour": 20,
+          "program": "City commute"
+        },
+        {
+          "start_hour": 20,
+          "end_hour": 24,
+          "program": "After hours Country and Americana"
+        }
+      ],
+      "host_dialogue": [
+        "You're tuned to Open Highway. Miles worth remembering.",
+        "Road songs and dispatches from the freight routes.",
+        "Keep your eyes on the road. We will be back after this message."
+      ],
+      "ad_ids": [
+        "ad-07"
+      ],
+      "song_concepts": [
+        {
+          "id": "radio-07-track-01",
+          "title": "Mile Marker Home",
+          "arrangement": "Acoustic guitar, pedal steel, 98 BPM",
+          "asset_id": null,
+          "status": "composition_brief_only"
+        },
+        {
+          "id": "radio-07-track-02",
+          "title": "Open Highway Sessions",
+          "arrangement": "Original Country and Americana instrumental or program bed, contrasting tempo and arrangement; no borrowed melodies.",
+          "asset_id": null,
+          "status": "composition_brief_only"
+        }
+      ]
+    },
+    {
+      "id": "radio-08",
+      "name": "Velvet FM",
+      "frequency_mhz": 96.5,
+      "band": "FM",
+      "genre": "Jazz",
+      "slogan": "A quieter kind of city",
+      "host_id": "radio-host-08",
+      "format": "Small ensemble sessions and thoughtful conversation.",
+      "schedule": [
+        {
+          "start_hour": 0,
+          "end_hour": 6,
+          "program": "Overnight replay"
+        },
+        {
+          "start_hour": 6,
+          "end_hour": 10,
+          "program": "Velvet FM morning drive"
+        },
+        {
+          "start_hour": 10,
+          "end_hour": 16,
+          "program": "Daytime Jazz"
+        },
+        {
+          "start_hour": 16,
+          "end_hour": 20,
+          "program": "City commute"
+        },
+        {
+          "start_hour": 20,
+          "end_hour": 24,
+          "program": "After hours Jazz"
+        }
+      ],
+      "host_dialogue": [
+        "You're tuned to Velvet FM. A quieter kind of city.",
+        "Small ensemble sessions and thoughtful conversation.",
+        "Keep your eyes on the road. We will be back after this message."
+      ],
+      "ad_ids": [
+        "ad-08"
+      ],
+      "song_concepts": [
+        {
+          "id": "radio-08-track-01",
+          "title": "Blue Ferry",
+          "arrangement": "Tenor sax, upright bass, 110 BPM",
+          "asset_id": null,
+          "status": "composition_brief_only"
+        },
+        {
+          "id": "radio-08-track-02",
+          "title": "Velvet FM Sessions",
+          "arrangement": "Original Jazz instrumental or program bed, contrasting tempo and arrangement; no borrowed melodies.",
+          "asset_id": null,
+          "status": "composition_brief_only"
+        }
+      ]
+    },
+    {
+      "id": "radio-09",
+      "name": "Metro Gold",
+      "frequency_mhz": 97.7,
+      "band": "FM",
+      "genre": "Disco and funk",
+      "slogan": "Keep the wheels turning",
+      "host_id": "radio-host-09",
+      "format": "Dance-floor classics in an original retro style.",
+      "schedule": [
+        {
+          "start_hour": 0,
+          "end_hour": 6,
+          "program": "Overnight replay"
+        },
+        {
+          "start_hour": 6,
+          "end_hour": 10,
+          "program": "Metro Gold morning drive"
+        },
+        {
+          "start_hour": 10,
+          "end_hour": 16,
+          "program": "Daytime Disco and funk"
+        },
+        {
+          "start_hour": 16,
+          "end_hour": 20,
+          "program": "City commute"
+        },
+        {
+          "start_hour": 20,
+          "end_hour": 24,
+          "program": "After hours Disco and funk"
+        }
+      ],
+      "host_dialogue": [
+        "You're tuned to Metro Gold. Keep the wheels turning.",
+        "Dance-floor classics in an original retro style.",
+        "Keep your eyes on the road. We will be back after this message."
+      ],
+      "ad_ids": [
+        "ad-09"
+      ],
+      "song_concepts": [
+        {
+          "id": "radio-09-track-01",
+          "title": "Turnstile Groove",
+          "arrangement": "Clavinet, brass, syncopated bass, 116 BPM",
+          "asset_id": null,
+          "status": "composition_brief_only"
+        },
+        {
+          "id": "radio-09-track-02",
+          "title": "Metro Gold Sessions",
+          "arrangement": "Original Disco and funk instrumental or program bed, contrasting tempo and arrangement; no borrowed melodies.",
+          "asset_id": null,
+          "status": "composition_brief_only"
+        }
+      ]
+    },
+    {
+      "id": "radio-10",
+      "name": "Haven Air",
+      "frequency_mhz": 98.9,
+      "band": "FM",
+      "genre": "Pop",
+      "slogan": "The sound of right now",
+      "host_id": "lila-monroe",
+      "format": "New pop, listener messages and neighborhood events.",
+      "schedule": [
+        {
+          "start_hour": 0,
+          "end_hour": 6,
+          "program": "Overnight replay"
+        },
+        {
+          "start_hour": 6,
+          "end_hour": 10,
+          "program": "Haven Air morning drive"
+        },
+        {
+          "start_hour": 10,
+          "end_hour": 16,
+          "program": "Daytime Pop"
+        },
+        {
+          "start_hour": 16,
+          "end_hour": 20,
+          "program": "City commute"
+        },
+        {
+          "start_hour": 20,
+          "end_hour": 24,
+          "program": "After hours Pop"
+        }
+      ],
+      "host_dialogue": [
+        "You're tuned to Haven Air. The sound of right now.",
+        "New pop, listener messages and neighborhood events.",
+        "Keep your eyes on the road. We will be back after this message."
+      ],
+      "ad_ids": [
+        "ad-10"
+      ],
+      "song_concepts": [
+        {
+          "id": "radio-10-track-01",
+          "title": "City in Color",
+          "arrangement": "Bright synths, layered vocals, 112 BPM",
+          "asset_id": null,
+          "status": "composition_brief_only"
+        },
+        {
+          "id": "radio-10-track-02",
+          "title": "Haven Air Sessions",
+          "arrangement": "Original Pop instrumental or program bed, contrasting tempo and arrangement; no borrowed melodies.",
+          "asset_id": null,
+          "status": "composition_brief_only"
+        }
+      ]
+    },
+    {
+      "id": "radio-11",
+      "name": "UGN Pulse Radio",
+      "frequency_mhz": 100.1,
+      "band": "FM",
+      "genre": "Gaming and electronic",
+      "slogan": "Connected to the city",
+      "host_id": "marcus-dawn",
+      "format": "Electronic instrumentals and fictional gaming news.",
+      "schedule": [
+        {
+          "start_hour": 0,
+          "end_hour": 6,
+          "program": "Overnight replay"
+        },
+        {
+          "start_hour": 6,
+          "end_hour": 10,
+          "program": "UGN Pulse Radio morning drive"
+        },
+        {
+          "start_hour": 10,
+          "end_hour": 16,
+          "program": "Daytime Gaming and electronic"
+        },
+        {
+          "start_hour": 16,
+          "end_hour": 20,
+          "program": "City commute"
+        },
+        {
+          "start_hour": 20,
+          "end_hour": 24,
+          "program": "After hours Gaming and electronic"
+        }
+      ],
+      "host_dialogue": [
+        "You're tuned to UGN Pulse Radio. Connected to the city.",
+        "Electronic instrumentals and fictional gaming news.",
+        "Keep your eyes on the road. We will be back after this message."
+      ],
+      "ad_ids": [
+        "ad-11"
+      ],
+      "song_concepts": [
+        {
+          "id": "radio-11-track-01",
+          "title": "Orbit Avenue",
+          "arrangement": "Chiptune accents, modern synth bass, 120 BPM",
+          "asset_id": null,
+          "status": "composition_brief_only"
+        },
+        {
+          "id": "radio-11-track-02",
+          "title": "UGN Pulse Radio Sessions",
+          "arrangement": "Original Gaming and electronic instrumental or program bed, contrasting tempo and arrangement; no borrowed melodies.",
+          "asset_id": null,
+          "status": "composition_brief_only"
+        }
+      ]
+    },
+    {
+      "id": "radio-12",
+      "name": "Dockside Heavy",
+      "frequency_mhz": 101.3,
+      "band": "FM",
+      "genre": "Metal",
+      "slogan": "Built from steel",
+      "host_id": "radio-host-12",
+      "format": "Heavy riffs for the industrial night shift.",
+      "schedule": [
+        {
+          "start_hour": 0,
+          "end_hour": 6,
+          "program": "Overnight replay"
+        },
+        {
+          "start_hour": 6,
+          "end_hour": 10,
+          "program": "Dockside Heavy morning drive"
+        },
+        {
+          "start_hour": 10,
+          "end_hour": 16,
+          "program": "Daytime Metal"
+        },
+        {
+          "start_hour": 16,
+          "end_hour": 20,
+          "program": "City commute"
+        },
+        {
+          "start_hour": 20,
+          "end_hour": 24,
+          "program": "After hours Metal"
+        }
+      ],
+      "host_dialogue": [
+        "You're tuned to Dockside Heavy. Built from steel.",
+        "Heavy riffs for the industrial night shift.",
+        "Keep your eyes on the road. We will be back after this message."
+      ],
+      "ad_ids": [
+        "ad-12"
+      ],
+      "song_concepts": [
+        {
+          "id": "radio-12-track-01",
+          "title": "Foundry Echo",
+          "arrangement": "Down-tuned guitars, double kick, 148 BPM",
+          "asset_id": null,
+          "status": "composition_brief_only"
+        },
+        {
+          "id": "radio-12-track-02",
+          "title": "Dockside Heavy Sessions",
+          "arrangement": "Original Metal instrumental or program bed, contrasting tempo and arrangement; no borrowed melodies.",
+          "asset_id": null,
+          "status": "composition_brief_only"
+        }
+      ]
+    },
+    {
+      "id": "radio-13",
+      "name": "Coastal Drift",
+      "frequency_mhz": 102.5,
+      "band": "FM",
+      "genre": "Ambient and downtempo",
+      "slogan": "Slow down, look around",
+      "host_id": "radio-host-13",
+      "format": "Instrumental textures for quiet waterfront drives.",
+      "schedule": [
+        {
+          "start_hour": 0,
+          "end_hour": 6,
+          "program": "Overnight replay"
+        },
+        {
+          "start_hour": 6,
+          "end_hour": 10,
+          "program": "Coastal Drift morning drive"
+        },
+        {
+          "start_hour": 10,
+          "end_hour": 16,
+          "program": "Daytime Ambient and downtempo"
+        },
+        {
+          "start_hour": 16,
+          "end_hour": 20,
+          "program": "City commute"
+        },
+        {
+          "start_hour": 20,
+          "end_hour": 24,
+          "program": "After hours Ambient and downtempo"
+        }
+      ],
+      "host_dialogue": [
+        "You're tuned to Coastal Drift. Slow down, look around.",
+        "Instrumental textures for quiet waterfront drives.",
+        "Keep your eyes on the road. We will be back after this message."
+      ],
+      "ad_ids": [
+        "ad-13"
+      ],
+      "song_concepts": [
+        {
+          "id": "radio-13-track-01",
+          "title": "Low Tide Lantern",
+          "arrangement": "Ambient pads, soft percussion, 72 BPM",
+          "asset_id": null,
+          "status": "composition_brief_only"
+        },
+        {
+          "id": "radio-13-track-02",
+          "title": "Coastal Drift Sessions",
+          "arrangement": "Original Ambient and downtempo instrumental or program bed, contrasting tempo and arrangement; no borrowed melodies.",
+          "asset_id": null,
+          "status": "composition_brief_only"
+        }
+      ]
+    },
+    {
+      "id": "radio-14",
+      "name": "Union Voices",
+      "frequency_mhz": 104.1,
+      "band": "FM",
+      "genre": "Talk and community",
+      "slogan": "Every neighborhood matters",
+      "host_id": "radio-host-14",
+      "format": "Community interviews and public-service announcements.",
+      "schedule": [
+        {
+          "start_hour": 0,
+          "end_hour": 6,
+          "program": "Overnight replay"
+        },
+        {
+          "start_hour": 6,
+          "end_hour": 10,
+          "program": "Union Voices morning drive"
+        },
+        {
+          "start_hour": 10,
+          "end_hour": 16,
+          "program": "Daytime Talk and community"
+        },
+        {
+          "start_hour": 16,
+          "end_hour": 20,
+          "program": "City commute"
+        },
+        {
+          "start_hour": 20,
+          "end_hour": 24,
+          "program": "After hours Talk and community"
+        }
+      ],
+      "host_dialogue": [
+        "You're tuned to Union Voices. Every neighborhood matters.",
+        "Community interviews and public-service announcements.",
+        "Keep your eyes on the road. We will be back after this message."
+      ],
+      "ad_ids": [
+        "ad-14"
+      ],
+      "song_concepts": [
+        {
+          "id": "radio-14-track-01",
+          "title": "Common Ground",
+          "arrangement": "Acoustic instrumental talk bed, 88 BPM",
+          "asset_id": null,
+          "status": "composition_brief_only"
+        },
+        {
+          "id": "radio-14-track-02",
+          "title": "Union Voices Sessions",
+          "arrangement": "Original Talk and community instrumental or program bed, contrasting tempo and arrangement; no borrowed melodies.",
+          "asset_id": null,
+          "status": "composition_brief_only"
+        }
+      ]
+    },
+    {
+      "id": "radio-15",
+      "name": "Skyline Mix",
+      "frequency_mhz": 106.7,
+      "band": "FM",
+      "genre": "Latin pop and dance",
+      "slogan": "One city, many rhythms",
+      "host_id": "radio-host-15",
+      "format": "Original dance music and multilingual community features.",
+      "schedule": [
+        {
+          "start_hour": 0,
+          "end_hour": 6,
+          "program": "Overnight replay"
+        },
+        {
+          "start_hour": 6,
+          "end_hour": 10,
+          "program": "Skyline Mix morning drive"
+        },
+        {
+          "start_hour": 10,
+          "end_hour": 16,
+          "program": "Daytime Latin pop and dance"
+        },
+        {
+          "start_hour": 16,
+          "end_hour": 20,
+          "program": "City commute"
+        },
+        {
+          "start_hour": 20,
+          "end_hour": 24,
+          "program": "After hours Latin pop and dance"
+        }
+      ],
+      "host_dialogue": [
+        "You're tuned to Skyline Mix. One city, many rhythms.",
+        "Original dance music and multilingual community features.",
+        "Keep your eyes on the road. We will be back after this message."
+      ],
+      "ad_ids": [
+        "ad-15"
+      ],
+      "song_concepts": [
+        {
+          "id": "radio-15-track-01",
+          "title": "Across the Bay",
+          "arrangement": "Syncopated percussion, piano, 104 BPM",
+          "asset_id": null,
+          "status": "composition_brief_only"
+        },
+        {
+          "id": "radio-15-track-02",
+          "title": "Skyline Mix Sessions",
+          "arrangement": "Original Latin pop and dance instrumental or program bed, contrasting tempo and arrangement; no borrowed melodies.",
+          "asset_id": null,
+          "status": "composition_brief_only"
+        }
+      ]
+    }
+  ],
+  "new_radio_hosts": [
+    {
+      "id": "radio-host-01",
+      "name": "Rex Hollow",
+      "status": "new_radio_only_character",
+      "voice_direction": "Conversational Alternative rock presenter; clear diction, original performance."
+    },
+    {
+      "id": "radio-host-02",
+      "name": "Nia Ember",
+      "status": "new_radio_only_character",
+      "voice_direction": "Conversational Soul and R&B presenter; clear diction, original performance."
+    },
+    {
+      "id": "radio-host-03",
+      "name": "Gabe Flint",
+      "status": "new_radio_only_character",
+      "voice_direction": "Conversational Classic rock presenter; clear diction, original performance."
+    },
+    {
+      "id": "radio-host-05",
+      "name": "Jax Ledger",
+      "status": "new_radio_only_character",
+      "voice_direction": "Conversational Hip-hop presenter; clear diction, original performance."
+    },
+    {
+      "id": "radio-host-07",
+      "name": "June Rainer",
+      "status": "new_radio_only_character",
+      "voice_direction": "Conversational Country and Americana presenter; clear diction, original performance."
+    },
+    {
+      "id": "radio-host-08",
+      "name": "Milo Reed",
+      "status": "new_radio_only_character",
+      "voice_direction": "Conversational Jazz presenter; clear diction, original performance."
+    },
+    {
+      "id": "radio-host-09",
+      "name": "Toni Sparks",
+      "status": "new_radio_only_character",
+      "voice_direction": "Conversational Disco and funk presenter; clear diction, original performance."
+    },
+    {
+      "id": "radio-host-12",
+      "name": "Axel Shore",
+      "status": "new_radio_only_character",
+      "voice_direction": "Conversational Metal presenter; clear diction, original performance."
+    },
+    {
+      "id": "radio-host-13",
+      "name": "Ivy Coast",
+      "status": "new_radio_only_character",
+      "voice_direction": "Conversational Ambient and downtempo presenter; clear diction, original performance."
+    },
+    {
+      "id": "radio-host-14",
+      "name": "Maya Field",
+      "status": "new_radio_only_character",
+      "voice_direction": "Conversational Talk and community presenter; clear diction, original performance."
+    },
+    {
+      "id": "radio-host-15",
+      "name": "Rafa Solis",
+      "status": "new_radio_only_character",
+      "voice_direction": "Conversational Latin pop and dance presenter; clear diction, original performance."
+    }
+  ],
+  "advertisements": [
+    {
+      "id": "ad-01",
+      "brand_id": "motor-shelf",
+      "product_id": "motor-shelf-01",
+      "script": "This is Motor Shelf. Parts for the road ahead. Ask about Replacement battery at participating locations. See the in-game directory for details.",
+      "duration_target_seconds": 20,
+      "asset_id": null
+    },
+    {
+      "id": "ad-02",
+      "brand_id": "harbor-bean",
+      "product_id": "harbor-bean-01",
+      "script": "This is Harbor Bean. Find your daily harbor. Ask about Latte at participating locations. See the in-game directory for details.",
+      "duration_target_seconds": 20,
+      "asset_id": null
+    },
+    {
+      "id": "ad-03",
+      "brand_id": "quick-sump",
+      "product_id": "quick-sump-01",
+      "script": "This is Quick Sump. Back on the road sooner. Ask about Oil change at participating locations. See the in-game directory for details.",
+      "duration_target_seconds": 20,
+      "asset_id": null
+    },
+    {
+      "id": "ad-04",
+      "brand_id": "crownline-bank",
+      "product_id": "crownline-bank-01",
+      "script": "This is Crownline Bank. Build your next chapter. Ask about Account opening deposit at participating locations. See the in-game directory for details.",
+      "duration_target_seconds": 20,
+      "asset_id": null
+    },
+    {
+      "id": "ad-05",
+      "brand_id": "stridemark",
+      "product_id": "stridemark-01",
+      "script": "This is Stridemark. Move your own way. Ask about Running shoes at participating locations. See the in-game directory for details.",
+      "duration_target_seconds": 20,
+      "asset_id": null
+    },
+    {
+      "id": "ad-06",
+      "brand_id": "loopbeat",
+      "product_id": "loopbeat-01",
+      "script": "This is Loopbeat. Every moment has rhythm. Ask about Creator effects pack at participating locations. See the in-game directory for details.",
+      "duration_target_seconds": 20,
+      "asset_id": null
+    },
+    {
+      "id": "ad-07",
+      "brand_id": "suncrest-fuel",
+      "product_id": "suncrest-fuel-01",
+      "script": "This is Suncrest Fuel. Keep the road ahead bright. Ask about Fuel gallon at participating locations. See the in-game directory for details.",
+      "duration_target_seconds": 20,
+      "asset_id": null
+    },
+    {
+      "id": "ad-08",
+      "brand_id": "velvet-slice",
+      "product_id": "velvet-slice-01",
+      "script": "This is Velvet Slice. Save room for something sweet. Ask about Dessert slice at participating locations. See the in-game directory for details.",
+      "duration_target_seconds": 20,
+      "asset_id": null
+    },
+    {
+      "id": "ad-09",
+      "brand_id": "dawn-rings",
+      "product_id": "dawn-rings-01",
+      "script": "This is Dawn Rings. Start before the city. Ask about Coffee and doughnut at participating locations. See the in-game directory for details.",
+      "duration_target_seconds": 20,
+      "asset_id": null
+    },
+    {
+      "id": "ad-10",
+      "brand_id": "orchard-arc",
+      "product_id": "orchard-arc-01",
+      "script": "This is Orchard Arc. Designed around you. Ask about Arc One smartphone at participating locations. See the in-game directory for details.",
+      "duration_target_seconds": 20,
+      "asset_id": null
+    },
+    {
+      "id": "ad-11",
+      "brand_id": "ugn-connect",
+      "product_id": "ugn-connect-01",
+      "script": "This is UGN Connect. Your people your place. Ask about Premium month at participating locations. See the in-game directory for details.",
+      "duration_target_seconds": 20,
+      "asset_id": null
+    },
+    {
+      "id": "ad-12",
+      "brand_id": "build-dock",
+      "product_id": "build-dock-01",
+      "script": "This is Build Dock. Make the next project happen. Ask about Basic tool kit at participating locations. See the in-game directory for details.",
+      "duration_target_seconds": 20,
+      "asset_id": null
+    },
+    {
+      "id": "ad-13",
+      "brand_id": "crownstay",
+      "product_id": "crownstay-01",
+      "script": "This is Crownstay. Rest above the city. Ask about Hotel night at participating locations. See the in-game directory for details.",
+      "duration_target_seconds": 20,
+      "asset_id": null
+    },
+    {
+      "id": "ad-14",
+      "brand_id": "root-river",
+      "product_id": "root-river-01",
+      "script": "This is Root & River. Naturally city grown. Ask about Organic produce basket at participating locations. See the in-game directory for details.",
+      "duration_target_seconds": 20,
+      "asset_id": null
+    },
+    {
+      "id": "ad-15",
+      "brand_id": "mesa-moon",
+      "product_id": "mesa-moon-01",
+      "script": "This is Mesa Moon. Late nights need spice. Ask about Three taco combo at participating locations. See the in-game directory for details.",
+      "duration_target_seconds": 20,
+      "asset_id": null
+    }
+  ],
+  "news": [
+    {
+      "id": "news-01",
+      "requires_completed": [],
+      "script": "Good morning, Ironhaven. Local businesses are opening across Westport. Check transit notices before leaving."
+    },
+    {
+      "id": "news-02",
+      "requires_completed": [
+        "m020"
+      ],
+      "script": "Harbor workers and management are facing renewed questions about disputed contracts. Negotiations continue."
+    },
+    {
+      "id": "news-03",
+      "requires_completed": [
+        "m070"
+      ],
+      "script": "Public records are drawing renewed attention to redevelopment decisions. Haven Free Press is following the story."
+    },
+    {
+      "id": "news-04",
+      "requires_completed": [
+        "m080"
+      ],
+      "script": "Following the recent storm, crews are assessing damage across Ironhaven. Follow current city service notices."
+    }
+  ],
+  "traffic": [
+    {
+      "id": "traffic-01",
+      "condition": "road_graph_congestion_detected",
+      "script_template": "Slow traffic reported near {district}. Allow extra travel time."
+    },
+    {
+      "id": "traffic-02",
+      "condition": "road_graph_closure_detected",
+      "script_template": "A closure is reported near {district}. Check your navigation for an alternate route."
+    },
+    {
+      "id": "traffic-03",
+      "condition": "no_verified_traffic_data",
+      "script_template": "No confirmed traffic bulletin is available. Drive with care."
+    }
+  ],
+  "venues": [
+    {
+      "id": "venue-neon-lantern-club",
+      "property_id": "neon-lantern-club",
+      "district": "Neon Quarter",
+      "station_id": "radio-06",
+      "program": "Electronic club nights",
+      "coordinates": null
+    },
+    {
+      "id": "venue-redstone-night-hall",
+      "property_id": "redstone-night-hall",
+      "district": "Redstone",
+      "station_id": "radio-12",
+      "program": "Live heavy music",
+      "coordinates": null
+    }
+  ],
+  "audio_integration": {
+    "clock": "game local hour; half-open schedule intervals",
+    "playback": "HTMLAudioElement with Web Audio gain buses; user gesture required; one active station; fade on switch; release on exit; persist station and volume; pause with game; no remote stream dependency",
+    "selection": "seeded shuffle without immediate repeats; insert ad after 3 tracks; news only when prerequisites satisfied; traffic only from verified world adapter state",
+    "assets": "relative URLs under audio/; manifest with id, path, duration, SHA-256, author, source, license, attribution and redistribution rights; reject missing assets gracefully",
+    "licensing": "Commission original music or verify CC0/CC BY or explicit game synchronization, master recording and redistribution rights. No copyrighted GTA recordings, samples, unlicensed covers or streaming-service rips. Verify each recording and composition separately. No assets acquired in this phase.",
+    "formats": [
+      "ogg",
+      "mp3"
+    ],
+    "loudness_target_lufs": -16,
+    "peak_target_dbtp": -1,
+    "crossfade_seconds": 1.5,
+    "fallback": "silent station with unavailable indicator; never simulate playback success"
+  }
+}

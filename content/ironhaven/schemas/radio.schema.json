@@ -1,0 +1,360 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "advertisements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "asset_id": {
+            "type": "null"
+          },
+          "brand_id": {
+            "type": "string"
+          },
+          "duration_target_seconds": {
+            "type": "integer"
+          },
+          "id": {
+            "type": "string"
+          },
+          "product_id": {
+            "type": "string"
+          },
+          "script": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "asset_id",
+          "brand_id",
+          "duration_target_seconds",
+          "id",
+          "product_id",
+          "script"
+        ]
+      }
+    },
+    "audio_integration": {
+      "type": "object",
+      "properties": {
+        "assets": {
+          "type": "string"
+        },
+        "clock": {
+          "type": "string"
+        },
+        "crossfade_seconds": {
+          "type": "number"
+        },
+        "fallback": {
+          "type": "string"
+        },
+        "formats": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "licensing": {
+          "type": "string"
+        },
+        "loudness_target_lufs": {
+          "type": "integer"
+        },
+        "peak_target_dbtp": {
+          "type": "integer"
+        },
+        "playback": {
+          "type": "string"
+        },
+        "selection": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "assets",
+        "clock",
+        "crossfade_seconds",
+        "fallback",
+        "formats",
+        "licensing",
+        "loudness_target_lufs",
+        "peak_target_dbtp",
+        "playback",
+        "selection"
+      ]
+    },
+    "implementation_status": {
+      "type": "string"
+    },
+    "new_radio_hosts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "voice_direction": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "status",
+          "voice_direction"
+        ]
+      }
+    },
+    "news": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "requires_completed": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "script": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "requires_completed",
+          "script"
+        ]
+      }
+    },
+    "schema_version": {
+      "type": "string"
+    },
+    "source_sha256": {
+      "type": "object",
+      "properties": {
+        "ironhaven_brands.json": {
+          "type": "string"
+        },
+        "ironhaven_campaign.json": {
+          "type": "string"
+        },
+        "ironhaven_characters.json": {
+          "type": "string"
+        },
+        "ironhaven_economy.json": {
+          "type": "string"
+        },
+        "ironhaven_properties.json": {
+          "type": "string"
+        },
+        "ironhaven_vehicles.json": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ironhaven_brands.json",
+        "ironhaven_campaign.json",
+        "ironhaven_characters.json",
+        "ironhaven_economy.json",
+        "ironhaven_properties.json",
+        "ironhaven_vehicles.json"
+      ]
+    },
+    "stations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "ad_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "band": {
+            "type": "string"
+          },
+          "format": {
+            "type": "string"
+          },
+          "frequency_mhz": {
+            "type": "number"
+          },
+          "genre": {
+            "type": "string"
+          },
+          "host_dialogue": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "host_id": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "schedule": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "end_hour": {
+                  "type": "integer"
+                },
+                "program": {
+                  "type": "string"
+                },
+                "start_hour": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "end_hour",
+                "program",
+                "start_hour"
+              ]
+            }
+          },
+          "slogan": {
+            "type": "string"
+          },
+          "song_concepts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "arrangement": {
+                  "type": "string"
+                },
+                "asset_id": {
+                  "type": "null"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "arrangement",
+                "asset_id",
+                "id",
+                "status",
+                "title"
+              ]
+            }
+          }
+        },
+        "required": [
+          "ad_ids",
+          "band",
+          "format",
+          "frequency_mhz",
+          "genre",
+          "host_dialogue",
+          "host_id",
+          "id",
+          "name",
+          "schedule",
+          "slogan",
+          "song_concepts"
+        ]
+      }
+    },
+    "traffic": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "condition": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "script_template": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "condition",
+          "id",
+          "script_template"
+        ]
+      }
+    },
+    "universe": {
+      "type": "string"
+    },
+    "venues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "coordinates": {
+            "type": "null"
+          },
+          "district": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "program": {
+            "type": "string"
+          },
+          "property_id": {
+            "type": "string"
+          },
+          "station_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "coordinates",
+          "district",
+          "id",
+          "program",
+          "property_id",
+          "station_id"
+        ]
+      }
+    }
+  },
+  "required": [
+    "advertisements",
+    "audio_integration",
+    "implementation_status",
+    "new_radio_hosts",
+    "news",
+    "schema_version",
+    "source_sha256",
+    "stations",
+    "traffic",
+    "universe",
+    "venues"
+  ]
+}

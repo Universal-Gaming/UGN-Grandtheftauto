@@ -1,0 +1,7 @@
+job_id,name,shifts,real_work_minutes,gross_cents,tax_cents,living_cost_cents,net_savings_cents,months_to_cheapest_vehicle
+job-01,Food counter,20,240,320000,25600,99000,195400,3
+job-05,Parcel courier,20,300,600000,48000,99000,453000,2
+job-08,Taxi driver,20,300,720000,57600,99000,563400,1
+job-12,Freight driver,20,400,1300000,104000,99000,1097000,1
+job-13,Long haul driver,20,500,1900000,152000,99000,1649000,1
+job-25,Property assistant,20,400,1600000,128000,99000,1373000,1

@@ -1,5 +1,15 @@
 # UGN Original City development status
 
+## Ironhaven integration branch
+
+`integration/ironhaven-brickhaven` preserves the complete supplied Ironhaven
+package, validates its canonical databases and connects the first exterior
+mission/rental/shop/job loop to the current licensed renderer through selectively
+ported gameplay adapters. See [IRONHAVEN_INTEGRATION.md](IRONHAVEN_INTEGRATION.md)
+for branch SHAs, local commands, validation, actual scope and missing bindings.
+This is isolated integration work; main and the active dirty graphics/gameplay
+worktrees are preserved. No deployment or main merge has been performed.
+
 Updated 2026-12-03. This is a verified first playable vertical slice, **not completion of the master development brief or a claim of GTA IV graphical quality**.
 
 ## Repository and Windows synchronization

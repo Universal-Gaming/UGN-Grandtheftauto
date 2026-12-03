@@ -1,0 +1,1484 @@
+{
+  "schema_version": "1.0.0",
+  "universe": "UGN: Ironhaven",
+  "implementation_status": "design_only",
+  "source_sha256": {
+    "vehicles": "174aad176de989acf14edccda2b868b109c29dee5fd8384a170a2e006b9c4c42",
+    "brands": "39c4ace3bea3a54e366e11f0dc36095a185b66f1caa68e55eade08a45346034a",
+    "campaign": "3e6d3b703273e11262e0792abdad8eb3e0be533106c482d83bf510af8e3c3b03",
+    "characters": "51ff8f401cdd23fcecf9460d6ea74c10b4a8f0b7490e909405b774eb3897606e",
+    "properties": "101b4c8e1a8317283d37cbde4966b54b960aeef4ddb620a33680270b2cac229e"
+  },
+  "policy": {
+    "currency": "USD",
+    "money_unit": "integer_cents",
+    "starting_cash_cents": 50000,
+    "starting_bank_cents": 0,
+    "game_clock": {
+      "real_minutes_per_game_day": 90,
+      "days_per_month": 30,
+      "billing_clock": "active gameplay only",
+      "offline_accrual": false,
+      "shift_duration_note": "Job timers are independent of world clock; four credited work hours are a payroll abstraction."
+    },
+    "taxes": {
+      "job_withholding_bps": 800,
+      "business_profit_tax_bps": 1200,
+      "sales_tax_bps": 0,
+      "campaign_reward_tax_bps": 0
+    },
+    "banking": {
+      "deposit_fee_cents": 0,
+      "withdrawal_fee_cents": 0,
+      "interest_bps": 0,
+      "allow_overdraft": false,
+      "atomic_transfer": true
+    },
+    "expenses": {
+      "starter_rent_cents_month": 45000,
+      "daily_food_budget_cents": 1800,
+      "fuel_prices_cents_per_us_gallon": {
+        "suncrest-fuel": 359,
+        "greenmile": 349,
+        "axion-petroleum": 369,
+        "roadcrest-energy": 355,
+        "loopstop": 345
+      },
+      "maintenance_cents_per_km": {
+        "car": 12,
+        "motorcycle": 6,
+        "truck": 30
+      },
+      "repair_cost_rule": "ceil(vehicle_price_cents * damage_fraction * 0.08), capped at 8% of vehicle price",
+      "employer_vehicle_fuel_and_maintenance_paid_by_employer": true
+    },
+    "property_income": {
+      "source": "ironhaven_properties.json",
+      "use_existing_operating_costs": true,
+      "tax_on_positive_net_only": true,
+      "requires_vacancy_for_rental": true,
+      "requires_active_operation_for_business": true,
+      "no_double_counting_owner_occupied_rent": true,
+      "monthly_settlement_once": true
+    },
+    "business_management": {
+      "ledger_fields": [
+        "gross_sales_cents",
+        "operating_cost_cents",
+        "tax_cents",
+        "net_income_cents"
+      ],
+      "rules": [
+        "Use property catalog gross and operating estimates as baseline; scale both by active operating fraction from 0 to 1.",
+        "No passive income from inactive businesses.",
+        "No payout before monthly settlement.",
+        "Prevent duplicate settlement using property ID and month ID.",
+        "Require ownership, unlock and owner consent where specified."
+      ]
+    },
+    "transaction_rules": [
+      "Reject negative or noninteger amounts",
+      "Reject insufficient funds",
+      "Use unique transaction and reward IDs",
+      "Persist balance and transaction atomically",
+      "No real money purchases"
+    ]
+  },
+  "jobs": [
+    {
+      "id": "job-01",
+      "name": "Food counter",
+      "employer_id": "bun-borough",
+      "employer_type": "brand",
+      "employer_name": "Bun Borough",
+      "location_id": "bun-borough-capital-square",
+      "location_binding_required": false,
+      "unlock_mission_id": "m001",
+      "requirements": [
+        "complete prerequisite",
+        "accept shift",
+        "required capability available"
+      ],
+      "vehicle_reference_id": null,
+      "vehicle_provided": false,
+      "shift_real_minutes": 12,
+      "shift_game_hours": 4,
+      "base_reward_cents": 16000,
+      "objectives": [
+        {
+          "type": "serve_order",
+          "description": "Prepare and serve customer orders",
+          "target_binding": null
+        }
+      ],
+      "failure_conditions": [
+        "shift_abandoned",
+        "required_objective_failed",
+        "player_incapacitated"
+      ],
+      "progression": [
+        {
+          "completed_shifts": 0,
+          "pay_multiplier_bps": 10000
+        },
+        {
+          "completed_shifts": 10,
+          "pay_multiplier_bps": 11000
+        },
+        {
+          "completed_shifts": 30,
+          "pay_multiplier_bps": 12500
+        }
+      ],
+      "required_capabilities": [
+        "serve_order",
+        "job_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "job-02",
+      "name": "Barista",
+      "employer_id": "harbor-bean",
+      "employer_type": "brand",
+      "employer_name": "Harbor Bean",
+      "location_id": "harbor-bean-neon-quarter",
+      "location_binding_required": false,
+      "unlock_mission_id": "m001",
+      "requirements": [
+        "complete prerequisite",
+        "accept shift",
+        "required capability available"
+      ],
+      "vehicle_reference_id": null,
+      "vehicle_provided": false,
+      "shift_real_minutes": 12,
+      "shift_game_hours": 4,
+      "base_reward_cents": 17000,
+      "objectives": [
+        {
+          "type": "prepare_drink",
+          "description": "Prepare drinks and fulfill tickets",
+          "target_binding": null
+        }
+      ],
+      "failure_conditions": [
+        "shift_abandoned",
+        "required_objective_failed",
+        "player_incapacitated"
+      ],
+      "progression": [
+        {
+          "completed_shifts": 0,
+          "pay_multiplier_bps": 10000
+        },
+        {
+          "completed_shifts": 10,
+          "pay_multiplier_bps": 11000
+        },
+        {
+          "completed_shifts": 30,
+          "pay_multiplier_bps": 12500
+        }
+      ],
+      "required_capabilities": [
+        "prepare_drink",
+        "job_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "job-03",
+      "name": "Retail clerk",
+      "employer_id": "widebasket",
+      "employer_type": "brand",
+      "employer_name": "Widebasket",
+      "location_id": "widebasket-exchange-district",
+      "location_binding_required": false,
+      "unlock_mission_id": "m001",
+      "requirements": [
+        "complete prerequisite",
+        "accept shift",
+        "required capability available"
+      ],
+      "vehicle_reference_id": null,
+      "vehicle_provided": false,
+      "shift_real_minutes": 15,
+      "shift_game_hours": 4,
+      "base_reward_cents": 21000,
+      "objectives": [
+        {
+          "type": "stock_shelf",
+          "description": "Restock shelves and check out customers",
+          "target_binding": null
+        }
+      ],
+      "failure_conditions": [
+        "shift_abandoned",
+        "required_objective_failed",
+        "player_incapacitated"
+      ],
+      "progression": [
+        {
+          "completed_shifts": 0,
+          "pay_multiplier_bps": 10000
+        },
+        {
+          "completed_shifts": 10,
+          "pay_multiplier_bps": 11000
+        },
+        {
+          "completed_shifts": 30,
+          "pay_multiplier_bps": 12500
+        }
+      ],
+      "required_capabilities": [
+        "stock_shelf",
+        "job_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "job-04",
+      "name": "Fuel attendant",
+      "employer_id": "suncrest-fuel",
+      "employer_type": "brand",
+      "employer_name": "Suncrest Fuel",
+      "location_id": "suncrest-fuel-exchange-district",
+      "location_binding_required": false,
+      "unlock_mission_id": "m001",
+      "requirements": [
+        "complete prerequisite",
+        "accept shift",
+        "required capability available"
+      ],
+      "vehicle_reference_id": null,
+      "vehicle_provided": false,
+      "shift_real_minutes": 12,
+      "shift_game_hours": 4,
+      "base_reward_cents": 18000,
+      "objectives": [
+        {
+          "type": "fuel_service",
+          "description": "Serve fuel customers and restock supplies",
+          "target_binding": null
+        }
+      ],
+      "failure_conditions": [
+        "shift_abandoned",
+        "required_objective_failed",
+        "player_incapacitated"
+      ],
+      "progression": [
+        {
+          "completed_shifts": 0,
+          "pay_multiplier_bps": 10000
+        },
+        {
+          "completed_shifts": 10,
+          "pay_multiplier_bps": 11000
+        },
+        {
+          "completed_shifts": 30,
+          "pay_multiplier_bps": 12500
+        }
+      ],
+      "required_capabilities": [
+        "fuel_service",
+        "job_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "job-05",
+      "name": "Parcel courier",
+      "employer_id": "parcel-planet",
+      "employer_type": "brand",
+      "employer_name": "Parcel Planet",
+      "location_id": "parcel-planet-ashwood",
+      "location_binding_required": false,
+      "unlock_mission_id": "m003",
+      "requirements": [
+        "complete prerequisite",
+        "accept shift",
+        "required capability available",
+        "fictional driving permit"
+      ],
+      "vehicle_reference_id": "hoshin-tempo",
+      "vehicle_provided": true,
+      "shift_real_minutes": 15,
+      "shift_game_hours": 4,
+      "base_reward_cents": 30000,
+      "objectives": [
+        {
+          "type": "deliver_parcel",
+          "description": "Collect parcels and deliver to addresses",
+          "target_binding": null
+        }
+      ],
+      "failure_conditions": [
+        "shift_abandoned",
+        "required_objective_failed",
+        "player_incapacitated"
+      ],
+      "progression": [
+        {
+          "completed_shifts": 0,
+          "pay_multiplier_bps": 10000
+        },
+        {
+          "completed_shifts": 10,
+          "pay_multiplier_bps": 11000
+        },
+        {
+          "completed_shifts": 30,
+          "pay_multiplier_bps": 12500
+        }
+      ],
+      "required_capabilities": [
+        "deliver_parcel",
+        "job_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "job-06",
+      "name": "Food courier",
+      "employer_id": "meal-relay",
+      "employer_type": "brand",
+      "employer_name": "Meal Relay",
+      "location_id": "meal-relay-capital-square",
+      "location_binding_required": false,
+      "unlock_mission_id": "m003",
+      "requirements": [
+        "complete prerequisite",
+        "accept shift",
+        "required capability available",
+        "fictional driving permit"
+      ],
+      "vehicle_reference_id": "kazetori-rift-3",
+      "vehicle_provided": true,
+      "shift_real_minutes": 12,
+      "shift_game_hours": 4,
+      "base_reward_cents": 25000,
+      "objectives": [
+        {
+          "type": "deliver_food",
+          "description": "Collect meals and deliver before deadline",
+          "target_binding": null
+        }
+      ],
+      "failure_conditions": [
+        "shift_abandoned",
+        "required_objective_failed",
+        "player_incapacitated"
+      ],
+      "progression": [
+        {
+          "completed_shifts": 0,
+          "pay_multiplier_bps": 10000
+        },
+        {
+          "completed_shifts": 10,
+          "pay_multiplier_bps": 11000
+        },
+        {
+          "completed_shifts": 30,
+          "pay_multiplier_bps": 12500
+        }
+      ],
+      "required_capabilities": [
+        "deliver_food",
+        "job_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "job-07",
+      "name": "Ride driver",
+      "employer_id": "ride-current",
+      "employer_type": "brand",
+      "employer_name": "Ride Current",
+      "location_id": "ride-current-brickhaven",
+      "location_binding_required": false,
+      "unlock_mission_id": "m004",
+      "requirements": [
+        "complete prerequisite",
+        "accept shift",
+        "required capability available",
+        "fictional driving permit"
+      ],
+      "vehicle_reference_id": "kanzori-civara",
+      "vehicle_provided": true,
+      "shift_real_minutes": 15,
+      "shift_game_hours": 4,
+      "base_reward_cents": 34000,
+      "objectives": [
+        {
+          "type": "transport_passenger",
+          "description": "Pick up passengers and reach destinations",
+          "target_binding": null
+        }
+      ],
+      "failure_conditions": [
+        "shift_abandoned",
+        "required_objective_failed",
+        "player_incapacitated"
+      ],
+      "progression": [
+        {
+          "completed_shifts": 0,
+          "pay_multiplier_bps": 10000
+        },
+        {
+          "completed_shifts": 10,
+          "pay_multiplier_bps": 11000
+        },
+        {
+          "completed_shifts": 30,
+          "pay_multiplier_bps": 12500
+        }
+      ],
+      "required_capabilities": [
+        "transport_passenger",
+        "job_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "job-08",
+      "name": "Taxi driver",
+      "employer_id": "golden-mile",
+      "employer_type": "organization",
+      "employer_name": "Golden Mile Taxi",
+      "location_id": null,
+      "location_binding_required": true,
+      "unlock_mission_id": "m004",
+      "requirements": [
+        "complete prerequisite",
+        "accept shift",
+        "required capability available",
+        "fictional driving permit"
+      ],
+      "vehicle_reference_id": "kanzori-civara",
+      "vehicle_provided": true,
+      "shift_real_minutes": 15,
+      "shift_game_hours": 4,
+      "base_reward_cents": 36000,
+      "objectives": [
+        {
+          "type": "taxi_fare",
+          "description": "Complete passenger fares safely",
+          "target_binding": null
+        }
+      ],
+      "failure_conditions": [
+        "shift_abandoned",
+        "required_objective_failed",
+        "player_incapacitated"
+      ],
+      "progression": [
+        {
+          "completed_shifts": 0,
+          "pay_multiplier_bps": 10000
+        },
+        {
+          "completed_shifts": 10,
+          "pay_multiplier_bps": 11000
+        },
+        {
+          "completed_shifts": 30,
+          "pay_multiplier_bps": 12500
+        }
+      ],
+      "required_capabilities": [
+        "taxi_fare",
+        "job_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "job-09",
+      "name": "Bus driver",
+      "employer_id": "hmt",
+      "employer_type": "organization",
+      "employer_name": "Haven Metropolitan Transit",
+      "location_id": null,
+      "location_binding_required": true,
+      "unlock_mission_id": "m010",
+      "requirements": [
+        "complete prerequisite",
+        "accept shift",
+        "required capability available",
+        "fictional driving permit"
+      ],
+      "vehicle_reference_id": "haulmark-industrial-municipal-40",
+      "vehicle_provided": true,
+      "shift_real_minutes": 20,
+      "shift_game_hours": 4,
+      "base_reward_cents": 48000,
+      "objectives": [
+        {
+          "type": "bus_route",
+          "description": "Follow stops and keep schedule",
+          "target_binding": null
+        }
+      ],
+      "failure_conditions": [
+        "shift_abandoned",
+        "required_objective_failed",
+        "player_incapacitated"
+      ],
+      "progression": [
+        {
+          "completed_shifts": 0,
+          "pay_multiplier_bps": 10000
+        },
+        {
+          "completed_shifts": 10,
+          "pay_multiplier_bps": 11000
+        },
+        {
+          "completed_shifts": 30,
+          "pay_multiplier_bps": 12500
+        }
+      ],
+      "required_capabilities": [
+        "bus_route",
+        "job_state",
+        "world_target_binding",
+        "specialized_vehicle_asset"
+      ],
+      "implementation_status": "design_only",
+      "vehicle_reference_role": "chassis_reference_only"
+    },
+    {
+      "id": "job-10",
+      "name": "Airport shuttle",
+      "employer_id": "fleet-harbor",
+      "employer_type": "brand",
+      "employer_name": "Fleet Harbor",
+      "location_id": "fleet-harbor-brickhaven",
+      "location_binding_required": false,
+      "unlock_mission_id": "m010",
+      "requirements": [
+        "complete prerequisite",
+        "accept shift",
+        "required capability available",
+        "fictional driving permit"
+      ],
+      "vehicle_reference_id": "kanzori-civara",
+      "vehicle_provided": true,
+      "shift_real_minutes": 15,
+      "shift_game_hours": 4,
+      "base_reward_cents": 38000,
+      "objectives": [
+        {
+          "type": "shuttle_route",
+          "description": "Transport passengers to assigned terminals",
+          "target_binding": null
+        }
+      ],
+      "failure_conditions": [
+        "shift_abandoned",
+        "required_objective_failed",
+        "player_incapacitated"
+      ],
+      "progression": [
+        {
+          "completed_shifts": 0,
+          "pay_multiplier_bps": 10000
+        },
+        {
+          "completed_shifts": 10,
+          "pay_multiplier_bps": 11000
+        },
+        {
+          "completed_shifts": 30,
+          "pay_multiplier_bps": 12500
+        }
+      ],
+      "required_capabilities": [
+        "shuttle_route",
+        "job_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "job-11",
+      "name": "Warehouse picker",
+      "employer_id": "brownstone-freight",
+      "employer_type": "brand",
+      "employer_name": "Brownstone Freight",
+      "location_id": "brownstone-freight-belmont",
+      "location_binding_required": false,
+      "unlock_mission_id": "m010",
+      "requirements": [
+        "complete prerequisite",
+        "accept shift",
+        "required capability available"
+      ],
+      "vehicle_reference_id": null,
+      "vehicle_provided": false,
+      "shift_real_minutes": 15,
+      "shift_game_hours": 4,
+      "base_reward_cents": 26000,
+      "objectives": [
+        {
+          "type": "pick_order",
+          "description": "Collect and scan assigned stock",
+          "target_binding": null
+        }
+      ],
+      "failure_conditions": [
+        "shift_abandoned",
+        "required_objective_failed",
+        "player_incapacitated"
+      ],
+      "progression": [
+        {
+          "completed_shifts": 0,
+          "pay_multiplier_bps": 10000
+        },
+        {
+          "completed_shifts": 10,
+          "pay_multiplier_bps": 11000
+        },
+        {
+          "completed_shifts": 30,
+          "pay_multiplier_bps": 12500
+        }
+      ],
+      "required_capabilities": [
+        "pick_order",
+        "job_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "job-12",
+      "name": "Freight driver",
+      "employer_id": "swift-parcel",
+      "employer_type": "brand",
+      "employer_name": "Swift Parcel",
+      "location_id": "swift-parcel-summit-hills",
+      "location_binding_required": false,
+      "unlock_mission_id": "m020",
+      "requirements": [
+        "complete prerequisite",
+        "accept shift",
+        "required capability available",
+        "fictional driving permit"
+      ],
+      "vehicle_reference_id": "haulmark-industrial-citybox",
+      "vehicle_provided": true,
+      "shift_real_minutes": 20,
+      "shift_game_hours": 4,
+      "base_reward_cents": 65000,
+      "objectives": [
+        {
+          "type": "freight_delivery",
+          "description": "Deliver cargo to distribution centers",
+          "target_binding": null
+        }
+      ],
+      "failure_conditions": [
+        "shift_abandoned",
+        "required_objective_failed",
+        "player_incapacitated"
+      ],
+      "progression": [
+        {
+          "completed_shifts": 0,
+          "pay_multiplier_bps": 10000
+        },
+        {
+          "completed_shifts": 10,
+          "pay_multiplier_bps": 11000
+        },
+        {
+          "completed_shifts": 30,
+          "pay_multiplier_bps": 12500
+        }
+      ],
+      "required_capabilities": [
+        "freight_delivery",
+        "job_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "job-13",
+      "name": "Long haul driver",
+      "employer_id": "rapid-meridian",
+      "employer_type": "brand",
+      "employer_name": "Rapid Meridian",
+      "location_id": "rapid-meridian-southpoint",
+      "location_binding_required": false,
+      "unlock_mission_id": "m030",
+      "requirements": [
+        "complete prerequisite",
+        "accept shift",
+        "required capability available",
+        "fictional driving permit"
+      ],
+      "vehicle_reference_id": "haulmark-industrial-roadmaster",
+      "vehicle_provided": true,
+      "shift_real_minutes": 25,
+      "shift_game_hours": 4,
+      "base_reward_cents": 95000,
+      "objectives": [
+        {
+          "type": "truck_route",
+          "description": "Complete interborough freight routes",
+          "target_binding": null
+        }
+      ],
+      "failure_conditions": [
+        "shift_abandoned",
+        "required_objective_failed",
+        "player_incapacitated"
+      ],
+      "progression": [
+        {
+          "completed_shifts": 0,
+          "pay_multiplier_bps": 10000
+        },
+        {
+          "completed_shifts": 10,
+          "pay_multiplier_bps": 11000
+        },
+        {
+          "completed_shifts": 30,
+          "pay_multiplier_bps": 12500
+        }
+      ],
+      "required_capabilities": [
+        "truck_route",
+        "job_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "job-14",
+      "name": "Dock worker",
+      "employer_id": "harbor-authority",
+      "employer_type": "organization",
+      "employer_name": "Ironhaven Harbor Authority",
+      "location_id": null,
+      "location_binding_required": true,
+      "unlock_mission_id": "m020",
+      "requirements": [
+        "complete prerequisite",
+        "accept shift",
+        "required capability available"
+      ],
+      "vehicle_reference_id": null,
+      "vehicle_provided": false,
+      "shift_real_minutes": 20,
+      "shift_game_hours": 4,
+      "base_reward_cents": 52000,
+      "objectives": [
+        {
+          "type": "dock_cargo",
+          "description": "Move assigned cargo to loading zones",
+          "target_binding": null
+        }
+      ],
+      "failure_conditions": [
+        "shift_abandoned",
+        "required_objective_failed",
+        "player_incapacitated"
+      ],
+      "progression": [
+        {
+          "completed_shifts": 0,
+          "pay_multiplier_bps": 10000
+        },
+        {
+          "completed_shifts": 10,
+          "pay_multiplier_bps": 11000
+        },
+        {
+          "completed_shifts": 30,
+          "pay_multiplier_bps": 12500
+        }
+      ],
+      "required_capabilities": [
+        "dock_cargo",
+        "job_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "job-15",
+      "name": "Mechanic",
+      "employer_id": "pike-garage",
+      "employer_type": "organization",
+      "employer_name": "Pike Garage",
+      "location_id": null,
+      "location_binding_required": true,
+      "unlock_mission_id": "m010",
+      "requirements": [
+        "complete prerequisite",
+        "accept shift",
+        "required capability available"
+      ],
+      "vehicle_reference_id": null,
+      "vehicle_provided": false,
+      "shift_real_minutes": 15,
+      "shift_game_hours": 4,
+      "base_reward_cents": 45000,
+      "objectives": [
+        {
+          "type": "repair_vehicle",
+          "description": "Diagnose and repair customer vehicles",
+          "target_binding": null
+        }
+      ],
+      "failure_conditions": [
+        "shift_abandoned",
+        "required_objective_failed",
+        "player_incapacitated"
+      ],
+      "progression": [
+        {
+          "completed_shifts": 0,
+          "pay_multiplier_bps": 10000
+        },
+        {
+          "completed_shifts": 10,
+          "pay_multiplier_bps": 11000
+        },
+        {
+          "completed_shifts": 30,
+          "pay_multiplier_bps": 12500
+        }
+      ],
+      "required_capabilities": [
+        "repair_vehicle",
+        "job_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "job-16",
+      "name": "Tow operator",
+      "employer_id": "motor-shelf",
+      "employer_type": "brand",
+      "employer_name": "Motor Shelf",
+      "location_id": "motor-shelf-eastgate",
+      "location_binding_required": false,
+      "unlock_mission_id": "m020",
+      "requirements": [
+        "complete prerequisite",
+        "accept shift",
+        "required capability available",
+        "fictional driving permit"
+      ],
+      "vehicle_reference_id": "rammont-forge-hd",
+      "vehicle_provided": true,
+      "shift_real_minutes": 20,
+      "shift_game_hours": 4,
+      "base_reward_cents": 60000,
+      "objectives": [
+        {
+          "type": "tow_vehicle",
+          "description": "Recover disabled vehicles to service bay",
+          "target_binding": null
+        }
+      ],
+      "failure_conditions": [
+        "shift_abandoned",
+        "required_objective_failed",
+        "player_incapacitated"
+      ],
+      "progression": [
+        {
+          "completed_shifts": 0,
+          "pay_multiplier_bps": 10000
+        },
+        {
+          "completed_shifts": 10,
+          "pay_multiplier_bps": 11000
+        },
+        {
+          "completed_shifts": 30,
+          "pay_multiplier_bps": 12500
+        }
+      ],
+      "required_capabilities": [
+        "tow_vehicle",
+        "job_state",
+        "world_target_binding",
+        "specialized_vehicle_asset"
+      ],
+      "implementation_status": "design_only",
+      "vehicle_reference_role": "chassis_reference_only"
+    },
+    {
+      "id": "job-17",
+      "name": "Detailer",
+      "employer_id": "quick-sump",
+      "employer_type": "brand",
+      "employer_name": "Quick Sump",
+      "location_id": "quick-sump-freight-harbor",
+      "location_binding_required": false,
+      "unlock_mission_id": "m010",
+      "requirements": [
+        "complete prerequisite",
+        "accept shift",
+        "required capability available"
+      ],
+      "vehicle_reference_id": null,
+      "vehicle_provided": false,
+      "shift_real_minutes": 12,
+      "shift_game_hours": 4,
+      "base_reward_cents": 22000,
+      "objectives": [
+        {
+          "type": "detail_vehicle",
+          "description": "Clean and inspect customer vehicles",
+          "target_binding": null
+        }
+      ],
+      "failure_conditions": [
+        "shift_abandoned",
+        "required_objective_failed",
+        "player_incapacitated"
+      ],
+      "progression": [
+        {
+          "completed_shifts": 0,
+          "pay_multiplier_bps": 10000
+        },
+        {
+          "completed_shifts": 10,
+          "pay_multiplier_bps": 11000
+        },
+        {
+          "completed_shifts": 30,
+          "pay_multiplier_bps": 12500
+        }
+      ],
+      "required_capabilities": [
+        "detail_vehicle",
+        "job_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "job-18",
+      "name": "Construction worker",
+      "employer_id": "build-dock",
+      "employer_type": "brand",
+      "employer_name": "Build Dock",
+      "location_id": "build-dock-union-terrace",
+      "location_binding_required": false,
+      "unlock_mission_id": "m020",
+      "requirements": [
+        "complete prerequisite",
+        "accept shift",
+        "required capability available"
+      ],
+      "vehicle_reference_id": null,
+      "vehicle_provided": false,
+      "shift_real_minutes": 20,
+      "shift_game_hours": 4,
+      "base_reward_cents": 50000,
+      "objectives": [
+        {
+          "type": "construction_task",
+          "description": "Complete assigned site material tasks",
+          "target_binding": null
+        }
+      ],
+      "failure_conditions": [
+        "shift_abandoned",
+        "required_objective_failed",
+        "player_incapacitated"
+      ],
+      "progression": [
+        {
+          "completed_shifts": 0,
+          "pay_multiplier_bps": 10000
+        },
+        {
+          "completed_shifts": 10,
+          "pay_multiplier_bps": 11000
+        },
+        {
+          "completed_shifts": 30,
+          "pay_multiplier_bps": 12500
+        }
+      ],
+      "required_capabilities": [
+        "construction_task",
+        "job_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "job-19",
+      "name": "Electronics technician",
+      "employer_id": "circuit-depot",
+      "employer_type": "brand",
+      "employer_name": "Circuit Depot",
+      "location_id": "circuit-depot-freight-harbor",
+      "location_binding_required": false,
+      "unlock_mission_id": "m020",
+      "requirements": [
+        "complete prerequisite",
+        "accept shift",
+        "required capability available"
+      ],
+      "vehicle_reference_id": null,
+      "vehicle_provided": false,
+      "shift_real_minutes": 15,
+      "shift_game_hours": 4,
+      "base_reward_cents": 39000,
+      "objectives": [
+        {
+          "type": "repair_device",
+          "description": "Diagnose and repair customer electronics",
+          "target_binding": null
+        }
+      ],
+      "failure_conditions": [
+        "shift_abandoned",
+        "required_objective_failed",
+        "player_incapacitated"
+      ],
+      "progression": [
+        {
+          "completed_shifts": 0,
+          "pay_multiplier_bps": 10000
+        },
+        {
+          "completed_shifts": 10,
+          "pay_multiplier_bps": 11000
+        },
+        {
+          "completed_shifts": 30,
+          "pay_multiplier_bps": 12500
+        }
+      ],
+      "required_capabilities": [
+        "repair_device",
+        "job_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "job-20",
+      "name": "Bank clerk",
+      "employer_id": "crownline-bank",
+      "employer_type": "brand",
+      "employer_name": "Crownline Bank",
+      "location_id": "crownline-bank-harbor-point",
+      "location_binding_required": false,
+      "unlock_mission_id": "m030",
+      "requirements": [
+        "complete prerequisite",
+        "accept shift",
+        "required capability available"
+      ],
+      "vehicle_reference_id": null,
+      "vehicle_provided": false,
+      "shift_real_minutes": 15,
+      "shift_game_hours": 4,
+      "base_reward_cents": 35000,
+      "objectives": [
+        {
+          "type": "bank_service",
+          "description": "Process fictional customer transactions",
+          "target_binding": null
+        }
+      ],
+      "failure_conditions": [
+        "shift_abandoned",
+        "required_objective_failed",
+        "player_incapacitated"
+      ],
+      "progression": [
+        {
+          "completed_shifts": 0,
+          "pay_multiplier_bps": 10000
+        },
+        {
+          "completed_shifts": 10,
+          "pay_multiplier_bps": 11000
+        },
+        {
+          "completed_shifts": 30,
+          "pay_multiplier_bps": 12500
+        }
+      ],
+      "required_capabilities": [
+        "bank_service",
+        "job_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "job-21",
+      "name": "Hotel attendant",
+      "employer_id": "crownstay",
+      "employer_type": "brand",
+      "employer_name": "Crownstay",
+      "location_id": "crownstay-belmont",
+      "location_binding_required": false,
+      "unlock_mission_id": "m020",
+      "requirements": [
+        "complete prerequisite",
+        "accept shift",
+        "required capability available"
+      ],
+      "vehicle_reference_id": null,
+      "vehicle_provided": false,
+      "shift_real_minutes": 15,
+      "shift_game_hours": 4,
+      "base_reward_cents": 30000,
+      "objectives": [
+        {
+          "type": "hotel_service",
+          "description": "Prepare rooms and assist guests",
+          "target_binding": null
+        }
+      ],
+      "failure_conditions": [
+        "shift_abandoned",
+        "required_objective_failed",
+        "player_incapacitated"
+      ],
+      "progression": [
+        {
+          "completed_shifts": 0,
+          "pay_multiplier_bps": 10000
+        },
+        {
+          "completed_shifts": 10,
+          "pay_multiplier_bps": 11000
+        },
+        {
+          "completed_shifts": 30,
+          "pay_multiplier_bps": 12500
+        }
+      ],
+      "required_capabilities": [
+        "hotel_service",
+        "job_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "job-22",
+      "name": "Photographer",
+      "employer_id": "free-press",
+      "employer_type": "organization",
+      "employer_name": "Haven Free Press",
+      "location_id": null,
+      "location_binding_required": true,
+      "unlock_mission_id": "m030",
+      "requirements": [
+        "complete prerequisite",
+        "accept shift",
+        "required capability available"
+      ],
+      "vehicle_reference_id": null,
+      "vehicle_provided": false,
+      "shift_real_minutes": 15,
+      "shift_game_hours": 4,
+      "base_reward_cents": 42000,
+      "objectives": [
+        {
+          "type": "photo_assignment",
+          "description": "Capture requested landmark photographs",
+          "target_binding": null
+        }
+      ],
+      "failure_conditions": [
+        "shift_abandoned",
+        "required_objective_failed",
+        "player_incapacitated"
+      ],
+      "progression": [
+        {
+          "completed_shifts": 0,
+          "pay_multiplier_bps": 10000
+        },
+        {
+          "completed_shifts": 10,
+          "pay_multiplier_bps": 11000
+        },
+        {
+          "completed_shifts": 30,
+          "pay_multiplier_bps": 12500
+        }
+      ],
+      "required_capabilities": [
+        "photo_assignment",
+        "job_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "job-23",
+      "name": "Radio assistant",
+      "employer_id": "haven-air",
+      "employer_type": "organization",
+      "employer_name": "Haven Air Radio",
+      "location_id": null,
+      "location_binding_required": true,
+      "unlock_mission_id": "m030",
+      "requirements": [
+        "complete prerequisite",
+        "accept shift",
+        "required capability available"
+      ],
+      "vehicle_reference_id": null,
+      "vehicle_provided": false,
+      "shift_real_minutes": 15,
+      "shift_game_hours": 4,
+      "base_reward_cents": 36000,
+      "objectives": [
+        {
+          "type": "radio_production",
+          "description": "Queue licensed tracks and studio segments",
+          "target_binding": null
+        }
+      ],
+      "failure_conditions": [
+        "shift_abandoned",
+        "required_objective_failed",
+        "player_incapacitated"
+      ],
+      "progression": [
+        {
+          "completed_shifts": 0,
+          "pay_multiplier_bps": 10000
+        },
+        {
+          "completed_shifts": 10,
+          "pay_multiplier_bps": 11000
+        },
+        {
+          "completed_shifts": 30,
+          "pay_multiplier_bps": 12500
+        }
+      ],
+      "required_capabilities": [
+        "radio_production",
+        "job_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "job-24",
+      "name": "Paramedic",
+      "employer_id": "havencare",
+      "employer_type": "organization",
+      "employer_name": "HavenCare Medical",
+      "location_id": null,
+      "location_binding_required": true,
+      "unlock_mission_id": "m040",
+      "requirements": [
+        "complete prerequisite",
+        "accept shift",
+        "required capability available",
+        "fictional driving permit"
+      ],
+      "vehicle_reference_id": "haulmark-industrial-municipal-40",
+      "vehicle_provided": true,
+      "shift_real_minutes": 20,
+      "shift_game_hours": 4,
+      "base_reward_cents": 70000,
+      "objectives": [
+        {
+          "type": "medical_transport",
+          "description": "Transport simulated patients safely",
+          "target_binding": null
+        }
+      ],
+      "failure_conditions": [
+        "shift_abandoned",
+        "required_objective_failed",
+        "player_incapacitated"
+      ],
+      "progression": [
+        {
+          "completed_shifts": 0,
+          "pay_multiplier_bps": 10000
+        },
+        {
+          "completed_shifts": 10,
+          "pay_multiplier_bps": 11000
+        },
+        {
+          "completed_shifts": 30,
+          "pay_multiplier_bps": 12500
+        }
+      ],
+      "required_capabilities": [
+        "medical_transport",
+        "job_state",
+        "world_target_binding",
+        "specialized_vehicle_asset"
+      ],
+      "implementation_status": "design_only",
+      "vehicle_reference_role": "chassis_reference_only"
+    },
+    {
+      "id": "job-25",
+      "name": "Property assistant",
+      "employer_id": "meridian-consortium",
+      "employer_type": "organization",
+      "employer_name": "Meridian Development Consortium",
+      "location_id": null,
+      "location_binding_required": true,
+      "unlock_mission_id": "m060",
+      "requirements": [
+        "complete prerequisite",
+        "accept shift",
+        "required capability available"
+      ],
+      "vehicle_reference_id": null,
+      "vehicle_provided": false,
+      "shift_real_minutes": 20,
+      "shift_game_hours": 4,
+      "base_reward_cents": 80000,
+      "objectives": [
+        {
+          "type": "property_inspection",
+          "description": "Inspect assigned properties and file reports",
+          "target_binding": null
+        }
+      ],
+      "failure_conditions": [
+        "shift_abandoned",
+        "required_objective_failed",
+        "player_incapacitated"
+      ],
+      "progression": [
+        {
+          "completed_shifts": 0,
+          "pay_multiplier_bps": 10000
+        },
+        {
+          "completed_shifts": 10,
+          "pay_multiplier_bps": 11000
+        },
+        {
+          "completed_shifts": 30,
+          "pay_multiplier_bps": 12500
+        }
+      ],
+      "required_capabilities": [
+        "property_inspection",
+        "job_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    }
+  ],
+  "simulation": {
+    "assumptions": "20 successful base-rate shifts per 30 game days; employer covers work vehicle costs; starter rent and food only; excludes personal travel, campaign rewards and promotions; no starting cash applied to purchase target",
+    "scenarios": [
+      {
+        "job_id": "job-01",
+        "name": "Food counter",
+        "shifts": 20,
+        "real_work_minutes": 240,
+        "gross_cents": 320000,
+        "tax_cents": 25600,
+        "living_cost_cents": 99000,
+        "net_savings_cents": 195400,
+        "months_to_cheapest_vehicle": 3
+      },
+      {
+        "job_id": "job-05",
+        "name": "Parcel courier",
+        "shifts": 20,
+        "real_work_minutes": 300,
+        "gross_cents": 600000,
+        "tax_cents": 48000,
+        "living_cost_cents": 99000,
+        "net_savings_cents": 453000,
+        "months_to_cheapest_vehicle": 2
+      },
+      {
+        "job_id": "job-08",
+        "name": "Taxi driver",
+        "shifts": 20,
+        "real_work_minutes": 300,
+        "gross_cents": 720000,
+        "tax_cents": 57600,
+        "living_cost_cents": 99000,
+        "net_savings_cents": 563400,
+        "months_to_cheapest_vehicle": 1
+      },
+      {
+        "job_id": "job-12",
+        "name": "Freight driver",
+        "shifts": 20,
+        "real_work_minutes": 400,
+        "gross_cents": 1300000,
+        "tax_cents": 104000,
+        "living_cost_cents": 99000,
+        "net_savings_cents": 1097000,
+        "months_to_cheapest_vehicle": 1
+      },
+      {
+        "job_id": "job-13",
+        "name": "Long haul driver",
+        "shifts": 20,
+        "real_work_minutes": 500,
+        "gross_cents": 1900000,
+        "tax_cents": 152000,
+        "living_cost_cents": 99000,
+        "net_savings_cents": 1649000,
+        "months_to_cheapest_vehicle": 1
+      },
+      {
+        "job_id": "job-25",
+        "name": "Property assistant",
+        "shifts": 20,
+        "real_work_minutes": 400,
+        "gross_cents": 1600000,
+        "tax_cents": 128000,
+        "living_cost_cents": 99000,
+        "net_savings_cents": 1373000,
+        "months_to_cheapest_vehicle": 1
+      }
+    ],
+    "campaign_reward_cents": 7125000,
+    "catalog_counts": {
+      "vehicles": 150,
+      "brands": 100,
+      "missions": 100,
+      "properties": 100,
+      "characters": 75
+    }
+  }
+}

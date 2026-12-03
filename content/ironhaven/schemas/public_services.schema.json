@@ -1,0 +1,488 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "activities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "agency_id": {
+            "type": "string"
+          },
+          "existing_job_id": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "failure_conditions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "id": {
+            "type": "string"
+          },
+          "objective": {
+            "type": "string"
+          },
+          "required_capabilities": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "reward_cents": {
+            "type": "integer"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "agency_id",
+          "existing_job_id",
+          "failure_conditions",
+          "id",
+          "objective",
+          "required_capabilities",
+          "reward_cents",
+          "status"
+        ]
+      }
+    },
+    "agencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "character_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "palette": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "services": {
+            "type": "string"
+          },
+          "uniform": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "character_ids",
+          "id",
+          "name",
+          "palette",
+          "role",
+          "services",
+          "uniform"
+        ]
+      }
+    },
+    "dispatch": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "agency_id": {
+            "type": "string"
+          },
+          "event": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "script": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "agency_id",
+          "event",
+          "id",
+          "script"
+        ]
+      }
+    },
+    "facilities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "agency_id": {
+            "type": "string"
+          },
+          "asset_id": {
+            "type": "null"
+          },
+          "borough": {
+            "type": "string"
+          },
+          "coordinates": {
+            "type": "null"
+          },
+          "district": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "interior_brief": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "open_hours": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "agency_id",
+          "asset_id",
+          "borough",
+          "coordinates",
+          "district",
+          "id",
+          "interior_brief",
+          "name",
+          "open_hours",
+          "type"
+        ]
+      }
+    },
+    "implementation_status": {
+      "type": "string"
+    },
+    "integration": {
+      "type": "object",
+      "properties": {
+        "audio": {
+          "type": "string"
+        },
+        "billing": {
+          "type": "string"
+        },
+        "coordinates": {
+          "type": "string"
+        },
+        "dispatch": {
+          "type": "string"
+        },
+        "fee_status": {
+          "type": "string"
+        },
+        "medical_recovery_fee_cents": {
+          "type": "integer"
+        },
+        "transit": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "audio",
+        "billing",
+        "coordinates",
+        "dispatch",
+        "fee_status",
+        "medical_recovery_fee_cents",
+        "transit"
+      ]
+    },
+    "schema_version": {
+      "type": "string"
+    },
+    "source_sha256": {
+      "type": "object",
+      "properties": {
+        "ironhaven_brands.json": {
+          "type": "string"
+        },
+        "ironhaven_campaign.json": {
+          "type": "string"
+        },
+        "ironhaven_characters.json": {
+          "type": "string"
+        },
+        "ironhaven_economy.json": {
+          "type": "string"
+        },
+        "ironhaven_properties.json": {
+          "type": "string"
+        },
+        "ironhaven_radio.json": {
+          "type": "string"
+        },
+        "ironhaven_vehicles.json": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ironhaven_brands.json",
+        "ironhaven_campaign.json",
+        "ironhaven_characters.json",
+        "ironhaven_economy.json",
+        "ironhaven_properties.json",
+        "ironhaven_radio.json",
+        "ironhaven_vehicles.json"
+      ]
+    },
+    "transit_routes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "agency_id": {
+            "type": "string"
+          },
+          "fare_cents": {
+            "type": "integer"
+          },
+          "headway_game_minutes": {
+            "type": "integer"
+          },
+          "id": {
+            "type": "string"
+          },
+          "mode": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "road_or_track_binding": {
+            "type": "null"
+          },
+          "service_end": {
+            "type": "string"
+          },
+          "service_start": {
+            "type": "string"
+          },
+          "stops": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "borough": {
+                  "type": "string"
+                },
+                "coordinates": {
+                  "type": "null"
+                },
+                "district": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "borough",
+                "coordinates",
+                "district",
+                "id"
+              ]
+            }
+          },
+          "vehicle_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "agency_id",
+          "fare_cents",
+          "headway_game_minutes",
+          "id",
+          "mode",
+          "name",
+          "road_or_track_binding",
+          "service_end",
+          "service_start",
+          "stops",
+          "vehicle_id"
+        ]
+      }
+    },
+    "universe": {
+      "type": "string"
+    },
+    "validation": {
+      "type": "object",
+      "properties": {
+        "reference_simulation_cases_passed": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "reference_simulation_cases_passed"
+      ]
+    },
+    "vehicles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "agency_id": {
+            "type": "string"
+          },
+          "asset_id": {
+            "type": "null"
+          },
+          "base_vehicle_id": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "implementation_status": {
+            "type": "string"
+          },
+          "livery": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "requires_specialized_model": {
+            "type": "boolean"
+          },
+          "seats": {
+            "type": "integer"
+          },
+          "top_speed_kmh": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "agency_id",
+          "asset_id",
+          "base_vehicle_id",
+          "id",
+          "implementation_status",
+          "livery",
+          "name",
+          "requires_specialized_model",
+          "seats",
+          "top_speed_kmh"
+        ]
+      }
+    },
+    "wanted": {
+      "type": "object",
+      "properties": {
+        "levels": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "max_active_units": {
+                "type": "integer"
+              },
+              "search_game_seconds": {
+                "type": "integer"
+              },
+              "stars": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "label",
+              "max_active_units",
+              "search_game_seconds",
+              "stars"
+            ]
+          }
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "states": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "transitions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "event": {
+                "type": "string"
+              },
+              "from": {
+                "type": "string"
+              },
+              "to": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "event",
+              "from",
+              "to"
+            ]
+          }
+        }
+      },
+      "required": [
+        "levels",
+        "rules",
+        "states",
+        "transitions"
+      ]
+    }
+  },
+  "required": [
+    "activities",
+    "agencies",
+    "dispatch",
+    "facilities",
+    "implementation_status",
+    "integration",
+    "schema_version",
+    "source_sha256",
+    "transit_routes",
+    "universe",
+    "validation",
+    "vehicles",
+    "wanted"
+  ]
+}

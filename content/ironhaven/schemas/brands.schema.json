@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "brands": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "design_reference": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "implementation_status": {
+            "type": "string"
+          },
+          "locations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "borough": {
+                  "type": "string"
+                },
+                "coordinates": {
+                  "type": "null"
+                },
+                "district": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "borough",
+                "coordinates",
+                "district",
+                "id",
+                "status"
+              ]
+            }
+          },
+          "name": {
+            "type": "string"
+          },
+          "products": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "currency": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "price_cents": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "currency",
+                "id",
+                "name",
+                "price_cents"
+              ]
+            }
+          },
+          "slogan": {
+            "type": "string"
+          },
+          "storefront_description": {
+            "type": "string"
+          },
+          "visual_identity": {
+            "type": "object",
+            "properties": {
+              "logo_brief": {
+                "type": "string"
+              },
+              "palette": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "logo_brief",
+              "palette"
+            ]
+          }
+        },
+        "required": [
+          "category",
+          "design_reference",
+          "id",
+          "implementation_status",
+          "locations",
+          "name",
+          "products",
+          "slogan",
+          "storefront_description",
+          "visual_identity"
+        ]
+      }
+    },
+    "currency": {
+      "type": "string"
+    },
+    "price_unit": {
+      "type": "string"
+    },
+    "schema_version": {
+      "type": "string"
+    },
+    "universe": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "brands",
+    "currency",
+    "price_unit",
+    "schema_version",
+    "universe"
+  ]
+}

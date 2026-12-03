@@ -5,7 +5,7 @@ import { extname, resolve, sep } from 'node:path';
 import { chromium } from 'playwright-core';
 
 export async function launchBrowser() {
-  const options = { headless: true, args: ['--no-sandbox', '--enable-unsafe-swiftshader'] };
+  const options = { headless: true, channel: 'chromium', args: ['--no-sandbox', '--enable-unsafe-swiftshader'] };
   if (process.env.UGN_TEST_SOFTWARE === '1') options.args.push('--use-gl=angle', '--use-angle=swiftshader');
   if (!existsSync(chromium.executablePath()) && process.platform === 'win32') options.channel = 'msedge';
   return chromium.launch(options);
@@ -27,7 +27,10 @@ export async function servePublic(directory = 'public', prefix = '/UGN-Grandthef
       }
       if ((await stat(path)).isDirectory()) path = resolve(path, 'index.html');
       const data = await readFile(path);
-      response.writeHead(200, { 'Content-Type': mime[extname(path)] || 'application/octet-stream', 'Cache-Control': 'no-store' });
+      // Public static assets may be cached but must revalidate in this harness.
+      // Chromium 151/153 misreports fully consumed no-store Fetch streams as
+      // ERR_ABORTED (microsoft/playwright#42742); keep real failures strict.
+      response.writeHead(200, { 'Content-Type': mime[extname(path)] || 'application/octet-stream', 'Content-Length': data.length, 'Cache-Control': 'no-cache' });
       response.end(data);
     } catch (error) {
       response.writeHead(error.code === 'ENOENT' ? 404 : 500); response.end('Not found');

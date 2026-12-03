@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "characters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "affiliation_id": {
+            "type": "string"
+          },
+          "age": {
+            "type": "integer"
+          },
+          "appearance": {
+            "type": "string"
+          },
+          "asset_id": {
+            "type": "null"
+          },
+          "biography": {
+            "type": "string"
+          },
+          "clothing": {
+            "type": "string"
+          },
+          "daily_schedule": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "activity": {
+                  "type": "string"
+                },
+                "end": {
+                  "type": "string"
+                },
+                "location_binding": {
+                  "type": "null"
+                },
+                "start": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "activity",
+                "end",
+                "location_binding",
+                "start"
+              ]
+            }
+          },
+          "home": {
+            "type": "object",
+            "properties": {
+              "borough": {
+                "type": "string"
+              },
+              "district": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "borough",
+              "district"
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "implementation_status": {
+            "type": "string"
+          },
+          "mission_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "name": {
+            "type": "string"
+          },
+          "npc_behavior": {
+            "type": "object",
+            "properties": {
+              "incident_response": {
+                "type": "string"
+              },
+              "interaction": {
+                "type": "string"
+              },
+              "relationship_reactivity": {
+                "type": "boolean"
+              },
+              "role": {
+                "type": "string"
+              },
+              "routine": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "incident_response",
+              "interaction",
+              "relationship_reactivity",
+              "role",
+              "routine"
+            ]
+          },
+          "occupation": {
+            "type": "string"
+          },
+          "personality": {
+            "type": "string"
+          },
+          "relationships": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "character_id": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "character_id",
+                "type"
+              ]
+            }
+          },
+          "voice_direction": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "affiliation_id",
+          "age",
+          "appearance",
+          "asset_id",
+          "biography",
+          "clothing",
+          "daily_schedule",
+          "home",
+          "id",
+          "implementation_status",
+          "mission_ids",
+          "name",
+          "npc_behavior",
+          "occupation",
+          "personality",
+          "relationships",
+          "voice_direction"
+        ]
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "organizations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "member_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "member_ids",
+          "name",
+          "type"
+        ]
+      }
+    },
+    "schema_version": {
+      "type": "string"
+    },
+    "universe": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "characters",
+    "notes",
+    "organizations",
+    "schema_version",
+    "universe"
+  ]
+}

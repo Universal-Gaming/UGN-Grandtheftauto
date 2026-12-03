@@ -1,0 +1,527 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "implementation_status": {
+      "type": "string"
+    },
+    "jobs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "base_reward_cents": {
+            "type": "integer"
+          },
+          "employer_id": {
+            "type": "string"
+          },
+          "employer_name": {
+            "type": "string"
+          },
+          "employer_type": {
+            "type": "string"
+          },
+          "failure_conditions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "id": {
+            "type": "string"
+          },
+          "implementation_status": {
+            "type": "string"
+          },
+          "location_binding_required": {
+            "type": "boolean"
+          },
+          "location_id": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "objectives": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "description": {
+                  "type": "string"
+                },
+                "target_binding": {
+                  "type": "null"
+                },
+                "type": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "description",
+                "target_binding",
+                "type"
+              ]
+            }
+          },
+          "progression": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "completed_shifts": {
+                  "type": "integer"
+                },
+                "pay_multiplier_bps": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "completed_shifts",
+                "pay_multiplier_bps"
+              ]
+            }
+          },
+          "required_capabilities": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "requirements": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "shift_game_hours": {
+            "type": "integer"
+          },
+          "shift_real_minutes": {
+            "type": "integer"
+          },
+          "unlock_mission_id": {
+            "type": "string"
+          },
+          "vehicle_provided": {
+            "type": "boolean"
+          },
+          "vehicle_reference_id": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "vehicle_reference_role": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "base_reward_cents",
+          "employer_id",
+          "employer_name",
+          "employer_type",
+          "failure_conditions",
+          "id",
+          "implementation_status",
+          "location_binding_required",
+          "location_id",
+          "name",
+          "objectives",
+          "progression",
+          "required_capabilities",
+          "requirements",
+          "shift_game_hours",
+          "shift_real_minutes",
+          "unlock_mission_id",
+          "vehicle_provided",
+          "vehicle_reference_id"
+        ]
+      }
+    },
+    "policy": {
+      "type": "object",
+      "properties": {
+        "banking": {
+          "type": "object",
+          "properties": {
+            "allow_overdraft": {
+              "type": "boolean"
+            },
+            "atomic_transfer": {
+              "type": "boolean"
+            },
+            "deposit_fee_cents": {
+              "type": "integer"
+            },
+            "interest_bps": {
+              "type": "integer"
+            },
+            "withdrawal_fee_cents": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "allow_overdraft",
+            "atomic_transfer",
+            "deposit_fee_cents",
+            "interest_bps",
+            "withdrawal_fee_cents"
+          ]
+        },
+        "business_management": {
+          "type": "object",
+          "properties": {
+            "ledger_fields": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "rules": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "ledger_fields",
+            "rules"
+          ]
+        },
+        "currency": {
+          "type": "string"
+        },
+        "expenses": {
+          "type": "object",
+          "properties": {
+            "daily_food_budget_cents": {
+              "type": "integer"
+            },
+            "employer_vehicle_fuel_and_maintenance_paid_by_employer": {
+              "type": "boolean"
+            },
+            "fuel_prices_cents_per_us_gallon": {
+              "type": "object",
+              "properties": {
+                "axion-petroleum": {
+                  "type": "integer"
+                },
+                "greenmile": {
+                  "type": "integer"
+                },
+                "loopstop": {
+                  "type": "integer"
+                },
+                "roadcrest-energy": {
+                  "type": "integer"
+                },
+                "suncrest-fuel": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "axion-petroleum",
+                "greenmile",
+                "loopstop",
+                "roadcrest-energy",
+                "suncrest-fuel"
+              ]
+            },
+            "maintenance_cents_per_km": {
+              "type": "object",
+              "properties": {
+                "car": {
+                  "type": "integer"
+                },
+                "motorcycle": {
+                  "type": "integer"
+                },
+                "truck": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "car",
+                "motorcycle",
+                "truck"
+              ]
+            },
+            "repair_cost_rule": {
+              "type": "string"
+            },
+            "starter_rent_cents_month": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "daily_food_budget_cents",
+            "employer_vehicle_fuel_and_maintenance_paid_by_employer",
+            "fuel_prices_cents_per_us_gallon",
+            "maintenance_cents_per_km",
+            "repair_cost_rule",
+            "starter_rent_cents_month"
+          ]
+        },
+        "game_clock": {
+          "type": "object",
+          "properties": {
+            "billing_clock": {
+              "type": "string"
+            },
+            "days_per_month": {
+              "type": "integer"
+            },
+            "offline_accrual": {
+              "type": "boolean"
+            },
+            "real_minutes_per_game_day": {
+              "type": "integer"
+            },
+            "shift_duration_note": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "billing_clock",
+            "days_per_month",
+            "offline_accrual",
+            "real_minutes_per_game_day",
+            "shift_duration_note"
+          ]
+        },
+        "money_unit": {
+          "type": "string"
+        },
+        "property_income": {
+          "type": "object",
+          "properties": {
+            "monthly_settlement_once": {
+              "type": "boolean"
+            },
+            "no_double_counting_owner_occupied_rent": {
+              "type": "boolean"
+            },
+            "requires_active_operation_for_business": {
+              "type": "boolean"
+            },
+            "requires_vacancy_for_rental": {
+              "type": "boolean"
+            },
+            "source": {
+              "type": "string"
+            },
+            "tax_on_positive_net_only": {
+              "type": "boolean"
+            },
+            "use_existing_operating_costs": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "monthly_settlement_once",
+            "no_double_counting_owner_occupied_rent",
+            "requires_active_operation_for_business",
+            "requires_vacancy_for_rental",
+            "source",
+            "tax_on_positive_net_only",
+            "use_existing_operating_costs"
+          ]
+        },
+        "starting_bank_cents": {
+          "type": "integer"
+        },
+        "starting_cash_cents": {
+          "type": "integer"
+        },
+        "taxes": {
+          "type": "object",
+          "properties": {
+            "business_profit_tax_bps": {
+              "type": "integer"
+            },
+            "campaign_reward_tax_bps": {
+              "type": "integer"
+            },
+            "job_withholding_bps": {
+              "type": "integer"
+            },
+            "sales_tax_bps": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "business_profit_tax_bps",
+            "campaign_reward_tax_bps",
+            "job_withholding_bps",
+            "sales_tax_bps"
+          ]
+        },
+        "transaction_rules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "banking",
+        "business_management",
+        "currency",
+        "expenses",
+        "game_clock",
+        "money_unit",
+        "property_income",
+        "starting_bank_cents",
+        "starting_cash_cents",
+        "taxes",
+        "transaction_rules"
+      ]
+    },
+    "schema_version": {
+      "type": "string"
+    },
+    "simulation": {
+      "type": "object",
+      "properties": {
+        "assumptions": {
+          "type": "string"
+        },
+        "campaign_reward_cents": {
+          "type": "integer"
+        },
+        "catalog_counts": {
+          "type": "object",
+          "properties": {
+            "brands": {
+              "type": "integer"
+            },
+            "characters": {
+              "type": "integer"
+            },
+            "missions": {
+              "type": "integer"
+            },
+            "properties": {
+              "type": "integer"
+            },
+            "vehicles": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "brands",
+            "characters",
+            "missions",
+            "properties",
+            "vehicles"
+          ]
+        },
+        "scenarios": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "gross_cents": {
+                "type": "integer"
+              },
+              "job_id": {
+                "type": "string"
+              },
+              "living_cost_cents": {
+                "type": "integer"
+              },
+              "months_to_cheapest_vehicle": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "net_savings_cents": {
+                "type": "integer"
+              },
+              "real_work_minutes": {
+                "type": "integer"
+              },
+              "shifts": {
+                "type": "integer"
+              },
+              "tax_cents": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "gross_cents",
+              "job_id",
+              "living_cost_cents",
+              "months_to_cheapest_vehicle",
+              "name",
+              "net_savings_cents",
+              "real_work_minutes",
+              "shifts",
+              "tax_cents"
+            ]
+          }
+        }
+      },
+      "required": [
+        "assumptions",
+        "campaign_reward_cents",
+        "catalog_counts",
+        "scenarios"
+      ]
+    },
+    "source_sha256": {
+      "type": "object",
+      "properties": {
+        "brands": {
+          "type": "string"
+        },
+        "campaign": {
+          "type": "string"
+        },
+        "characters": {
+          "type": "string"
+        },
+        "properties": {
+          "type": "string"
+        },
+        "vehicles": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "brands",
+        "campaign",
+        "characters",
+        "properties",
+        "vehicles"
+      ]
+    },
+    "universe": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "implementation_status",
+    "jobs",
+    "policy",
+    "schema_version",
+    "simulation",
+    "source_sha256",
+    "universe"
+  ]
+}

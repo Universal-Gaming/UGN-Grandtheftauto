@@ -1,0 +1,287 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "campaign": {
+      "type": "string"
+    },
+    "chapters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "mission_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "mission_ids",
+          "title"
+        ]
+      }
+    },
+    "characters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ]
+      }
+    },
+    "currency": {
+      "type": "string"
+    },
+    "endings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "epilogue": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "requires": {
+            "type": "object",
+            "properties": {
+              "m098_choice": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "m098_choice"
+            ]
+          }
+        },
+        "required": [
+          "epilogue",
+          "id",
+          "requires"
+        ]
+      }
+    },
+    "integration_notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "missions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "chapter_id": {
+            "type": "string"
+          },
+          "choices": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "set_flag": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "set_flag",
+                "value"
+              ]
+            }
+          },
+          "contact_id": {
+            "type": "string"
+          },
+          "dialogue": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "speaker": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "speaker",
+                "text"
+              ]
+            }
+          },
+          "failure_conditions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "id": {
+            "type": "string"
+          },
+          "implementation_status": {
+            "type": "string"
+          },
+          "location": {
+            "type": "object",
+            "properties": {
+              "borough": {
+                "type": "string"
+              },
+              "business_id": {
+                "type": "string"
+              },
+              "business_location_id": {
+                "type": "string"
+              },
+              "business_role": {
+                "type": "string"
+              },
+              "coordinates": {
+                "type": "null"
+              },
+              "district": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "borough",
+              "business_id",
+              "business_location_id",
+              "business_role",
+              "coordinates",
+              "district"
+            ]
+          },
+          "objectives": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "description": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "target_binding": {
+                  "type": "null"
+                },
+                "type": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "description",
+                "id",
+                "required",
+                "target_binding",
+                "type"
+              ]
+            }
+          },
+          "prerequisites": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "required_capabilities": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "retry_policy": {
+            "type": "string"
+          },
+          "reward_cents": {
+            "type": "integer"
+          },
+          "title": {
+            "type": "string"
+          },
+          "vehicle_id": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "required": [
+          "chapter_id",
+          "choices",
+          "contact_id",
+          "dialogue",
+          "failure_conditions",
+          "id",
+          "implementation_status",
+          "location",
+          "objectives",
+          "prerequisites",
+          "required_capabilities",
+          "retry_policy",
+          "reward_cents",
+          "title",
+          "vehicle_id"
+        ]
+      }
+    },
+    "price_unit": {
+      "type": "string"
+    },
+    "schema_version": {
+      "type": "string"
+    },
+    "universe": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "campaign",
+    "chapters",
+    "characters",
+    "currency",
+    "endings",
+    "integration_notes",
+    "missions",
+    "price_unit",
+    "schema_version",
+    "universe"
+  ]
+}

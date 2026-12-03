@@ -1,0 +1,23 @@
+import {mkdir,cp,readFile,writeFile} from 'node:fs/promises';
+import {resolve,join,dirname} from 'node:path';
+import {fileURLToPath} from 'node:url';
+const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
+const sourceFlag=process.argv.indexOf('--original-source');
+if(sourceFlag>=0&&!process.argv[sourceFlag+1])throw new Error('Provide an original-city source directory.');
+const originalSource=sourceFlag>=0?resolve(process.argv[sourceFlag+1]):join(root,'web/original');
+const output=join(root,'artifacts/gameplay-web/UGN-Grandtheftauto');
+// This intentionally separate build cannot be picked up by Pages workflows.
+await mkdir(output,{recursive:true});
+await cp(join(root,'web/gameplay'),join(output,'gameplay'),{recursive:true});
+await cp(originalSource,join(output,'original'),{recursive:true});
+await cp(join(root,'node_modules/three/build'),join(output,'vendor/three/build'),{recursive:true});
+await cp(join(root,'node_modules/three/LICENSE'),join(output,'vendor/three/LICENSE'));
+for(const file of ['LICENSE','ASSET_NOTICE.md'])await cp(join(root,file),join(output,file));
+await cp(join(root,'web/menu.html'),join(output,'menu.html'));
+const original=await readFile(join(originalSource,'index.html'),'utf8');
+const bootstrap='<base href="../original/"><script src="../gameplay/bridge.js"></script><style>body #hud,body #touch-controls,body #settings,body #loading{display:none!important}</style>';
+let world=original.replace(/<script type="importmap">[\s\S]*?<\/script>/, '<script type="importmap">{"imports":{"three":"../vendor/three/build/three.module.js","three/addons/":"../vendor/three/examples/jsm/"}}</script>');
+world=world.replace(/<html([^>]*)>/i,`<html$1>${bootstrap}`);
+await cp(join(root,'node_modules/three/examples/jsm'),join(output,'vendor/three/examples/jsm'),{recursive:true});
+await writeFile(join(output,'gameplay/world.html'),world);
+console.log(`Local gameplay build: ${join(output,'gameplay/index.html')}`);

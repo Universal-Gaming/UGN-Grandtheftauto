@@ -36,6 +36,7 @@ const gpuName = debugRenderer ? gl.getParameter(debugRenderer.UNMASKED_RENDERER_
 const softwareRenderer = /swiftshader|llvmpipe|software|microsoft basic render|mesa offscreen/i.test(gpuName);
 if (softwareRenderer && !storage.get('ugn-settings')) { settings.preset = 'low'; settings.fpsLimit = 30; }
 renderer.domElement.setAttribute('aria-label', 'Port Meridian game world');
+renderer.domElement.tabIndex = 0;
 renderer.domElement.addEventListener('webglcontextlost', event => { event.preventDefault(); $('#loading').hidden = false; $('#loading-message').textContent = 'Graphics context lost. Reload to restore your last saved game.'; });
 const scene = new T.Scene(); scene.background = new T.Color(0x9eaeb9); scene.fog = new T.FogExp2(0x9eaeb9, .004);
 const camera = new T.PerspectiveCamera(62, innerWidth / innerHeight, .08, 350);
@@ -51,13 +52,14 @@ composer.addPass(new OutputPass());
 const state = { player: { x: 0, z: 0, yaw: 0, y: 0, vy: 0 }, car: { x: 3, z: 0, yaw: 0 }, speed: 0, orbit: 0, pitch: .2, driving: false, stamina: 100, health: 100, money: 250, paused: false, gear: 'N' };
 const keys = new Set(), traffic = [], pedestrians = [], metrics = { fps: 0, frameMs: 0, frames: [], renderedFrames: 0, drawCalls: 0, triangles: 0 };
 const assetState = { character: false, vehicle: false, skinnedMeshes: 0, animations: [] };
-let player, car, actor, world, quality, loaded = false, cameraInitialized = false, doorTime = 0;
+let player, car, actor, world, quality, loaded = false, cameraInitialized = false, doorTime = 0, sceneDirty = true;
 const assets = createAssets(renderer, ({ loaded, total }) => {
   if ($('#loading').classList.contains('error')) return;
   $('#loading-progress').value = loaded / total;
   $('#loading-message').textContent = `Loading licensed models and materials · ${loaded} / ${total}`;
 });
 function applySettings(next = {}) {
+  sceneDirty = true;
   Object.assign(settings, next);
   if (!presets[settings.preset]) settings.preset = 'medium';
   settings.hour = Math.max(0, Math.min(24, Number(settings.hour) || 0));
@@ -93,15 +95,18 @@ function load() {
   applySettings(data.settings); cameraInitialized = false; return true;
 }
 function interact() { if (loaded && !state.paused) { const before = state.driving; toggle(state); if (before !== state.driving) doorTime = .65; } }
-function pause(value) { state.paused = value; keys.clear(); $('#settings').hidden = !value; }
+function pause(value) {
+  state.paused = value; sceneDirty = true; keys.clear(); $('#settings').hidden = !value;
+  (value ? $('#settings-close') : renderer.domElement).focus({ preventScroll: true });
+}
 function notify(text) { $('#notice').textContent = text; clearTimeout(notify.timer); notify.timer = setTimeout(() => $('#notice').textContent = '', 3000); }
 function handleKey(event) {
-  if (event.target.matches('input,select,button')) return;
   const key = event.key.toLowerCase();
+  if (key === 'escape') { event.preventDefault(); if (event.type === 'keydown' && !event.repeat) pause(!state.paused); return; }
+  if (event.target.matches('input,select,button')) return;
   if (['w','a','s','d','shift','alt','control',' ','e','escape','m','v'].includes(key)) event.preventDefault();
   if (event.type === 'keyup') { keys.delete(key); return; }
   if (event.repeat && ['e','escape','m','v'].includes(key)) return;
-  if (key === 'escape') pause(!state.paused);
   if (key === 'e') interact();
   if (key === 'v') { settings.firstPerson = !settings.firstPerson; cameraInitialized = false; }
   if (key === 'm') $('#map').classList.toggle('expanded');
@@ -135,9 +140,9 @@ $('#settings-open').onclick = () => pause(!state.paused);
 $('#settings-close').onclick = () => pause(false);
 $('#save').onclick = () => notify(save() ? 'Game saved on this device' : 'Storage unavailable');
 $('#load').onclick = () => notify(load() ? 'Saved game restored' : 'No compatible save on this device');
-$('#map').onclick = () => $('#map').classList.toggle('expanded');
+$('#map').onclick = () => { $('#map').classList.toggle('expanded'); renderer.domElement.focus({ preventScroll: true }); };
 for (const input of document.querySelectorAll('[data-setting]')) input.addEventListener('change', () => applySettings({ [input.dataset.setting]: input.type === 'checkbox' ? input.checked : input.type === 'range' ? Number(input.value) : input.value }));
-addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight); });
+addEventListener('resize', () => { sceneDirty = true; camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight); });
 let gamepadInteract = false;
 const gamepadKeys = new Set();
 function pollGamepad(dt) {
@@ -196,12 +201,13 @@ const target = new T.Vector3(), desired = new T.Vector3(), direction = new T.Vec
 const mapContext = $('#minimap').getContext('2d');
 function drawMap(position) {
   const ctx = mapContext, width = 180; ctx.fillStyle = '#0b1420'; ctx.fillRect(0, 0, width, width);
-  ctx.save(); ctx.translate(90, 90); ctx.scale(.8, .8); ctx.translate(-position.x, -position.z);
+  const expanded = $('#map').classList.contains('expanded');
+  ctx.save(); ctx.translate(90, 90); ctx.scale(.8, .8); ctx.translate(expanded ? 0 : -position.x, expanded ? 0 : -position.z);
   ctx.strokeStyle = '#344959'; ctx.lineWidth = 9;
   for (let x = -80; x <= 80; x += 40) { ctx.beginPath(); ctx.moveTo(x, -96); ctx.lineTo(x, 96); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-96, x); ctx.lineTo(96, x); ctx.stroke(); }
   ctx.fillStyle = '#64717a'; for (const b of buildings) ctx.fillRect(b.x - 12, b.z - 12, 24, 24);
   ctx.fillStyle = '#b6a4f5'; ctx.fillRect(state.car.x - 2, state.car.z - 2, 4, 4);
-  ctx.translate(position.x, position.z); ctx.rotate(-state.player.yaw); ctx.fillStyle = '#68e4ec'; ctx.beginPath(); ctx.moveTo(0, 5); ctx.lineTo(-3.5, -3); ctx.lineTo(3.5, -3); ctx.fill(); ctx.restore();
+  ctx.translate(position.x, position.z); ctx.rotate(-(state.driving ? state.car.yaw : state.player.yaw)); ctx.fillStyle = '#68e4ec'; ctx.beginPath(); ctx.moveTo(0, 5); ctx.lineTo(-3.5, -3); ctx.lineTo(3.5, -3); ctx.fill(); ctx.restore();
 }
 const wheelSets = new WeakMap();
 function wheels(model, distance, steering, speed) {
@@ -221,6 +227,7 @@ function frame(now) {
   // QA can hold the last fully rendered frame while the browser captures it.
   // Pausing only simulation still floods software GPUs with render commands.
   if (api.captureFrame) { last = now; return; }
+  if (state.paused && !sceneDirty) { last = now; return; }
   const frameInterval = 1000 / settings.fpsLimit, sinceRender = now - lastRender;
   if (sinceRender < frameInterval - .5) return;
   const rawDt = (now - last) / 1000, dt = Math.min(.05, rawDt); last = now;
@@ -288,6 +295,7 @@ function frame(now) {
   camera.lookAt(target); const fov = state.driving ? 62 + Math.min(10, Math.abs(state.speed) * .3) : 62;
   if (Math.abs(camera.fov - fov) > .05) { camera.fov += (fov - camera.fov) * .08; camera.updateProjectionMatrix(); }
   if (ao.enabled || bloom.enabled) composer.render(); else renderer.render(scene, camera);
+  sceneDirty = false;
   metrics.renderedFrames++;
   metrics.frames.push(rawDt * 1000); if (metrics.frames.length > 120) metrics.frames.shift();
   metrics.frameMs = metrics.frames.reduce((a, b) => a + b, 0) / metrics.frames.length; metrics.fps = 1000 / metrics.frameMs;

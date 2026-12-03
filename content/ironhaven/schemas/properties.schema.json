@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "currency": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "price_unit": {
+      "type": "string"
+    },
+    "properties": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "amenities": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "asset_id": {
+            "type": "null"
+          },
+          "borough": {
+            "type": "string"
+          },
+          "coordinates": {
+            "type": "null"
+          },
+          "district": {
+            "type": "string"
+          },
+          "garage_capacity": {
+            "type": "integer"
+          },
+          "id": {
+            "type": "string"
+          },
+          "implementation_status": {
+            "type": "string"
+          },
+          "income_potential": {
+            "type": "object",
+            "properties": {
+              "estimated_monthly_gross_cents": {
+                "type": "integer"
+              },
+              "estimated_monthly_operating_cost_cents": {
+                "type": "integer"
+              },
+              "mode": {
+                "type": "string"
+              },
+              "requires_active_operation": {
+                "type": "boolean"
+              },
+              "requires_vacant_unit": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "estimated_monthly_gross_cents",
+              "estimated_monthly_operating_cost_cents",
+              "mode",
+              "requires_active_operation",
+              "requires_vacant_unit"
+            ]
+          },
+          "interior_description": {
+            "type": "string"
+          },
+          "monthly_rent_cents": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "nearby_business_id": {
+            "type": "string"
+          },
+          "nearby_business_location_id": {
+            "type": "string"
+          },
+          "owner_business_id": {
+            "type": "null"
+          },
+          "owner_character_id": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "purchase_price_cents": {
+            "type": "integer"
+          },
+          "type": {
+            "type": "string"
+          },
+          "unlock": {
+            "type": "object",
+            "properties": {
+              "mission_id": {
+                "type": "string"
+              },
+              "requires_owner_consent": {
+                "type": "boolean"
+              },
+              "starter_rental": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "mission_id",
+              "requires_owner_consent",
+              "starter_rental"
+            ]
+          },
+          "upgrades": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "price_cents": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "name",
+                "price_cents"
+              ]
+            }
+          }
+        },
+        "required": [
+          "amenities",
+          "asset_id",
+          "borough",
+          "coordinates",
+          "district",
+          "garage_capacity",
+          "id",
+          "implementation_status",
+          "income_potential",
+          "interior_description",
+          "monthly_rent_cents",
+          "name",
+          "nearby_business_id",
+          "nearby_business_location_id",
+          "owner_business_id",
+          "owner_character_id",
+          "purchase_price_cents",
+          "type",
+          "unlock",
+          "upgrades"
+        ]
+      }
+    },
+    "schema_version": {
+      "type": "string"
+    },
+    "universe": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "currency",
+    "notes",
+    "price_unit",
+    "properties",
+    "schema_version",
+    "universe"
+  ]
+}

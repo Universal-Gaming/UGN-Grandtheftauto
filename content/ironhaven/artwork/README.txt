@@ -1,0 +1,1 @@
+Original geometric vector concepts. SVG and PNG pairs. No external images or fonts distributed. Names are not trademark cleared. Loading screens are stylized skyline illustrations, not photorealistic renders. Monogram icons are first-pass artwork. Use manifest IDs for integration; source databases unchanged.

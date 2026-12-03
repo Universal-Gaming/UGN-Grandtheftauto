@@ -1,0 +1,5369 @@
+{
+  "schema_version": "1.0.0",
+  "universe": "UGN: Ironhaven",
+  "campaign": "The Price of a City",
+  "currency": "USD",
+  "price_unit": "cents",
+  "chapters": [
+    {
+      "id": "c01",
+      "title": "A borrowed beginning",
+      "mission_ids": [
+        "m001",
+        "m002",
+        "m003",
+        "m004",
+        "m005",
+        "m006",
+        "m007",
+        "m008",
+        "m009",
+        "m010"
+      ]
+    },
+    {
+      "id": "c02",
+      "title": "The cost of loyalty",
+      "mission_ids": [
+        "m011",
+        "m012",
+        "m013",
+        "m014",
+        "m015",
+        "m016",
+        "m017",
+        "m018",
+        "m019",
+        "m020"
+      ]
+    },
+    {
+      "id": "c03",
+      "title": "Across the river",
+      "mission_ids": [
+        "m021",
+        "m022",
+        "m023",
+        "m024",
+        "m025",
+        "m026",
+        "m027",
+        "m028",
+        "m029",
+        "m030"
+      ]
+    },
+    {
+      "id": "c04",
+      "title": "Paper empires",
+      "mission_ids": [
+        "m031",
+        "m032",
+        "m033",
+        "m034",
+        "m035",
+        "m036",
+        "m037",
+        "m038",
+        "m039",
+        "m040"
+      ]
+    },
+    {
+      "id": "c05",
+      "title": "The harbor debt",
+      "mission_ids": [
+        "m041",
+        "m042",
+        "m043",
+        "m044",
+        "m045",
+        "m046",
+        "m047",
+        "m048",
+        "m049",
+        "m050"
+      ]
+    },
+    {
+      "id": "c06",
+      "title": "Fault lines",
+      "mission_ids": [
+        "m051",
+        "m052",
+        "m053",
+        "m054",
+        "m055",
+        "m056",
+        "m057",
+        "m058",
+        "m059",
+        "m060"
+      ]
+    },
+    {
+      "id": "c07",
+      "title": "Public secrets",
+      "mission_ids": [
+        "m061",
+        "m062",
+        "m063",
+        "m064",
+        "m065",
+        "m066",
+        "m067",
+        "m068",
+        "m069",
+        "m070"
+      ]
+    },
+    {
+      "id": "c08",
+      "title": "The long night",
+      "mission_ids": [
+        "m071",
+        "m072",
+        "m073",
+        "m074",
+        "m075",
+        "m076",
+        "m077",
+        "m078",
+        "m079",
+        "m080"
+      ]
+    },
+    {
+      "id": "c09",
+      "title": "Terms of surrender",
+      "mission_ids": [
+        "m081",
+        "m082",
+        "m083",
+        "m084",
+        "m085",
+        "m086",
+        "m087",
+        "m088",
+        "m089",
+        "m090"
+      ]
+    },
+    {
+      "id": "c10",
+      "title": "The city collects",
+      "mission_ids": [
+        "m091",
+        "m092",
+        "m093",
+        "m094",
+        "m095",
+        "m096",
+        "m097",
+        "m098",
+        "m099",
+        "m100"
+      ]
+    }
+  ],
+  "characters": [
+    {
+      "id": "alex-mercer",
+      "name": "Alex Mercer"
+    },
+    {
+      "id": "celeste-wynn",
+      "name": "Celeste Wynn"
+    },
+    {
+      "id": "detective-lena-ortiz",
+      "name": "Detective Lena Ortiz"
+    },
+    {
+      "id": "dorian-vale",
+      "name": "Dorian Vale"
+    },
+    {
+      "id": "eli-ward",
+      "name": "Eli Ward"
+    },
+    {
+      "id": "jonah-pike",
+      "name": "Jonah Pike"
+    },
+    {
+      "id": "mara-voss",
+      "name": "Mara Voss"
+    },
+    {
+      "id": "nina-serrano",
+      "name": "Nina Serrano"
+    },
+    {
+      "id": "samir-bell",
+      "name": "Samir Bell"
+    }
+  ],
+  "missions": [
+    {
+      "id": "m001",
+      "chapter_id": "c01",
+      "title": "Last Stop",
+      "contact_id": "mara-voss",
+      "location": {
+        "borough": "Westport",
+        "district": "Brickhaven",
+        "coordinates": null,
+        "business_id": "flame-regent",
+        "business_location_id": "flame-regent-brickhaven",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": null,
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "m001-01",
+          "type": "reach",
+          "description": "Meet Mara outside the apartment",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Mara Voss",
+          "text": "You made it. That is the easy part."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 17500,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "reach",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m002",
+      "chapter_id": "c01",
+      "title": "Room With a View",
+      "contact_id": "mara-voss",
+      "location": {
+        "borough": "Westport",
+        "district": "Brickhaven",
+        "coordinates": null,
+        "business_id": "sonic-vale",
+        "business_location_id": "sonic-vale-brickhaven",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": null,
+      "prerequisites": [
+        "m001"
+      ],
+      "objectives": [
+        {
+          "id": "m002-01",
+          "type": "interact",
+          "description": "Collect the apartment key and inspect the room",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Mara Voss",
+          "text": "The radiator works when it feels like it."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 20000,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "interact",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m003",
+      "chapter_id": "c01",
+      "title": "First Shift",
+      "contact_id": "eli-ward",
+      "location": {
+        "borough": "Westport",
+        "district": "Millstone",
+        "coordinates": null,
+        "business_id": "circuit-depot",
+        "business_location_id": "circuit-depot-millstone",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": "calderon-longhaul",
+      "prerequisites": [
+        "m002"
+      ],
+      "objectives": [
+        {
+          "id": "m003-01",
+          "type": "deliver",
+          "description": "Deliver a sealed restaurant order to a customer",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Eli Ward",
+          "text": "A warm meal is worth more than a promise."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 22500,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed",
+        "required_vehicle_destroyed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "deliver",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m004",
+      "chapter_id": "c01",
+      "title": "Meter Running",
+      "contact_id": "eli-ward",
+      "location": {
+        "borough": "Westport",
+        "district": "Old Junction",
+        "coordinates": null,
+        "business_id": "greenmile",
+        "business_location_id": "greenmile-old-junction",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": "rammont-forge",
+      "prerequisites": [
+        "m003"
+      ],
+      "objectives": [
+        {
+          "id": "m004-01",
+          "type": "drive",
+          "description": "Complete a passenger fare without damaging the cab",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Eli Ward",
+          "text": "People pay for the ride, not the drama."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 25000,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed",
+        "required_vehicle_destroyed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "drive",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m005",
+      "chapter_id": "c01",
+      "title": "Past Due",
+      "contact_id": "mara-voss",
+      "location": {
+        "borough": "Westport",
+        "district": "Copper Hill",
+        "coordinates": null,
+        "business_id": "sound-current",
+        "business_location_id": "sound-current-copper-hill",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": null,
+      "prerequisites": [
+        "m004"
+      ],
+      "objectives": [
+        {
+          "id": "m005-01",
+          "type": "interact",
+          "description": "Negotiate a payment extension with the landlord",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Mara Voss",
+          "text": "I thought I could cover it before you arrived."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 27500,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "interact",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m006",
+      "chapter_id": "c01",
+      "title": "Missing Wheels",
+      "contact_id": "jonah-pike",
+      "location": {
+        "borough": "Westport",
+        "district": "Riverside",
+        "coordinates": null,
+        "business_id": "tide-claw",
+        "business_location_id": "tide-claw-riverside",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": "rammont-forge-titan",
+      "prerequisites": [
+        "m005"
+      ],
+      "objectives": [
+        {
+          "id": "m006-01",
+          "type": "recover",
+          "description": "Locate the missing work van and return it to the garage",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Jonah Pike",
+          "text": "That van is my entire business."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 30000,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed",
+        "required_vehicle_destroyed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "recover",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m007",
+      "chapter_id": "c01",
+      "title": "Small Change",
+      "contact_id": "eli-ward",
+      "location": {
+        "borough": "Westport",
+        "district": "Ashwood",
+        "coordinates": null,
+        "business_id": "penny-pier",
+        "business_location_id": "penny-pier-ashwood",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": "rammont-cargojet",
+      "prerequisites": [
+        "m006"
+      ],
+      "objectives": [
+        {
+          "id": "m007-01",
+          "type": "deliver",
+          "description": "Return a lost wallet to its owner",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Eli Ward",
+          "text": "You could keep it. I would rather you didn't."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 32500,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed",
+        "required_vehicle_destroyed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "deliver",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m008",
+      "chapter_id": "c01",
+      "title": "Second Chances",
+      "contact_id": "jonah-pike",
+      "location": {
+        "borough": "Westport",
+        "district": "Brickhaven",
+        "coordinates": null,
+        "business_id": "flame-regent",
+        "business_location_id": "flame-regent-brickhaven",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": "rammont-range-crew",
+      "prerequisites": [
+        "m007"
+      ],
+      "objectives": [
+        {
+          "id": "m008-01",
+          "type": "drive",
+          "description": "Test the repaired car on a marked route",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Jonah Pike",
+          "text": "Listen to the engine, not the radio."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 35000,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed",
+        "required_vehicle_destroyed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "drive",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m009",
+      "chapter_id": "c01",
+      "title": "The Envelope",
+      "contact_id": "mara-voss",
+      "location": {
+        "borough": "Westport",
+        "district": "Millstone",
+        "coordinates": null,
+        "business_id": "mesa-moon",
+        "business_location_id": "mesa-moon-millstone",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": null,
+      "prerequisites": [
+        "m008"
+      ],
+      "objectives": [
+        {
+          "id": "m009-01",
+          "type": "collect",
+          "description": "Retrieve Mara's employment records from the office",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Mara Voss",
+          "text": "They said the paperwork never existed."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 37500,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "collect",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m010",
+      "chapter_id": "c01",
+      "title": "A Favor Owed",
+      "contact_id": "dorian-vale",
+      "location": {
+        "borough": "Westport",
+        "district": "Old Junction",
+        "coordinates": null,
+        "business_id": "greenmile",
+        "business_location_id": "greenmile-old-junction",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": null,
+      "prerequisites": [
+        "m009"
+      ],
+      "objectives": [
+        {
+          "id": "m010-01",
+          "type": "interact",
+          "description": "Meet Dorian and hear his job offer",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Dorian Vale",
+          "text": "Everybody needs somebody in this town."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 15000,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "interact",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m011",
+      "chapter_id": "c02",
+      "title": "Night Freight",
+      "contact_id": "dorian-vale",
+      "location": {
+        "borough": "Iron Docks",
+        "district": "Freight Harbor",
+        "coordinates": null,
+        "business_id": "swift-parcel",
+        "business_location_id": "swift-parcel-freight-harbor",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": "kanzori-ridgeway",
+      "prerequisites": [
+        "m010"
+      ],
+      "objectives": [
+        {
+          "id": "m011-01",
+          "type": "deliver",
+          "description": "Transport a disputed shipment to its registered warehouse",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Dorian Vale",
+          "text": "The invoice says one thing. The dock says another."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 27500,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed",
+        "required_vehicle_destroyed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "deliver",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m012",
+      "chapter_id": "c02",
+      "title": "Wrong Address",
+      "contact_id": "jonah-pike",
+      "location": {
+        "borough": "Iron Docks",
+        "district": "Dockside",
+        "coordinates": null,
+        "business_id": "orbit-relay",
+        "business_location_id": "orbit-relay-dockside",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": null,
+      "prerequisites": [
+        "m011"
+      ],
+      "objectives": [
+        {
+          "id": "m012-01",
+          "type": "reach",
+          "description": "Locate the actual recipient of the shipment",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Jonah Pike",
+          "text": "Someone moved the destination on us."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 30000,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "reach",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m013",
+      "chapter_id": "c02",
+      "title": "Cold Storage",
+      "contact_id": "nina-serrano",
+      "location": {
+        "borough": "Iron Docks",
+        "district": "Steelworks",
+        "coordinates": null,
+        "business_id": "liftlane",
+        "business_location_id": "liftlane-steelworks",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": null,
+      "prerequisites": [
+        "m012"
+      ],
+      "objectives": [
+        {
+          "id": "m013-01",
+          "type": "collect",
+          "description": "Recover the temperature logger from a stranded trailer",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Nina Serrano",
+          "text": "Without that record, the workers take the blame."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 32500,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "collect",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m014",
+      "chapter_id": "c02",
+      "title": "The Witness",
+      "contact_id": "nina-serrano",
+      "location": {
+        "borough": "Iron Docks",
+        "district": "Blackwater",
+        "coordinates": null,
+        "business_id": "root-river",
+        "business_location_id": "root-river-blackwater",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": "narikawa-pulse",
+      "prerequisites": [
+        "m013"
+      ],
+      "objectives": [
+        {
+          "id": "m014-01",
+          "type": "escort",
+          "description": "Escort a dock worker to a public meeting",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Nina Serrano",
+          "text": "He wants to talk somewhere with windows."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 35000,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed",
+        "required_vehicle_destroyed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "escort",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m015",
+      "chapter_id": "c02",
+      "title": "Union Rules",
+      "contact_id": "nina-serrano",
+      "location": {
+        "borough": "Iron Docks",
+        "district": "Terminal Nine",
+        "coordinates": null,
+        "business_id": "axion-petroleum",
+        "business_location_id": "axion-petroleum-terminal-nine",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": null,
+      "prerequisites": [
+        "m014"
+      ],
+      "objectives": [
+        {
+          "id": "m015-01",
+          "type": "interact",
+          "description": "Attend the union meeting and choose a representative",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Nina Serrano",
+          "text": "We need a voice, not another boss."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 37500,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "interact",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m016",
+      "chapter_id": "c02",
+      "title": "Broken Contract",
+      "contact_id": "dorian-vale",
+      "location": {
+        "borough": "Iron Docks",
+        "district": "Southpoint",
+        "coordinates": null,
+        "business_id": "rapid-meridian",
+        "business_location_id": "rapid-meridian-southpoint",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": null,
+      "prerequisites": [
+        "m015"
+      ],
+      "objectives": [
+        {
+          "id": "m016-01",
+          "type": "collect",
+          "description": "Retrieve the signed contract from a closed office",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Dorian Vale",
+          "text": "Funny how signatures disappear when money is due."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 40000,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "collect",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m017",
+      "chapter_id": "c02",
+      "title": "Heavy Weather",
+      "contact_id": "jonah-pike",
+      "location": {
+        "borough": "Iron Docks",
+        "district": "Freight Harbor",
+        "coordinates": null,
+        "business_id": "circuit-depot",
+        "business_location_id": "circuit-depot-freight-harbor",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": "takamine-rallyfox",
+      "prerequisites": [
+        "m016"
+      ],
+      "objectives": [
+        {
+          "id": "m017-01",
+          "type": "drive",
+          "description": "Move a truck to shelter during a storm",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Jonah Pike",
+          "text": "Slow down. No load is worth your life."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 42500,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed",
+        "required_vehicle_destroyed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "drive",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m018",
+      "chapter_id": "c02",
+      "title": "Two Receipts",
+      "contact_id": "mara-voss",
+      "location": {
+        "borough": "Iron Docks",
+        "district": "Dockside",
+        "coordinates": null,
+        "business_id": "rivet-rail",
+        "business_location_id": "rivet-rail-dockside",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": null,
+      "prerequisites": [
+        "m017"
+      ],
+      "objectives": [
+        {
+          "id": "m018-01",
+          "type": "collect",
+          "description": "Compare two conflicting delivery receipts",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Mara Voss",
+          "text": "One of these is a lie."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 45000,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "collect",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m019",
+      "chapter_id": "c02",
+      "title": "Payday",
+      "contact_id": "nina-serrano",
+      "location": {
+        "borough": "Iron Docks",
+        "district": "Steelworks",
+        "coordinates": null,
+        "business_id": "corebridge",
+        "business_location_id": "corebridge-steelworks",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": "bergwald-b3",
+      "prerequisites": [
+        "m018"
+      ],
+      "objectives": [
+        {
+          "id": "m019-01",
+          "type": "deliver",
+          "description": "Return recovered wage records to the workers",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Nina Serrano",
+          "text": "This belongs to the people who earned it."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 47500,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed",
+        "required_vehicle_destroyed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "deliver",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m020",
+      "chapter_id": "c02",
+      "title": "The First Choice",
+      "contact_id": "dorian-vale",
+      "location": {
+        "borough": "Iron Docks",
+        "district": "Terminal Nine",
+        "coordinates": null,
+        "business_id": "penny-pier",
+        "business_location_id": "penny-pier-terminal-nine",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": null,
+      "prerequisites": [
+        "m019"
+      ],
+      "objectives": [
+        {
+          "id": "m020-01",
+          "type": "decision",
+          "description": "Choose whether to share the records with Nina or Dorian",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Dorian Vale",
+          "text": "You can help them or you can help yourself."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 25000,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [
+        {
+          "id": "workers",
+          "set_flag": "m020_choice",
+          "value": "workers"
+        },
+        {
+          "id": "broker",
+          "set_flag": "m020_choice",
+          "value": "broker"
+        }
+      ],
+      "required_capabilities": [
+        "decision",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m021",
+      "chapter_id": "c03",
+      "title": "Bridge Toll",
+      "contact_id": "eli-ward",
+      "location": {
+        "borough": "Crown Island",
+        "district": "Harbor Point",
+        "coordinates": null,
+        "business_id": "roadcrest-energy",
+        "business_location_id": "roadcrest-energy-harbor-point",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": "kronenberg-k-class",
+      "prerequisites": [
+        "m020"
+      ],
+      "objectives": [
+        {
+          "id": "m021-01",
+          "type": "drive",
+          "description": "Drive a passenger across the river",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Eli Ward",
+          "text": "Look at that skyline. It charges rent just to look at it."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 37500,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed",
+        "required_vehicle_destroyed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "drive",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m022",
+      "chapter_id": "c03",
+      "title": "Glass Lobby",
+      "contact_id": "celeste-wynn",
+      "location": {
+        "borough": "Crown Island",
+        "district": "Exchange District",
+        "coordinates": null,
+        "business_id": "suncrest-fuel",
+        "business_location_id": "suncrest-fuel-exchange-district",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": null,
+      "prerequisites": [
+        "m021"
+      ],
+      "objectives": [
+        {
+          "id": "m022-01",
+          "type": "interact",
+          "description": "Attend an interview at a finance office",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Celeste Wynn",
+          "text": "Your references are unusual, Mercer."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 40000,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "interact",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m023",
+      "chapter_id": "c03",
+      "title": "Courier Class",
+      "contact_id": "celeste-wynn",
+      "location": {
+        "borough": "Crown Island",
+        "district": "Capital Square",
+        "coordinates": null,
+        "business_id": "query-harbor",
+        "business_location_id": "query-harbor-capital-square",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": "aurevik-aster-4",
+      "prerequisites": [
+        "m022"
+      ],
+      "objectives": [
+        {
+          "id": "m023-01",
+          "type": "deliver",
+          "description": "Deliver a signed proposal to a client",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Celeste Wynn",
+          "text": "No shortcuts with this one."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 42500,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed",
+        "required_vehicle_destroyed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "deliver",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m024",
+      "chapter_id": "c03",
+      "title": "The Quiet Table",
+      "contact_id": "mara-voss",
+      "location": {
+        "borough": "Crown Island",
+        "district": "Neon Quarter",
+        "coordinates": null,
+        "business_id": "ironweave",
+        "business_location_id": "ironweave-neon-quarter",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": null,
+      "prerequisites": [
+        "m023"
+      ],
+      "objectives": [
+        {
+          "id": "m024-01",
+          "type": "interact",
+          "description": "Meet Mara at a restaurant and discuss the records",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Mara Voss",
+          "text": "I don't want to spend my life owing favors."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 45000,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "interact",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m025",
+      "chapter_id": "c03",
+      "title": "Valet Trouble",
+      "contact_id": "jonah-pike",
+      "location": {
+        "borough": "Crown Island",
+        "district": "Meridian Heights",
+        "coordinates": null,
+        "business_id": "crisp-roost",
+        "business_location_id": "crisp-roost-meridian-heights",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": "veldmark-pico",
+      "prerequisites": [
+        "m024"
+      ],
+      "objectives": [
+        {
+          "id": "m025-01",
+          "type": "recover",
+          "description": "Return a misplaced luxury car to its owner",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Jonah Pike",
+          "text": "The owner is less patient than the car."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 47500,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed",
+        "required_vehicle_destroyed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "recover",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m026",
+      "chapter_id": "c03",
+      "title": "Park Bench",
+      "contact_id": "detective-lena-ortiz",
+      "location": {
+        "borough": "Crown Island",
+        "district": "Royal Park",
+        "coordinates": null,
+        "business_id": "orchard-arc",
+        "business_location_id": "orchard-arc-royal-park",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": null,
+      "prerequisites": [
+        "m025"
+      ],
+      "objectives": [
+        {
+          "id": "m026-01",
+          "type": "interact",
+          "description": "Hear Ortiz's account of the harbor investigation",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Detective Lena Ortiz",
+          "text": "I am asking questions, not offering immunity."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 50000,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "interact",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m027",
+      "chapter_id": "c03",
+      "title": "Late Edition",
+      "contact_id": "samir-bell",
+      "location": {
+        "borough": "Crown Island",
+        "district": "Capital Square",
+        "coordinates": null,
+        "business_id": "crownstay",
+        "business_location_id": "crownstay-capital-square",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": "sundvik-sable-60",
+      "prerequisites": [
+        "m026"
+      ],
+      "objectives": [
+        {
+          "id": "m027-01",
+          "type": "deliver",
+          "description": "Bring a witness statement to a reporter",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Samir Bell",
+          "text": "Facts are expensive when nobody wants them printed."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 52500,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed",
+        "required_vehicle_destroyed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "deliver",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m028",
+      "chapter_id": "c03",
+      "title": "Rush Hour",
+      "contact_id": "eli-ward",
+      "location": {
+        "borough": "Crown Island",
+        "district": "Harbor Point",
+        "coordinates": null,
+        "business_id": "crownline-bank",
+        "business_location_id": "crownline-bank-harbor-point",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": "hanvex-nova",
+      "prerequisites": [
+        "m027"
+      ],
+      "objectives": [
+        {
+          "id": "m028-01",
+          "type": "drive",
+          "description": "Finish a timed commuter route",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Eli Ward",
+          "text": "Every light in this city is red when you need it green."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 55000,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed",
+        "required_vehicle_destroyed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "drive",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m029",
+      "chapter_id": "c03",
+      "title": "The Guest List",
+      "contact_id": "celeste-wynn",
+      "location": {
+        "borough": "Crown Island",
+        "district": "Neon Quarter",
+        "coordinates": null,
+        "business_id": "bayou-crunch",
+        "business_location_id": "bayou-crunch-neon-quarter",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": null,
+      "prerequisites": [
+        "m028"
+      ],
+      "objectives": [
+        {
+          "id": "m029-01",
+          "type": "collect",
+          "description": "Collect an invitation from a venue manager",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Celeste Wynn",
+          "text": "Names open doors that money cannot."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 57500,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "collect",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m030",
+      "chapter_id": "c03",
+      "title": "Above the Noise",
+      "contact_id": "celeste-wynn",
+      "location": {
+        "borough": "Crown Island",
+        "district": "Meridian Heights",
+        "coordinates": null,
+        "business_id": "metro-pulse",
+        "business_location_id": "metro-pulse-meridian-heights",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": null,
+      "prerequisites": [
+        "m029"
+      ],
+      "objectives": [
+        {
+          "id": "m030-01",
+          "type": "interact",
+          "description": "Attend the rooftop reception and identify the redevelopment sponsor",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Celeste Wynn",
+          "text": "There is a city below us. Try not to forget it."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 35000,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "interact",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m031",
+      "chapter_id": "c04",
+      "title": "Open Ledger",
+      "contact_id": "celeste-wynn",
+      "location": {
+        "borough": "Crown Island",
+        "district": "Exchange District",
+        "coordinates": null,
+        "business_id": "glaze-works",
+        "business_location_id": "glaze-works-exchange-district",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": null,
+      "prerequisites": [
+        "m030"
+      ],
+      "objectives": [
+        {
+          "id": "m031-01",
+          "type": "collect",
+          "description": "Obtain the public redevelopment filing",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Celeste Wynn",
+          "text": "Read the footnotes before you read the headline."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 47500,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "collect",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m032",
+      "chapter_id": "c04",
+      "title": "Empty Storefront",
+      "contact_id": "mara-voss",
+      "location": {
+        "borough": "Eastborough",
+        "district": "Eastgate",
+        "coordinates": null,
+        "business_id": "parcel-planet",
+        "business_location_id": "parcel-planet-eastgate",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": null,
+      "prerequisites": [
+        "m031"
+      ],
+      "objectives": [
+        {
+          "id": "m032-01",
+          "type": "reach",
+          "description": "Inspect the shuttered family shop",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Mara Voss",
+          "text": "They gave them three days to leave."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 50000,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "reach",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m033",
+      "chapter_id": "c04",
+      "title": "Moving Day",
+      "contact_id": "jonah-pike",
+      "location": {
+        "borough": "Eastborough",
+        "district": "Foundry Heights",
+        "coordinates": null,
+        "business_id": "flame-regent",
+        "business_location_id": "flame-regent-foundry-heights",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": "gravemont-workcrest",
+      "prerequisites": [
+        "m032"
+      ],
+      "objectives": [
+        {
+          "id": "m033-01",
+          "type": "deliver",
+          "description": "Transport a tenant's furniture to temporary housing",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Jonah Pike",
+          "text": "Careful with the boxes marked kitchen."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 52500,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed",
+        "required_vehicle_destroyed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "deliver",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m034",
+      "chapter_id": "c04",
+      "title": "The Appraisal",
+      "contact_id": "celeste-wynn",
+      "location": {
+        "borough": "Eastborough",
+        "district": "Kingsfield",
+        "coordinates": null,
+        "business_id": "live-circuit",
+        "business_location_id": "live-circuit-kingsfield",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": null,
+      "prerequisites": [
+        "m033"
+      ],
+      "objectives": [
+        {
+          "id": "m034-01",
+          "type": "interact",
+          "description": "Meet the independent property appraiser",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Celeste Wynn",
+          "text": "A price is not the same thing as a value."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 55000,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "interact",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m035",
+      "chapter_id": "c04",
+      "title": "Street Survey",
+      "contact_id": "samir-bell",
+      "location": {
+        "borough": "Eastborough",
+        "district": "Redstone",
+        "coordinates": null,
+        "business_id": "frame-avenue",
+        "business_location_id": "frame-avenue-redstone",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": null,
+      "prerequisites": [
+        "m034"
+      ],
+      "objectives": [
+        {
+          "id": "m035-01",
+          "type": "collect",
+          "description": "Collect three resident statements",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Samir Bell",
+          "text": "Let them finish speaking before you ask another question."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 57500,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "collect",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m036",
+      "chapter_id": "c04",
+      "title": "Paper Trail",
+      "contact_id": "detective-lena-ortiz",
+      "location": {
+        "borough": "Eastborough",
+        "district": "Union Terrace",
+        "coordinates": null,
+        "business_id": "build-dock",
+        "business_location_id": "build-dock-union-terrace",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": "gravemont-atlas-cargo",
+      "prerequisites": [
+        "m035"
+      ],
+      "objectives": [
+        {
+          "id": "m036-01",
+          "type": "deliver",
+          "description": "Submit copies of the public filings to Ortiz",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Detective Lena Ortiz",
+          "text": "Keep the originals somewhere safe."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 60000,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed",
+        "required_vehicle_destroyed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "deliver",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m037",
+      "chapter_id": "c04",
+      "title": "Home Game",
+      "contact_id": "eli-ward",
+      "location": {
+        "borough": "Eastborough",
+        "district": "Belmont",
+        "coordinates": null,
+        "business_id": "night-nook",
+        "business_location_id": "night-nook-belmont",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": "bravern-marshal",
+      "prerequisites": [
+        "m036"
+      ],
+      "objectives": [
+        {
+          "id": "m037-01",
+          "type": "drive",
+          "description": "Transport a youth team to the stadium",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Eli Ward",
+          "text": "They have a game to win, not a city to fix."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 62500,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed",
+        "required_vehicle_destroyed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "drive",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m038",
+      "chapter_id": "c04",
+      "title": "The Buyout",
+      "contact_id": "dorian-vale",
+      "location": {
+        "borough": "Eastborough",
+        "district": "Eastgate",
+        "coordinates": null,
+        "business_id": "printforge",
+        "business_location_id": "printforge-eastgate",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": null,
+      "prerequisites": [
+        "m037"
+      ],
+      "objectives": [
+        {
+          "id": "m038-01",
+          "type": "decision",
+          "description": "Accept or reject a relocation brokerage fee",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Dorian Vale",
+          "text": "It is a legal offer. That doesn't make it a good one."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 65000,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [
+        {
+          "id": "reject_fee",
+          "set_flag": "m038_choice",
+          "value": "reject_fee"
+        },
+        {
+          "id": "accept_fee",
+          "set_flag": "m038_choice",
+          "value": "accept_fee"
+        }
+      ],
+      "required_capabilities": [
+        "decision",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m039",
+      "chapter_id": "c04",
+      "title": "Closed Hearing",
+      "contact_id": "samir-bell",
+      "location": {
+        "borough": "Eastborough",
+        "district": "Foundry Heights",
+        "coordinates": null,
+        "business_id": "fleet-harbor",
+        "business_location_id": "fleet-harbor-foundry-heights",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": null,
+      "prerequisites": [
+        "m038"
+      ],
+      "objectives": [
+        {
+          "id": "m039-01",
+          "type": "interact",
+          "description": "Attend the council hearing and record the outcome",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Samir Bell",
+          "text": "They moved the meeting without telling the neighborhood."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 67500,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "interact",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m040",
+      "chapter_id": "c04",
+      "title": "Names on Paper",
+      "contact_id": "celeste-wynn",
+      "location": {
+        "borough": "Eastborough",
+        "district": "Union Terrace",
+        "coordinates": null,
+        "business_id": "first-meridian",
+        "business_location_id": "first-meridian-union-terrace",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": null,
+      "prerequisites": [
+        "m039"
+      ],
+      "objectives": [
+        {
+          "id": "m040-01",
+          "type": "collect",
+          "description": "Identify the controlling company in the ownership register",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Celeste Wynn",
+          "text": "Now we know who is behind the curtain."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 45000,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "collect",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m041",
+      "chapter_id": "c05",
+      "title": "Airport Run",
+      "contact_id": "eli-ward",
+      "location": {
+        "borough": "Northridge",
+        "district": "Skyline Airport",
+        "coordinates": null,
+        "business_id": "clip-harbor",
+        "business_location_id": "clip-harbor-skyline-airport",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": "rammont-forge-hd",
+      "prerequisites": [
+        "m040"
+      ],
+      "objectives": [
+        {
+          "id": "m041-01",
+          "type": "drive",
+          "description": "Collect an arriving accountant and deliver them to a hotel",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Eli Ward",
+          "text": "He booked under his own name. That is a start."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 57500,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed",
+        "required_vehicle_destroyed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "drive",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m042",
+      "chapter_id": "c05",
+      "title": "Quiet Suburb",
+      "contact_id": "celeste-wynn",
+      "location": {
+        "borough": "Northridge",
+        "district": "Silver Oaks",
+        "coordinates": null,
+        "business_id": "golden-key-rentals",
+        "business_location_id": "golden-key-rentals-silver-oaks",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": null,
+      "prerequisites": [
+        "m041"
+      ],
+      "objectives": [
+        {
+          "id": "m042-01",
+          "type": "interact",
+          "description": "Interview the retired accountant",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Celeste Wynn",
+          "text": "I kept copies because I knew this day would come."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 60000,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "interact",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m043",
+      "chapter_id": "c05",
+      "title": "Spare Keys",
+      "contact_id": "jonah-pike",
+      "location": {
+        "borough": "Northridge",
+        "district": "Northgate",
+        "coordinates": null,
+        "business_id": "playseed",
+        "business_location_id": "playseed-northgate",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": "rammont-cargojet",
+      "prerequisites": [
+        "m042"
+      ],
+      "objectives": [
+        {
+          "id": "m043-01",
+          "type": "recover",
+          "description": "Recover the accountant's vehicle from a repair shop",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Jonah Pike",
+          "text": "The battery is fine. The paperwork is the problem."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 62500,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed",
+        "required_vehicle_destroyed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "recover",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m044",
+      "chapter_id": "c05",
+      "title": "Family Dinner",
+      "contact_id": "mara-voss",
+      "location": {
+        "borough": "Northridge",
+        "district": "Cedar Park",
+        "coordinates": null,
+        "business_id": "northcup",
+        "business_location_id": "northcup-cedar-park",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": null,
+      "prerequisites": [
+        "m043"
+      ],
+      "objectives": [
+        {
+          "id": "m044-01",
+          "type": "interact",
+          "description": "Discuss the risks with Mara over dinner",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Mara Voss",
+          "text": "I want a future that isn't just surviving tonight."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 65000,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "interact",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m045",
+      "chapter_id": "c05",
+      "title": "The Archive",
+      "contact_id": "samir-bell",
+      "location": {
+        "borough": "Northridge",
+        "district": "Brookfield",
+        "coordinates": null,
+        "business_id": "suncrest-fuel",
+        "business_location_id": "suncrest-fuel-brookfield",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": null,
+      "prerequisites": [
+        "m044"
+      ],
+      "objectives": [
+        {
+          "id": "m045-01",
+          "type": "collect",
+          "description": "Retrieve archived invoices with the accountant's permission",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Samir Bell",
+          "text": "Ten years of numbers tell a story."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 67500,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "collect",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m046",
+      "chapter_id": "c05",
+      "title": "Hilltop Meeting",
+      "contact_id": "dorian-vale",
+      "location": {
+        "borough": "Northridge",
+        "district": "Summit Hills",
+        "coordinates": null,
+        "business_id": "swift-parcel",
+        "business_location_id": "swift-parcel-summit-hills",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": null,
+      "prerequisites": [
+        "m045"
+      ],
+      "objectives": [
+        {
+          "id": "m046-01",
+          "type": "interact",
+          "description": "Hear Dorian's explanation of the harbor debt",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Dorian Vale",
+          "text": "I inherited a problem and called it a business."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 70000,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "interact",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m047",
+      "chapter_id": "c05",
+      "title": "Return Receipt",
+      "contact_id": "nina-serrano",
+      "location": {
+        "borough": "Northridge",
+        "district": "Northgate",
+        "coordinates": null,
+        "business_id": "sixth-mile-inn",
+        "business_location_id": "sixth-mile-inn-northgate",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": "kanzori-ridgeway",
+      "prerequisites": [
+        "m046"
+      ],
+      "objectives": [
+        {
+          "id": "m047-01",
+          "type": "deliver",
+          "description": "Deliver the invoices to the union office",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Nina Serrano",
+          "text": "Now we can show what happened."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 72500,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed",
+        "required_vehicle_destroyed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "deliver",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m048",
+      "chapter_id": "c05",
+      "title": "Unpaid Balance",
+      "contact_id": "celeste-wynn",
+      "location": {
+        "borough": "Northridge",
+        "district": "Silver Oaks",
+        "coordinates": null,
+        "business_id": "nordnest",
+        "business_location_id": "nordnest-silver-oaks",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": null,
+      "prerequisites": [
+        "m047"
+      ],
+      "objectives": [
+        {
+          "id": "m048-01",
+          "type": "decision",
+          "description": "Choose whether to forgive a struggling subcontractor's debt",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Celeste Wynn",
+          "text": "You decide what kind of creditor you are."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 75000,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [
+        {
+          "id": "forgive",
+          "set_flag": "m048_choice",
+          "value": "forgive"
+        },
+        {
+          "id": "collect",
+          "set_flag": "m048_choice",
+          "value": "collect"
+        }
+      ],
+      "required_capabilities": [
+        "decision",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m049",
+      "chapter_id": "c05",
+      "title": "Storm Warning",
+      "contact_id": "eli-ward",
+      "location": {
+        "borough": "Northridge",
+        "district": "Skyline Airport",
+        "coordinates": null,
+        "business_id": "harbor-bean",
+        "business_location_id": "harbor-bean-skyline-airport",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": "hoshin-urbanette",
+      "prerequisites": [
+        "m048"
+      ],
+      "objectives": [
+        {
+          "id": "m049-01",
+          "type": "escort",
+          "description": "Escort the accountant to a safe public location",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Eli Ward",
+          "text": "The weather is not what worries me."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 77500,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed",
+        "required_vehicle_destroyed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "escort",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m050",
+      "chapter_id": "c05",
+      "title": "The Harbor Debt",
+      "contact_id": "detective-lena-ortiz",
+      "location": {
+        "borough": "Northridge",
+        "district": "Brookfield",
+        "coordinates": null,
+        "business_id": "care-corner",
+        "business_location_id": "care-corner-brookfield",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": null,
+      "prerequisites": [
+        "m049"
+      ],
+      "objectives": [
+        {
+          "id": "m050-01",
+          "type": "collect",
+          "description": "Obtain the accountant's signed statement",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Detective Lena Ortiz",
+          "text": "This is the part that has to hold up in court."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 55000,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "collect",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m051",
+      "chapter_id": "c06",
+      "title": "Fractured Crew",
+      "contact_id": "mara-voss",
+      "location": {
+        "borough": "Westport",
+        "district": "Brickhaven",
+        "coordinates": null,
+        "business_id": "sonic-vale",
+        "business_location_id": "sonic-vale-brickhaven",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": null,
+      "prerequisites": [
+        "m050"
+      ],
+      "objectives": [
+        {
+          "id": "m051-01",
+          "type": "interact",
+          "description": "Reconcile the crew after the accountant's statement",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Mara Voss",
+          "text": "We stopped talking to each other and started keeping score."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 67500,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "interact",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m052",
+      "chapter_id": "c06",
+      "title": "Garage Sale",
+      "contact_id": "jonah-pike",
+      "location": {
+        "borough": "Westport",
+        "district": "Millstone",
+        "coordinates": null,
+        "business_id": "triarch-sport",
+        "business_location_id": "triarch-sport-millstone",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": null,
+      "prerequisites": [
+        "m051"
+      ],
+      "objectives": [
+        {
+          "id": "m052-01",
+          "type": "decision",
+          "description": "Choose whether to invest in Jonah's garage",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Jonah Pike",
+          "text": "I need a partner, not a savior."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 70000,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [
+        {
+          "id": "invest",
+          "set_flag": "m052_choice",
+          "value": "invest"
+        },
+        {
+          "id": "decline",
+          "set_flag": "m052_choice",
+          "value": "decline"
+        }
+      ],
+      "required_capabilities": [
+        "decision",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m053",
+      "chapter_id": "c06",
+      "title": "No Vacancy",
+      "contact_id": "eli-ward",
+      "location": {
+        "borough": "Westport",
+        "district": "Old Junction",
+        "coordinates": null,
+        "business_id": "ugn-connect",
+        "business_location_id": "ugn-connect-old-junction",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": "takamine-rallyfox",
+      "prerequisites": [
+        "m052"
+      ],
+      "objectives": [
+        {
+          "id": "m053-01",
+          "type": "deliver",
+          "description": "Bring emergency supplies to displaced tenants",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Eli Ward",
+          "text": "There are more families than beds tonight."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 72500,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed",
+        "required_vehicle_destroyed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "deliver",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m054",
+      "chapter_id": "c06",
+      "title": "The Counteroffer",
+      "contact_id": "celeste-wynn",
+      "location": {
+        "borough": "Crown Island",
+        "district": "Exchange District",
+        "coordinates": null,
+        "business_id": "orchard-table",
+        "business_location_id": "orchard-table-exchange-district",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": null,
+      "prerequisites": [
+        "m053"
+      ],
+      "objectives": [
+        {
+          "id": "m054-01",
+          "type": "interact",
+          "description": "Review a settlement proposal",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Celeste Wynn",
+          "text": "They are buying silence at market rate."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 75000,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "interact",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m055",
+      "chapter_id": "c06",
+      "title": "Crossing Lines",
+      "contact_id": "detective-lena-ortiz",
+      "location": {
+        "borough": "Crown Island",
+        "district": "Harbor Point",
+        "coordinates": null,
+        "business_id": "value-dock",
+        "business_location_id": "value-dock-harbor-point",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": "bergwald-b3",
+      "prerequisites": [
+        "m054"
+      ],
+      "objectives": [
+        {
+          "id": "m055-01",
+          "type": "escort",
+          "description": "Escort a witness to a scheduled interview",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Detective Lena Ortiz",
+          "text": "Stay with the witness until we reach the office."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 77500,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed",
+        "required_vehicle_destroyed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "escort",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m056",
+      "chapter_id": "c06",
+      "title": "False Start",
+      "contact_id": "samir-bell",
+      "location": {
+        "borough": "Eastborough",
+        "district": "Redstone",
+        "coordinates": null,
+        "business_id": "value-dock",
+        "business_location_id": "value-dock-redstone",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": null,
+      "prerequisites": [
+        "m055"
+      ],
+      "objectives": [
+        {
+          "id": "m056-01",
+          "type": "collect",
+          "description": "Recover a corrected interview transcript",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Samir Bell",
+          "text": "The first version was missing half the story."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 80000,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "collect",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m057",
+      "chapter_id": "c06",
+      "title": "Open Door",
+      "contact_id": "nina-serrano",
+      "location": {
+        "borough": "Westport",
+        "district": "Riverside",
+        "coordinates": null,
+        "business_id": "loopstop",
+        "business_location_id": "loopstop-riverside",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": null,
+      "prerequisites": [
+        "m056"
+      ],
+      "objectives": [
+        {
+          "id": "m057-01",
+          "type": "interact",
+          "description": "Arrange a public meeting between workers and residents",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Nina Serrano",
+          "text": "Different streets, same problem."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 82500,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "interact",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m058",
+      "chapter_id": "c06",
+      "title": "A Friend in Need",
+      "contact_id": "mara-voss",
+      "location": {
+        "borough": "Westport",
+        "district": "Ashwood",
+        "coordinates": null,
+        "business_id": "parcel-planet",
+        "business_location_id": "parcel-planet-ashwood",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": null,
+      "prerequisites": [
+        "m057"
+      ],
+      "objectives": [
+        {
+          "id": "m058-01",
+          "type": "reach",
+          "description": "Find Mara at the community center",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Mara Voss",
+          "text": "I needed somewhere quiet to think."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 85000,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "reach",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m059",
+      "chapter_id": "c06",
+      "title": "The Split",
+      "contact_id": "dorian-vale",
+      "location": {
+        "borough": "Crown Island",
+        "district": "Neon Quarter",
+        "coordinates": null,
+        "business_id": "ironweave",
+        "business_location_id": "ironweave-neon-quarter",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": null,
+      "prerequisites": [
+        "m058"
+      ],
+      "objectives": [
+        {
+          "id": "m059-01",
+          "type": "decision",
+          "description": "Choose whether to continue working with Dorian",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Dorian Vale",
+          "text": "You don't owe me an answer I want to hear."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 87500,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [
+        {
+          "id": "separate",
+          "set_flag": "m059_choice",
+          "value": "separate"
+        },
+        {
+          "id": "continue",
+          "set_flag": "m059_choice",
+          "value": "continue"
+        }
+      ],
+      "required_capabilities": [
+        "decision",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m060",
+      "chapter_id": "c06",
+      "title": "Fault Lines",
+      "contact_id": "samir-bell",
+      "location": {
+        "borough": "Crown Island",
+        "district": "Capital Square",
+        "coordinates": null,
+        "business_id": "brownstone-freight",
+        "business_location_id": "brownstone-freight-capital-square",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": "aurevik-aster-6",
+      "prerequisites": [
+        "m059"
+      ],
+      "objectives": [
+        {
+          "id": "m060-01",
+          "type": "deliver",
+          "description": "Deliver the verified documents to the editorial office",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Samir Bell",
+          "text": "Tomorrow the whole city gets to read this."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 65000,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed",
+        "required_vehicle_destroyed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "deliver",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m061",
+      "chapter_id": "c07",
+      "title": "Morning Headlines",
+      "contact_id": "samir-bell",
+      "location": {
+        "borough": "Crown Island",
+        "district": "Capital Square",
+        "coordinates": null,
+        "business_id": "meal-relay",
+        "business_location_id": "meal-relay-capital-square",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": null,
+      "prerequisites": [
+        "m060"
+      ],
+      "objectives": [
+        {
+          "id": "m061-01",
+          "type": "interact",
+          "description": "Meet the reporter after publication",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Samir Bell",
+          "text": "The phones have not stopped ringing."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 77500,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "interact",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m062",
+      "chapter_id": "c07",
+      "title": "Damage Control",
+      "contact_id": "celeste-wynn",
+      "location": {
+        "borough": "Crown Island",
+        "district": "Meridian Heights",
+        "coordinates": null,
+        "business_id": "metro-pulse",
+        "business_location_id": "metro-pulse-meridian-heights",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": null,
+      "prerequisites": [
+        "m061"
+      ],
+      "objectives": [
+        {
+          "id": "m062-01",
+          "type": "collect",
+          "description": "Retrieve the company's public response",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Celeste Wynn",
+          "text": "They deny everything except the spelling of their name."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 80000,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "collect",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m063",
+      "chapter_id": "c07",
+      "title": "Public Record",
+      "contact_id": "detective-lena-ortiz",
+      "location": {
+        "borough": "Crown Island",
+        "district": "Exchange District",
+        "coordinates": null,
+        "business_id": "linea-vale",
+        "business_location_id": "linea-vale-exchange-district",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": "sundvik-sable-60",
+      "prerequisites": [
+        "m062"
+      ],
+      "objectives": [
+        {
+          "id": "m063-01",
+          "type": "deliver",
+          "description": "Submit the signed statement to the public inquiry",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Detective Lena Ortiz",
+          "text": "Evidence belongs in the record, not in a rumor."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 82500,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed",
+        "required_vehicle_destroyed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "deliver",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m064",
+      "chapter_id": "c07",
+      "title": "A Place to Speak",
+      "contact_id": "nina-serrano",
+      "location": {
+        "borough": "Crown Island",
+        "district": "Royal Park",
+        "coordinates": null,
+        "business_id": "crossway-card",
+        "business_location_id": "crossway-card-royal-park",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": "hanvex-nova",
+      "prerequisites": [
+        "m063"
+      ],
+      "objectives": [
+        {
+          "id": "m064-01",
+          "type": "escort",
+          "description": "Accompany residents to a public assembly",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Nina Serrano",
+          "text": "Nobody should have to stand there alone."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 85000,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed",
+        "required_vehicle_destroyed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "escort",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m065",
+      "chapter_id": "c07",
+      "title": "The Long Fare",
+      "contact_id": "eli-ward",
+      "location": {
+        "borough": "Eastborough",
+        "district": "Eastgate",
+        "coordinates": null,
+        "business_id": "nexora",
+        "business_location_id": "nexora-eastgate",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": "hanvex-nova-n",
+      "prerequisites": [
+        "m064"
+      ],
+      "objectives": [
+        {
+          "id": "m065-01",
+          "type": "drive",
+          "description": "Complete a cross-borough fare for a displaced worker",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Eli Ward",
+          "text": "He used to live five minutes from work."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 87500,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed",
+        "required_vehicle_destroyed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "drive",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m066",
+      "chapter_id": "c07",
+      "title": "Missing Minutes",
+      "contact_id": "samir-bell",
+      "location": {
+        "borough": "Eastborough",
+        "district": "Kingsfield",
+        "coordinates": null,
+        "business_id": "triarch-sport",
+        "business_location_id": "triarch-sport-kingsfield",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": null,
+      "prerequisites": [
+        "m065"
+      ],
+      "objectives": [
+        {
+          "id": "m066-01",
+          "type": "collect",
+          "description": "Locate the approved meeting minutes",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Samir Bell",
+          "text": "Someone forgot to publish the important page."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 90000,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "collect",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m067",
+      "chapter_id": "c07",
+      "title": "Open Accounts",
+      "contact_id": "celeste-wynn",
+      "location": {
+        "borough": "Eastborough",
+        "district": "Union Terrace",
+        "coordinates": null,
+        "business_id": "spotlane",
+        "business_location_id": "spotlane-union-terrace",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": null,
+      "prerequisites": [
+        "m066"
+      ],
+      "objectives": [
+        {
+          "id": "m067-01",
+          "type": "interact",
+          "description": "Review a restitution fund proposal",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Celeste Wynn",
+          "text": "We can make the numbers work for people this time."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 92500,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "interact",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m068",
+      "chapter_id": "c07",
+      "title": "Pressure Point",
+      "contact_id": "dorian-vale",
+      "location": {
+        "borough": "Iron Docks",
+        "district": "Blackwater",
+        "coordinates": null,
+        "business_id": "root-river",
+        "business_location_id": "root-river-blackwater",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": null,
+      "prerequisites": [
+        "m067"
+      ],
+      "objectives": [
+        {
+          "id": "m068-01",
+          "type": "interact",
+          "description": "Confront Dorian about his undisclosed stake",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Dorian Vale",
+          "text": "I should have told you before you found out."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 95000,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "interact",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m069",
+      "chapter_id": "c07",
+      "title": "The Public Choice",
+      "contact_id": "nina-serrano",
+      "location": {
+        "borough": "Eastborough",
+        "district": "Belmont",
+        "coordinates": null,
+        "business_id": "union-harbor-bank",
+        "business_location_id": "union-harbor-bank-belmont",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": null,
+      "prerequisites": [
+        "m068"
+      ],
+      "objectives": [
+        {
+          "id": "m069-01",
+          "type": "decision",
+          "description": "Choose public restitution or private settlement advocacy",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Nina Serrano",
+          "text": "The money matters. So does who gets to decide."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 97500,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [
+        {
+          "id": "public",
+          "set_flag": "m069_choice",
+          "value": "public"
+        },
+        {
+          "id": "private",
+          "set_flag": "m069_choice",
+          "value": "private"
+        }
+      ],
+      "required_capabilities": [
+        "decision",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m070",
+      "chapter_id": "c07",
+      "title": "On the Record",
+      "contact_id": "detective-lena-ortiz",
+      "location": {
+        "borough": "Crown Island",
+        "district": "Capital Square",
+        "coordinates": null,
+        "business_id": "sixth-mile-inn",
+        "business_location_id": "sixth-mile-inn-capital-square",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": null,
+      "prerequisites": [
+        "m069"
+      ],
+      "objectives": [
+        {
+          "id": "m070-01",
+          "type": "interact",
+          "description": "Give a formal statement at the inquiry",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Detective Lena Ortiz",
+          "text": "Tell it in your own words."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 75000,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "interact",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m071",
+      "chapter_id": "c08",
+      "title": "Lights Out",
+      "contact_id": "jonah-pike",
+      "location": {
+        "borough": "Iron Docks",
+        "district": "Steelworks",
+        "coordinates": null,
+        "business_id": "golden-key-rentals",
+        "business_location_id": "golden-key-rentals-steelworks",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": "gravemont-workcrest-elite",
+      "prerequisites": [
+        "m070"
+      ],
+      "objectives": [
+        {
+          "id": "m071-01",
+          "type": "deliver",
+          "description": "Deliver replacement equipment to a stalled worksite",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Jonah Pike",
+          "text": "The whole shift is waiting on this."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 87500,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed",
+        "required_vehicle_destroyed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "deliver",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m072",
+      "chapter_id": "c08",
+      "title": "Last Bus",
+      "contact_id": "eli-ward",
+      "location": {
+        "borough": "Iron Docks",
+        "district": "Southpoint",
+        "coordinates": null,
+        "business_id": "meridian-house",
+        "business_location_id": "meridian-house-southpoint",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": "gravemont-atlas-cargo",
+      "prerequisites": [
+        "m071"
+      ],
+      "objectives": [
+        {
+          "id": "m072-01",
+          "type": "escort",
+          "description": "Help stranded workers reach a transit stop",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Eli Ward",
+          "text": "Nobody should be walking home in this weather."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 90000,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed",
+        "required_vehicle_destroyed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "escort",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m073",
+      "chapter_id": "c08",
+      "title": "Water Rising",
+      "contact_id": "nina-serrano",
+      "location": {
+        "borough": "Iron Docks",
+        "district": "Dockside",
+        "coordinates": null,
+        "business_id": "fleet-lynx",
+        "business_location_id": "fleet-lynx-dockside",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": "bravern-marshal",
+      "prerequisites": [
+        "m072"
+      ],
+      "objectives": [
+        {
+          "id": "m073-01",
+          "type": "deliver",
+          "description": "Move relief supplies to the flood shelter",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Nina Serrano",
+          "text": "The water is rising faster than the trucks can move."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 92500,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed",
+        "required_vehicle_destroyed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "deliver",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m074",
+      "chapter_id": "c08",
+      "title": "Broken Signal",
+      "contact_id": "jonah-pike",
+      "location": {
+        "borough": "Iron Docks",
+        "district": "Terminal Nine",
+        "coordinates": null,
+        "business_id": "penny-pier",
+        "business_location_id": "penny-pier-terminal-nine",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": "falkridge-trailhand",
+      "prerequisites": [
+        "m073"
+      ],
+      "objectives": [
+        {
+          "id": "m074-01",
+          "type": "recover",
+          "description": "Recover a disabled service vehicle",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Jonah Pike",
+          "text": "We need the road clear before morning."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 95000,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed",
+        "required_vehicle_destroyed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "recover",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m075",
+      "chapter_id": "c08",
+      "title": "Night Watch",
+      "contact_id": "detective-lena-ortiz",
+      "location": {
+        "borough": "Iron Docks",
+        "district": "Freight Harbor",
+        "coordinates": null,
+        "business_id": "havenwave",
+        "business_location_id": "havenwave-freight-harbor",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": null,
+      "prerequisites": [
+        "m074"
+      ],
+      "objectives": [
+        {
+          "id": "m075-01",
+          "type": "reach",
+          "description": "Meet Ortiz at the emergency coordination point",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Detective Lena Ortiz",
+          "text": "Tonight we keep people safe. Tomorrow we argue."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 97500,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "reach",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m076",
+      "chapter_id": "c08",
+      "title": "The Missing Crew",
+      "contact_id": "nina-serrano",
+      "location": {
+        "borough": "Iron Docks",
+        "district": "Blackwater",
+        "coordinates": null,
+        "business_id": "loopstop",
+        "business_location_id": "loopstop-blackwater",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": "rammont-forge",
+      "prerequisites": [
+        "m075"
+      ],
+      "objectives": [
+        {
+          "id": "m076-01",
+          "type": "escort",
+          "description": "Locate and escort a stranded maintenance crew",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Nina Serrano",
+          "text": "Count everyone before you leave."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 100000,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed",
+        "required_vehicle_destroyed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "escort",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m077",
+      "chapter_id": "c08",
+      "title": "Shelter Run",
+      "contact_id": "mara-voss",
+      "location": {
+        "borough": "Eastborough",
+        "district": "Eastgate",
+        "coordinates": null,
+        "business_id": "motor-shelf",
+        "business_location_id": "motor-shelf-eastgate",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": "rammont-forge-hd",
+      "prerequisites": [
+        "m076"
+      ],
+      "objectives": [
+        {
+          "id": "m077-01",
+          "type": "deliver",
+          "description": "Bring blankets and food to the shelter",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Mara Voss",
+          "text": "There is room for one more box."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 102500,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed",
+        "required_vehicle_destroyed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "deliver",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m078",
+      "chapter_id": "c08",
+      "title": "The Call Back",
+      "contact_id": "samir-bell",
+      "location": {
+        "borough": "Eastborough",
+        "district": "Foundry Heights",
+        "coordinates": null,
+        "business_id": "stream-district",
+        "business_location_id": "stream-district-foundry-heights",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": null,
+      "prerequisites": [
+        "m077"
+      ],
+      "objectives": [
+        {
+          "id": "m078-01",
+          "type": "interact",
+          "description": "Verify a late witness account",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Samir Bell",
+          "text": "I need confirmation, not another dramatic headline."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 105000,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "interact",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m079",
+      "chapter_id": "c08",
+      "title": "Before Dawn",
+      "contact_id": "eli-ward",
+      "location": {
+        "borough": "Crown Island",
+        "district": "Harbor Point",
+        "coordinates": null,
+        "business_id": "value-dock",
+        "business_location_id": "value-dock-harbor-point",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": "rammont-cargojet",
+      "prerequisites": [
+        "m078"
+      ],
+      "objectives": [
+        {
+          "id": "m079-01",
+          "type": "drive",
+          "description": "Transport relief staff across the reopened bridge",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Eli Ward",
+          "text": "First crossing of the morning. Make it count."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 107500,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed",
+        "required_vehicle_destroyed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "drive",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m080",
+      "chapter_id": "c08",
+      "title": "The Long Night",
+      "contact_id": "mara-voss",
+      "location": {
+        "borough": "Westport",
+        "district": "Brickhaven",
+        "coordinates": null,
+        "business_id": "lumagrid",
+        "business_location_id": "lumagrid-brickhaven",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": null,
+      "prerequisites": [
+        "m079"
+      ],
+      "objectives": [
+        {
+          "id": "m080-01",
+          "type": "interact",
+          "description": "Return to the apartment and check on the crew",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Mara Voss",
+          "text": "We made it through. That has to mean something."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 85000,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "interact",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m081",
+      "chapter_id": "c09",
+      "title": "Terms Sheet",
+      "contact_id": "celeste-wynn",
+      "location": {
+        "borough": "Crown Island",
+        "district": "Exchange District",
+        "coordinates": null,
+        "business_id": "linea-vale",
+        "business_location_id": "linea-vale-exchange-district",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": null,
+      "prerequisites": [
+        "m080"
+      ],
+      "objectives": [
+        {
+          "id": "m081-01",
+          "type": "collect",
+          "description": "Obtain the final settlement terms",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Celeste Wynn",
+          "text": "This is where promises become obligations."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 97500,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "collect",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m082",
+      "chapter_id": "c09",
+      "title": "The Old Office",
+      "contact_id": "dorian-vale",
+      "location": {
+        "borough": "Westport",
+        "district": "Millstone",
+        "coordinates": null,
+        "business_id": "slice-circuit",
+        "business_location_id": "slice-circuit-millstone",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": null,
+      "prerequisites": [
+        "m081"
+      ],
+      "objectives": [
+        {
+          "id": "m082-01",
+          "type": "interact",
+          "description": "Meet Dorian at his former office",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Dorian Vale",
+          "text": "I used to think this room made me important."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 100000,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "interact",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m083",
+      "chapter_id": "c09",
+      "title": "Restitution",
+      "contact_id": "nina-serrano",
+      "location": {
+        "borough": "Eastborough",
+        "district": "Union Terrace",
+        "coordinates": null,
+        "business_id": "cypress-kitchen",
+        "business_location_id": "cypress-kitchen-union-terrace",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": "kanzori-ridgeway",
+      "prerequisites": [
+        "m082"
+      ],
+      "objectives": [
+        {
+          "id": "m083-01",
+          "type": "deliver",
+          "description": "Deliver the approved compensation schedule",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Nina Serrano",
+          "text": "Make sure every name is on the list."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 102500,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed",
+        "required_vehicle_destroyed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "deliver",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m084",
+      "chapter_id": "c09",
+      "title": "A Clean Title",
+      "contact_id": "jonah-pike",
+      "location": {
+        "borough": "Northridge",
+        "district": "Northgate",
+        "coordinates": null,
+        "business_id": "fleet-lynx",
+        "business_location_id": "fleet-lynx-northgate",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": null,
+      "prerequisites": [
+        "m083"
+      ],
+      "objectives": [
+        {
+          "id": "m084-01",
+          "type": "collect",
+          "description": "Collect the garage ownership documents",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Jonah Pike",
+          "text": "No hidden partners this time."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 105000,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "collect",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m085",
+      "chapter_id": "c09",
+      "title": "The Last Witness",
+      "contact_id": "detective-lena-ortiz",
+      "location": {
+        "borough": "Northridge",
+        "district": "Cedar Park",
+        "coordinates": null,
+        "business_id": "trackside-subs",
+        "business_location_id": "trackside-subs-cedar-park",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": "hoshin-urbanette",
+      "prerequisites": [
+        "m084"
+      ],
+      "objectives": [
+        {
+          "id": "m085-01",
+          "type": "escort",
+          "description": "Escort the accountant to the final hearing",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Detective Lena Ortiz",
+          "text": "One more appearance and he can go home."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 107500,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed",
+        "required_vehicle_destroyed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "escort",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m086",
+      "chapter_id": "c09",
+      "title": "The Interview",
+      "contact_id": "samir-bell",
+      "location": {
+        "borough": "Crown Island",
+        "district": "Neon Quarter",
+        "coordinates": null,
+        "business_id": "harbor-bean",
+        "business_location_id": "harbor-bean-neon-quarter",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": null,
+      "prerequisites": [
+        "m085"
+      ],
+      "objectives": [
+        {
+          "id": "m086-01",
+          "type": "interact",
+          "description": "Choose how to describe Alex's role in the story",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Samir Bell",
+          "text": "You can be honest without making yourself the hero."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 110000,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "interact",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m087",
+      "chapter_id": "c09",
+      "title": "A Fair Fare",
+      "contact_id": "eli-ward",
+      "location": {
+        "borough": "Westport",
+        "district": "Old Junction",
+        "coordinates": null,
+        "business_id": "rivet-rail",
+        "business_location_id": "rivet-rail-old-junction",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": "narikawa-horizon",
+      "prerequisites": [
+        "m086"
+      ],
+      "objectives": [
+        {
+          "id": "m087-01",
+          "type": "drive",
+          "description": "Complete a fare for the first passenger from chapter one",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Eli Ward",
+          "text": "Same street. Different city, somehow."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 112500,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed",
+        "required_vehicle_destroyed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "drive",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m088",
+      "chapter_id": "c09",
+      "title": "Final Offer",
+      "contact_id": "celeste-wynn",
+      "location": {
+        "borough": "Crown Island",
+        "district": "Meridian Heights",
+        "coordinates": null,
+        "business_id": "orbit-gym",
+        "business_location_id": "orbit-gym-meridian-heights",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": null,
+      "prerequisites": [
+        "m087"
+      ],
+      "objectives": [
+        {
+          "id": "m088-01",
+          "type": "decision",
+          "description": "Choose a legitimate enterprise or underground influence",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Celeste Wynn",
+          "text": "You can own the company or own the favors."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 115000,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [
+        {
+          "id": "enterprise",
+          "set_flag": "m088_choice",
+          "value": "enterprise"
+        },
+        {
+          "id": "influence",
+          "set_flag": "m088_choice",
+          "value": "influence"
+        }
+      ],
+      "required_capabilities": [
+        "decision",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m089",
+      "chapter_id": "c09",
+      "title": "Goodbye Debt",
+      "contact_id": "dorian-vale",
+      "location": {
+        "borough": "Iron Docks",
+        "district": "Dockside",
+        "coordinates": null,
+        "business_id": "orbit-relay",
+        "business_location_id": "orbit-relay-dockside",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": null,
+      "prerequisites": [
+        "m088"
+      ],
+      "objectives": [
+        {
+          "id": "m089-01",
+          "type": "interact",
+          "description": "Resolve the remaining personal debt with Dorian",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Dorian Vale",
+          "text": "Whatever happens next, we are square."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 117500,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "interact",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m090",
+      "chapter_id": "c09",
+      "title": "Terms of Surrender",
+      "contact_id": "detective-lena-ortiz",
+      "location": {
+        "borough": "Crown Island",
+        "district": "Capital Square",
+        "coordinates": null,
+        "business_id": "crownstay",
+        "business_location_id": "crownstay-capital-square",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": "takamine-rallyfox-st",
+      "prerequisites": [
+        "m089"
+      ],
+      "objectives": [
+        {
+          "id": "m090-01",
+          "type": "deliver",
+          "description": "Submit the final signed agreement",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Detective Lena Ortiz",
+          "text": "The city will remember what you signed."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 95000,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed",
+        "required_vehicle_destroyed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "deliver",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m091",
+      "chapter_id": "c10",
+      "title": "Keys to Tomorrow",
+      "contact_id": "mara-voss",
+      "location": {
+        "borough": "Westport",
+        "district": "Brickhaven",
+        "coordinates": null,
+        "business_id": "fleet-harbor",
+        "business_location_id": "fleet-harbor-brickhaven",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": null,
+      "prerequisites": [
+        "m090"
+      ],
+      "objectives": [
+        {
+          "id": "m091-01",
+          "type": "interact",
+          "description": "Discuss the future of the apartment",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Mara Voss",
+          "text": "We could stay. We could finally leave."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 107500,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "interact",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m092",
+      "chapter_id": "c10",
+      "title": "The First Employee",
+      "contact_id": "jonah-pike",
+      "location": {
+        "borough": "Westport",
+        "district": "Millstone",
+        "coordinates": null,
+        "business_id": "triarch-sport",
+        "business_location_id": "triarch-sport-millstone",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": null,
+      "prerequisites": [
+        "m091"
+      ],
+      "objectives": [
+        {
+          "id": "m092-01",
+          "type": "interact",
+          "description": "Interview the garage's first new employee",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Jonah Pike",
+          "text": "Give someone the chance we never had."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 110000,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "interact",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m093",
+      "chapter_id": "c10",
+      "title": "Open for Business",
+      "contact_id": "celeste-wynn",
+      "location": {
+        "borough": "Northridge",
+        "district": "Northgate",
+        "coordinates": null,
+        "business_id": "meal-relay",
+        "business_location_id": "meal-relay-northgate",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": "kronenberg-k-class",
+      "prerequisites": [
+        "m092"
+      ],
+      "objectives": [
+        {
+          "id": "m093-01",
+          "type": "deliver",
+          "description": "Deliver the opening inventory to the new enterprise",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Celeste Wynn",
+          "text": "A business starts with the first customer."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 112500,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed",
+        "required_vehicle_destroyed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "deliver",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m094",
+      "chapter_id": "c10",
+      "title": "The Workers' Table",
+      "contact_id": "nina-serrano",
+      "location": {
+        "borough": "Iron Docks",
+        "district": "Freight Harbor",
+        "coordinates": null,
+        "business_id": "circuit-depot",
+        "business_location_id": "circuit-depot-freight-harbor",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": null,
+      "prerequisites": [
+        "m093"
+      ],
+      "objectives": [
+        {
+          "id": "m094-01",
+          "type": "interact",
+          "description": "Attend the workers' final meeting",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Nina Serrano",
+          "text": "We didn't win everything. We won enough to begin."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 115000,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "interact",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m095",
+      "chapter_id": "c10",
+      "title": "One Last Ride",
+      "contact_id": "eli-ward",
+      "location": {
+        "borough": "Crown Island",
+        "district": "Royal Park",
+        "coordinates": null,
+        "business_id": "build-dock",
+        "business_location_id": "build-dock-royal-park",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": "aurevik-aster-4",
+      "prerequisites": [
+        "m094"
+      ],
+      "objectives": [
+        {
+          "id": "m095-01",
+          "type": "drive",
+          "description": "Drive Eli along the original city route",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Eli Ward",
+          "text": "Remember when we thought the bridge was the hard part?"
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 117500,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed",
+        "required_vehicle_destroyed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "drive",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m096",
+      "chapter_id": "c10",
+      "title": "The Final Edition",
+      "contact_id": "samir-bell",
+      "location": {
+        "borough": "Crown Island",
+        "district": "Capital Square",
+        "coordinates": null,
+        "business_id": "meal-relay",
+        "business_location_id": "meal-relay-capital-square",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": null,
+      "prerequisites": [
+        "m095"
+      ],
+      "objectives": [
+        {
+          "id": "m096-01",
+          "type": "collect",
+          "description": "Collect the published account of the inquiry",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Samir Bell",
+          "text": "History is what survives the next news cycle."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 120000,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "collect",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m097",
+      "chapter_id": "c10",
+      "title": "No More Favors",
+      "contact_id": "dorian-vale",
+      "location": {
+        "borough": "Iron Docks",
+        "district": "Blackwater",
+        "coordinates": null,
+        "business_id": "northcup",
+        "business_location_id": "northcup-blackwater",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": null,
+      "prerequisites": [
+        "m096"
+      ],
+      "objectives": [
+        {
+          "id": "m097-01",
+          "type": "interact",
+          "description": "Settle the last outstanding obligation",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Dorian Vale",
+          "text": "For once, I am not asking for anything."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 122500,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "interact",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m098",
+      "chapter_id": "c10",
+      "title": "The Choice of a City",
+      "contact_id": "mara-voss",
+      "location": {
+        "borough": "Crown Island",
+        "district": "Harbor Point",
+        "coordinates": null,
+        "business_id": "market-mariner",
+        "business_location_id": "market-mariner-harbor-point",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": null,
+      "prerequisites": [
+        "m097"
+      ],
+      "objectives": [
+        {
+          "id": "m098-01",
+          "type": "decision",
+          "description": "Choose the final direction of Alex's life",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Mara Voss",
+          "text": "What do you want when nobody is telling you what to want?"
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 125000,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [
+        {
+          "id": "legitimate",
+          "set_flag": "m098_choice",
+          "value": "legitimate"
+        },
+        {
+          "id": "underground",
+          "set_flag": "m098_choice",
+          "value": "underground"
+        },
+        {
+          "id": "departure",
+          "set_flag": "m098_choice",
+          "value": "departure"
+        }
+      ],
+      "required_capabilities": [
+        "decision",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m099",
+      "chapter_id": "c10",
+      "title": "A New Address",
+      "contact_id": "mara-voss",
+      "location": {
+        "borough": "Westport",
+        "district": "Riverside",
+        "coordinates": null,
+        "business_id": "loopstop",
+        "business_location_id": "loopstop-riverside",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": null,
+      "prerequisites": [
+        "m098"
+      ],
+      "objectives": [
+        {
+          "id": "m099-01",
+          "type": "reach",
+          "description": "Visit the destination associated with the chosen ending",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Mara Voss",
+          "text": "This place is yours to choose."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 127500,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "reach",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    },
+    {
+      "id": "m100",
+      "chapter_id": "c10",
+      "title": "The Price of a City",
+      "contact_id": "mara-voss",
+      "location": {
+        "borough": "Westport",
+        "district": "Brickhaven",
+        "coordinates": null,
+        "business_id": "sonic-vale",
+        "business_location_id": "sonic-vale-brickhaven",
+        "business_role": "nearby_reference_only"
+      },
+      "vehicle_id": null,
+      "prerequisites": [
+        "m099"
+      ],
+      "objectives": [
+        {
+          "id": "m100-01",
+          "type": "interact",
+          "description": "Conclude the story and unlock post-campaign free roam",
+          "target_binding": null,
+          "required": true
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "Mara Voss",
+          "text": "The city collected its price. Now live your life."
+        },
+        {
+          "speaker": "Alex Mercer",
+          "text": "I understand. I will see it through."
+        }
+      ],
+      "reward_cents": 105000,
+      "failure_conditions": [
+        "player_incapacitated",
+        "required_objective_failed"
+      ],
+      "retry_policy": "restart_current_mission_without_duplicate_reward",
+      "choices": [],
+      "required_capabilities": [
+        "interact",
+        "mission_state",
+        "world_target_binding"
+      ],
+      "implementation_status": "design_only"
+    }
+  ],
+  "endings": [
+    {
+      "id": "legitimate",
+      "requires": {
+        "m098_choice": "legitimate"
+      },
+      "epilogue": "Alex builds a lawful enterprise with transparent accounts."
+    },
+    {
+      "id": "underground",
+      "requires": {
+        "m098_choice": "underground"
+      },
+      "epilogue": "Alex chooses an uneasy life of influence and obligations."
+    },
+    {
+      "id": "departure",
+      "requires": {
+        "m098_choice": "departure"
+      },
+      "epilogue": "Alex leaves Ironhaven and returns only by choice."
+    }
+  ],
+  "integration_notes": [
+    "All objectives require world target binding; coordinates and asset assignments are intentionally unresolved.",
+    "Business references are validated nearby landmarks, not guaranteed mission venues.",
+    "Earlier decisions persist as flags for future dialogue and economy integration; final decision selects one of three endings.",
+    "Generic Alex response is placeholder dialogue; contact lines are authored per mission."
+  ]
+}

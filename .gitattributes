@@ -15,3 +15,7 @@
 *.glb binary
 *.bin binary
 *.dds binary
+
+# Supplied provenance is byte-immutable, including its original line endings.
+# This overrides text auto-conversion for both JSON and archival text exports.
+content/ironhaven/** -text whitespace=cr-at-eol

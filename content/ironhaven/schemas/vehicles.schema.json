@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "currency": {
+      "type": "string"
+    },
+    "manufacturers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "design_reference": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "visual_identity": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "design_reference",
+          "id",
+          "name",
+          "visual_identity"
+        ]
+      }
+    },
+    "notes": {
+      "type": "string"
+    },
+    "schema_version": {
+      "type": "string"
+    },
+    "universe": {
+      "type": "string"
+    },
+    "vehicles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "acceleration_0_100_s": {
+            "type": "number"
+          },
+          "asset_id": {
+            "type": "null"
+          },
+          "curb_mass_kg": {
+            "type": "integer"
+          },
+          "drivetrain": {
+            "type": "string"
+          },
+          "horsepower": {
+            "type": "integer"
+          },
+          "id": {
+            "type": "string"
+          },
+          "implementation_status": {
+            "type": "string"
+          },
+          "manufacturer_id": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "powertrain": {
+            "type": "string"
+          },
+          "price_cents": {
+            "type": "integer"
+          },
+          "price_usd": {
+            "type": "integer"
+          },
+          "seats": {
+            "type": "integer"
+          },
+          "top_speed_kmh": {
+            "type": "integer"
+          },
+          "vehicle_class": {
+            "type": "string"
+          },
+          "visual_description": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "acceleration_0_100_s",
+          "asset_id",
+          "curb_mass_kg",
+          "drivetrain",
+          "horsepower",
+          "id",
+          "implementation_status",
+          "manufacturer_id",
+          "model",
+          "powertrain",
+          "price_cents",
+          "price_usd",
+          "seats",
+          "top_speed_kmh",
+          "vehicle_class",
+          "visual_description"
+        ]
+      }
+    }
+  },
+  "required": [
+    "currency",
+    "manufacturers",
+    "notes",
+    "schema_version",
+    "universe",
+    "vehicles"
+  ]
+}

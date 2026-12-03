@@ -1,0 +1,211 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "apps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "collection": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "color": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "icon": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "implementation_status": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "notification": {
+            "type": "object",
+            "properties": {
+              "event": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "event",
+              "text"
+            ]
+          },
+          "preview": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "label"
+              ]
+            }
+          },
+          "reference_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "required_capability": {
+            "type": "string"
+          },
+          "screens": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "required": [
+          "action",
+          "collection",
+          "color",
+          "description",
+          "icon",
+          "id",
+          "implementation_status",
+          "name",
+          "notification",
+          "preview",
+          "reference_ids",
+          "required_capability",
+          "screens",
+          "source"
+        ]
+      }
+    },
+    "device": {
+      "type": "string"
+    },
+    "integration": {
+      "type": "object",
+      "properties": {
+        "action_contract": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "response": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "request",
+            "response"
+          ]
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "action_contract",
+        "rules"
+      ]
+    },
+    "schema_version": {
+      "type": "string"
+    },
+    "source_sha256": {
+      "type": "object",
+      "properties": {
+        "ironhaven_brands": {
+          "type": "string"
+        },
+        "ironhaven_campaign": {
+          "type": "string"
+        },
+        "ironhaven_characters": {
+          "type": "string"
+        },
+        "ironhaven_economy": {
+          "type": "string"
+        },
+        "ironhaven_properties": {
+          "type": "string"
+        },
+        "ironhaven_public_services": {
+          "type": "string"
+        },
+        "ironhaven_radio": {
+          "type": "string"
+        },
+        "ironhaven_vehicles": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ironhaven_brands",
+        "ironhaven_campaign",
+        "ironhaven_characters",
+        "ironhaven_economy",
+        "ironhaven_properties",
+        "ironhaven_public_services",
+        "ironhaven_radio",
+        "ironhaven_vehicles"
+      ]
+    },
+    "universe": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "apps",
+    "device",
+    "integration",
+    "schema_version",
+    "source_sha256",
+    "universe"
+  ]
+}
