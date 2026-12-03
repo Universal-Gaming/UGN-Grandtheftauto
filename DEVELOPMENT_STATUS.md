@@ -5,7 +5,7 @@ shared Windows checkout. Base and latest pre-existing verified checkpoint:
 `1231757ae09d92d9e5b95cf6f7923886521492bf`. Main initially inspected at `664d7d2`;
 the separate graphics session subsequently committed through `e8e924f`.
 Latest locally verified gameplay implementation:
-`2024c325261f0b8aa1e572919ebd8c12e1f0517a` (64 source checks, 23 unit/integration
+`c94ee3fa9dd5e703a4fd71498f2c1dba521b1c0c` (64 source checks, 23 unit/integration
 tests, complete Chromium gameplay suite, checkpoint baseline and security gate).
 Initial implementation: `e54fd9375615c4c64f1b61a2d20050dc2e0c5a50`.
 Later documentation-only commits do not change that verified implementation.
@@ -100,6 +100,8 @@ launch the classic viewer from the original checkout server.
   and clocks, map/waypoint/GPS unavailability, mission interaction without input
   leakage, phone/ATM, shop/inventory, settings, saves/recovery/migration/import,
   repeated pause/resume, native driving/braking/exit, rebinding and mobile cancellation.
+  Fixed-step browser coverage also confirms actual IndexedDB autosaves are written
+  again after starting a new game, with the interval based on the new session clock.
 - Required gameplay browser asset requests and console/page errors: zero failures.
   Local model-texture blob URLs are permitted only for the preview's own origin;
   other external dependencies still fail the test. Screenshot capture holds the
@@ -123,8 +125,11 @@ launch the classic viewer from the original checkout server.
   and [Original City](https://github.com/Universal-Gaming/UGN-Grandtheftauto/actions/runs/47096987127).
   This includes fresh npm ci, source checks, unit tests, security audit, isolated
   build, actual Playwright Chromium, original baseline and screenshot artifacts.
-  The subsequent binding fix passes local unit/browser checks and will receive
-  its own remote checks when pushed. No deployment trigger added.
+  The binding fix also passed both remote checks at `f12b263`:
+  [Gameplay development](https://github.com/Universal-Gaming/UGN-Grandtheftauto/actions/runs/47097622029),
+  [Original City](https://github.com/Universal-Gaming/UGN-Grandtheftauto/actions/runs/47097622010).
+  The subsequent autosave reset fix passes the local Chromium suite and will
+  receive its own remote checks when pushed. No deployment trigger added.
 
 ## Evidence and remaining work
 
