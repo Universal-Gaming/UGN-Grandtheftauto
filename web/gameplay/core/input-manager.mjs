@@ -1,5 +1,6 @@
 export const DEFAULT_BINDINGS=Object.freeze({pause:'Escape',map:'KeyM',phone:'ArrowUp',inventory:'Tab',interact:'KeyE',secondary:'KeyF',forward:'KeyW',backward:'KeyS',left:'KeyA',right:'KeyD',sprint:'ShiftLeft',jump:'Space'});
 const continuous=new Set(['forward','backward','left','right','sprint','jump']);
+const validCode=code=>typeof code==='string'&&/^(Key[A-Z]|Digit[0-9]|Escape|Tab|Arrow(?:Up|Down|Left|Right)|Space|ShiftLeft|ControlLeft)$/.test(code);
 export function createInputManager({target=window,onAction=()=>{},adapter,getGamepads=()=>globalThis.navigator?.getGamepads?.()??[]}={}){
   const held=new Set(),bindings={...DEFAULT_BINDINGS},touch=new Set(),keyboard=new Set();let context='game',previousButtons=[],lastAxes='',disposed=false;
   const forward=()=>{if(adapter?.has('controls'))adapter.request('controls',{held:[...held]});};
@@ -9,7 +10,8 @@ export function createInputManager({target=window,onAction=()=>{},adapter,getGam
   function setTouch(action,pressed){if(!continuous.has(action)){if(pressed&&context==='game')onAction(action,{source:'touch'});return;}if(pressed&&context==='game'){touch.add(action);held.add(action);}else{touch.delete(action);if(!keyboard.has(action))held.delete(action);}forward();}
   return {held,bindings,setTouch,clear,
     setContext(value){context=value;clear();},
-    rebind(action,code){if(!Object.hasOwn(bindings,action)||typeof code!=='string'||!/^(Key[A-Z]|Digit[0-9]|Escape|Tab|Arrow(?:Up|Down|Left|Right)|Space|ShiftLeft|ControlLeft)$/.test(code)||Object.entries(bindings).some(([a,c])=>a!==action&&c===code))return {ok:false,message:'Choose an unused keyboard key.'};bindings[action]=code;clear();return {ok:true};},
+    rebind(action,code){if(!Object.hasOwn(bindings,action)||!validCode(code)||Object.entries(bindings).some(([a,c])=>a!==action&&c===code))return {ok:false,message:'Choose an unused keyboard key.'};bindings[action]=code;clear();return {ok:true};},
+    setBindings(value){if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).some(k=>!Object.hasOwn(DEFAULT_BINDINGS,k)))return {ok:false,message:'Invalid saved keybindings.'};const next={...DEFAULT_BINDINGS,...value};if(Object.values(next).some(c=>!validCode(c))||new Set(Object.values(next)).size!==Object.keys(next).length)return {ok:false,message:'Saved keybindings contain invalid or duplicate keys.'};Object.assign(bindings,next);clear();return {ok:true};},
     pollGamepad(){if(disposed)return;const pad=getGamepads().find(Boolean);if(!pad){if(lastAxes)clear();return;}const down=i=>!!pad.buttons[i]?.pressed;
       for(const [i,action] of (context==='game'?[[9,'pause'],[12,'phone'],[3,'interact'],[2,'inventory']]:[[9,'pause'],[1,'pause']]))if(down(i)&&!previousButtons[i])onAction(action,{source:'controller'});
       if(context==='menu'){
