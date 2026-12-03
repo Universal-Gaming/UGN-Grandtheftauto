@@ -1,22 +1,200 @@
 import assert from 'node:assert/strict';
-import {chromium} from 'playwright-core';
-import {spawn} from 'node:child_process';
-const server=spawn(process.execPath,['node_modules/http-server/bin/http-server','.','-p','4175','-c-1'],{stdio:'ignore'});
+import { mkdir, writeFile } from 'node:fs/promises';
+import { launchBrowser, servePublic } from './browser-support.mjs';
+import './original-physics.mjs';
+
+await mkdir('artifacts/original', { recursive: true });
+const server = await servePublic();
 let browser;
-try{
-for(let i=0;i<50;i++){try{if((await fetch('http://localhost:4175/web/menu.html')).ok)break;}catch{}await new Promise(r=>setTimeout(r,200));}
-browser=await chromium.launch({headless:true,args:['--no-sandbox','--enable-unsafe-swiftshader']});
-const page=await browser.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
-await page.route('https://cdn.jsdelivr.net/npm/three@0.185.1/build/**',route=>route.fulfill({path:'node_modules/three/build/'+new URL(route.request().url()).pathname.split('/').pop(),contentType:'application/javascript'}));
-await page.goto('http://localhost:4175/web/menu.html');await page.getByText('Original City — Play').click();await page.waitForFunction(()=>window.ugnCity?.renderer.info.render.calls>0);
-await page.keyboard.press('e');assert.equal(await page.evaluate(()=>ugnCity.state.driving),true);
-await page.keyboard.down('w');await page.waitForFunction(()=>ugnCity.state.speed>2);await page.keyboard.up('w');await page.keyboard.press('e');assert.equal(await page.evaluate(()=>ugnCity.state.driving),false);
-const before=await page.evaluate(()=>ugnCity.state.player.z);await page.keyboard.down('w');await page.waitForFunction(z=>ugnCity.state.player.z>z+.2,before);await page.keyboard.up('w');assert.deepEqual(errors,[]);assert.equal(await page.evaluate(()=>ugnCity.traffic.length),8);assert.equal(await page.evaluate(()=>ugnCity.pedestrians.length),12);
-const z=await page.evaluate(()=>ugnCity.pedestrians[0].z);await page.waitForFunction(z=>Math.abs(ugnCity.pedestrians[0].z-z)>.1,z);
-const mobile=await browser.newPage({hasTouch:true,isMobile:true,viewport:{width:800,height:450}});
-await mobile.route('https://cdn.jsdelivr.net/npm/three@0.185.1/build/**',route=>route.fulfill({path:'node_modules/three/build/'+new URL(route.request().url()).pathname.split('/').pop(),contentType:'application/javascript'}));
-await mobile.goto('http://localhost:4175/web/original/');await mobile.waitForFunction(()=>window.ugnCity?.renderer.info.render.calls>0);
-await mobile.getByRole('button',{name:'Enter or exit vehicle'}).tap();assert.equal(await mobile.evaluate(()=>ugnCity.state.driving),true);
-await mobile.getByRole('button',{name:'Enter or exit vehicle'}).tap();assert.equal(await mobile.evaluate(()=>ugnCity.state.driving),false);await mobile.close();
-console.log('PASS original city gameplay, ambient population and mobile interaction');
-}finally{await browser?.close();server.kill();}
+const failures = [];
+const evidence = { capturedAt: new Date().toISOString(), deploymentSubpath: '/UGN-Grandtheftauto/', checks: [] };
+
+function observe(page, label) {
+  page.on('pageerror', error => failures.push(`${label}: ${error.message}`));
+  page.on('console', message => { if (message.type() === 'error') failures.push(`${label}: ${message.text()}`); });
+  page.on('requestfailed', request => failures.push(`${label}: ${request.url()} ${request.failure()?.errorText}`));
+  page.on('response', response => { if (response.status() >= 400) failures.push(`${label}: HTTP ${response.status()} ${response.url()}`); });
+  page.on('request', request => {
+    if (!request.url().startsWith(server.url) && !/^(?:data:|blob:)/.test(request.url())) failures.push(`${label}: nonlocal runtime dependency ${request.url()}`);
+  });
+}
+
+async function ready(page) {
+  await page.waitForFunction(() => window.ugnCity?.ready === true && ugnCity.renderer.info.render.calls > 0, null, { timeout: 120000 });
+}
+
+const screenshot = (page, name) => page.screenshot({ path: `artifacts/original/${name}.png` });
+const position = page => page.evaluate(() => ({ x: ugnCity.state.player.x, z: ugnCity.state.player.z }));
+
+try {
+  browser = await launchBrowser();
+  const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+  page.setDefaultTimeout(30000);
+  observe(page, 'desktop');
+  await page.goto(server.url);
+  await screenshot(page, 'menu');
+  await page.locator('a[href="./original/"]').first().click();
+  await ready(page);
+  evidence.checks.push('public menu and GitHub Pages subpath load');
+
+  evidence.assets = await page.evaluate(() => {
+    let skinnedMeshes = 0, bones = 0, triangles = 0;
+    ugnCity.scene.traverse(object => {
+      if (object.isSkinnedMesh) { skinnedMeshes++; bones = Math.max(bones, object.skeleton.bones.length); }
+      if (object.isMesh) triangles += (object.geometry.index?.count ?? object.geometry.attributes.position?.count ?? 0) / 3;
+    });
+    return { skinnedMeshes, bones, triangles, traffic: ugnCity.traffic.length, pedestrians: ugnCity.pedestrians.length };
+  });
+  assert(evidence.assets.skinnedMeshes > 0, 'A loaded skinned character must be present in the scene.');
+  assert(evidence.assets.bones >= 15, 'The character must have an articulated humanoid skeleton.');
+  assert(evidence.assets.traffic > 0 && evidence.assets.pedestrians > 0, 'Ambient traffic and pedestrians must spawn.');
+  await screenshot(page, 'street');
+
+  // Bone changes and world movement are measured separately: moving an unanimated
+  // model must not pass the skeletal animation check.
+  const skeletonBefore = await page.evaluate(() => {
+    const samples = [];
+    ugnCity.playerModel.traverse(object => { if (object.isSkinnedMesh) samples.push(object.skeleton.bones.map(bone => bone.quaternion.toArray())); });
+    return samples;
+  });
+  const before = await position(page);
+  await page.keyboard.down('w');
+  await page.waitForFunction(before => Math.hypot(ugnCity.state.player.x - before.x, ugnCity.state.player.z - before.z) > 0.6, before);
+  const skeletonChanged = await page.evaluate(before => {
+    const samples = [];
+    ugnCity.playerModel.traverse(object => { if (object.isSkinnedMesh) samples.push(object.skeleton.bones.map(bone => bone.quaternion.toArray())); });
+    return samples.some((mesh, i) => mesh.some((quaternion, j) => quaternion.some((value, k) => Math.abs(value - (before[i]?.[j]?.[k] ?? value)) > 0.005)));
+  }, skeletonBefore);
+  await page.keyboard.up('w');
+  assert(skeletonChanged, 'The player skeleton must animate while walking.');
+  evidence.checks.push('walking and skeletal animation');
+
+  const orbitBefore = await page.evaluate(() => ugnCity.state.orbit);
+  await page.mouse.move(850, 330); await page.mouse.down(); await page.mouse.move(980, 355, { steps: 8 }); await page.mouse.up();
+  assert.notEqual(await page.evaluate(() => ugnCity.state.orbit), orbitBefore, 'Dragging must orbit the camera.');
+  evidence.checks.push('mouse orbit camera');
+
+  await page.keyboard.press('e');
+  await page.waitForFunction(() => ugnCity.state.driving === true);
+  const carBefore = await page.evaluate(() => ({ x: ugnCity.state.car.x, z: ugnCity.state.car.z, yaw: ugnCity.state.car.yaw }));
+  await page.keyboard.down('w');
+  await page.waitForFunction(() => ugnCity.state.speed > 2);
+  await page.waitForFunction(before => Math.hypot(ugnCity.state.car.x - before.x, ugnCity.state.car.z - before.z) > 0.3, carBefore);
+  await page.keyboard.down('a');
+  await page.waitForFunction(before => Math.abs(ugnCity.state.car.yaw - before) > 0.03, carBefore.yaw);
+  await page.keyboard.up('a'); await page.keyboard.up('w');
+  await screenshot(page, 'driving');
+  const speedBeforeBrake = await page.evaluate(() => Math.abs(ugnCity.state.speed));
+  await page.keyboard.down(' ');
+  await page.waitForFunction(speed => Math.abs(ugnCity.state.speed) < Math.min(1, speed * 0.5), speedBeforeBrake);
+  await page.keyboard.up(' ');
+  await page.keyboard.press('e');
+  await page.waitForFunction(() => ugnCity.state.driving === false);
+  evidence.checks.push('vehicle entry, acceleration, displacement, steering, braking and exit');
+
+  const npcBefore = await page.evaluate(() => ({ pedestrian: { x: ugnCity.pedestrians[0].x, z: ugnCity.pedestrians[0].z }, traffic: { x: ugnCity.traffic[0].x, z: ugnCity.traffic[0].z } }));
+  await page.waitForFunction(before => Math.hypot(ugnCity.pedestrians[0].x - before.pedestrian.x, ugnCity.pedestrians[0].z - before.pedestrian.z) > 0.1 && Math.hypot(ugnCity.traffic[0].x - before.traffic.x, ugnCity.traffic[0].z - before.traffic.z) > 0.1, npcBefore);
+  evidence.checks.push('pedestrian and traffic movement');
+
+  evidence.performance = await page.evaluate(async () => {
+    const intervals = []; let previous = performance.now(), previousFrame = ugnCity.metrics.renderedFrames;
+    const start = performance.now();
+    while (intervals.length < 40 && performance.now() - start < 15000) {
+      const now = await new Promise(resolve => requestAnimationFrame(resolve));
+      const frame = ugnCity.metrics.renderedFrames;
+      if (frame === previousFrame) continue;
+      intervals.push(now - previous); previous = now; previousFrame = frame;
+    }
+    if (!intervals.length) throw new Error('No rendered frames were observed during performance sampling.');
+    const sorted = [...intervals].sort((a, b) => a - b);
+    const mean = intervals.reduce((sum, value) => sum + value, 0) / intervals.length;
+    return { samples: intervals.length, meanFrameMs: +mean.toFixed(2), p50FrameMs: +sorted[Math.floor(sorted.length * .5)].toFixed(2), p95FrameMs: +sorted[Math.floor(sorted.length * .95)].toFixed(2), measuredFps: +(1000 / mean).toFixed(1), gameFrameMs: +ugnCity.metrics.frameMs.toFixed(2), preset: ugnCity.settings.preset, drawCalls: ugnCity.renderer.info.render.calls, triangles: ugnCity.renderer.info.render.triangles, userAgent: navigator.userAgent };
+  });
+
+  await page.getByRole('button', { name: 'Open settings', exact: true }).click();
+  await page.getByLabel('Graphics preset').selectOption('low');
+  assert.equal(await page.evaluate(() => ugnCity.settings.preset), 'low');
+  assert.equal(await page.evaluate(() => ugnCity.renderer.shadowMap.enabled), false);
+  assert(await page.evaluate(() => ugnCity.renderer.getPixelRatio() <= .75));
+  const lowResidency = await page.evaluate(() => ugnCity.world.chunks.filter(c => c.resident).length);
+  assert(lowResidency < 16, 'Low preset must limit district render residency.');
+  for (const preset of ['high', 'ultra']) {
+    await page.getByLabel('Graphics preset').selectOption(preset);
+    const before = await page.evaluate(() => ugnCity.metrics.renderedFrames);
+    await page.waitForFunction(before => ugnCity.metrics.renderedFrames > before + 1, before);
+  }
+  await page.getByLabel('Graphics preset').selectOption('medium');
+  await page.getByLabel('Weather', { exact: true }).selectOption('rain');
+  assert.equal(await page.evaluate(() => ugnCity.settings.weather), 'rain');
+  await page.getByRole('button', { name: 'Resume game', exact: true }).click();
+  await page.waitForFunction(() => ugnCity.scene.fog.density > .008);
+  await screenshot(page, 'rain');
+  await page.evaluate(() => ugnCity.applySettings({ weather: 'clear', hour: 23 }));
+  await page.waitForFunction(() => ugnCity.scene.background.getHex() === 0x101c2c);
+  await screenshot(page, 'night');
+  await page.evaluate(() => ugnCity.applySettings({ weather: 'clear', hour: 16 }));
+  evidence.checks.push('graphics settings, resolution scale, shadow toggle, rain and night lighting');
+
+  assert.equal(await page.evaluate(() => ugnCity.save()), true);
+  const saved = await position(page);
+  await page.goto(`${server.url}original/?continue=1`); await ready(page);
+  const restored = await position(page);
+  assert(Math.hypot(restored.x - saved.x, restored.z - saved.z) < .01, 'Continue must restore the saved world position after navigation.');
+  assert.equal(await page.evaluate(() => ugnCity.load()), true);
+  evidence.checks.push('save, continue and load persisted game');
+
+  const mobile = await browser.newPage({ hasTouch: true, isMobile: true, viewport: { width: 844, height: 390 }, deviceScaleFactor: 1 });
+  observe(mobile, 'mobile');
+  await mobile.goto(`${server.url}original/`); await ready(mobile);
+  const controllerStart = await position(mobile);
+  await mobile.evaluate(() => {
+    window.testPad = { axes: [0, -1, 0, 0], buttons: Array.from({ length: 16 }, () => ({ pressed: false, value: 0 })) };
+    Object.defineProperty(navigator, 'getGamepads', { configurable: true, value: () => [window.testPad] });
+  });
+  await mobile.waitForFunction(before => Math.hypot(ugnCity.state.player.x - before.x, ugnCity.state.player.z - before.z) > .3, controllerStart);
+  await mobile.evaluate(() => { window.testPad.axes[1] = 0; });
+  evidence.checks.push('emulated gamepad movement');
+  const movement = mobile.getByRole('button', { name: 'Move forward', exact: true });
+  const bounds = await movement.boundingBox(), touchStart = await position(mobile);
+  const touchSession = await mobile.context().newCDPSession(mobile);
+  await touchSession.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: bounds.x + bounds.width / 2, y: bounds.y + bounds.height / 2 }] });
+  await mobile.waitForFunction(before => Math.hypot(ugnCity.state.player.x - before.x, ugnCity.state.player.z - before.z) > .25, touchStart);
+  await touchSession.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await touchSession.detach();
+  evidence.checks.push('held touch movement');
+  const interact = mobile.getByRole('button', { name: 'Enter or exit vehicle', exact: true });
+  await interact.tap(); await mobile.waitForFunction(() => ugnCity.state.driving === true);
+  await interact.tap(); await mobile.waitForFunction(() => ugnCity.state.driving === false);
+  await screenshot(mobile, 'mobile');
+  evidence.checks.push('touchscreen vehicle interaction and mobile layout');
+  await mobile.close();
+
+  // This page intentionally loses a production model; expected network errors
+  // belong to this fault injection and are kept outside the normal error log.
+  const missing = await browser.newPage();
+  await missing.route('**/assets/player.glb', route => route.abort('failed'));
+  await missing.goto(`${server.url}original/`);
+  await missing.waitForFunction(() => typeof window.ugnCity?.error === 'string', null, { timeout: 120000 });
+  await missing.locator('#loading.error').waitFor({ state: 'visible' });
+  assert.match(await missing.locator('#loading-message').innerText(), /player\.glb.*reload/i);
+  assert.notEqual(await missing.evaluate(() => ugnCity.ready), true);
+  await screenshot(missing, 'missing-asset'); await missing.close();
+  evidence.checks.push('missing model produces actionable loading error without placeholder substitution');
+
+  assert.deepEqual([...new Set(failures)], [], 'Unexpected browser errors, missing assets or external runtime requests.');
+  evidence.errors = failures;
+  await writeFile('artifacts/original/results.json', JSON.stringify(evidence, null, 2));
+  console.log(`PASS original city: ${evidence.checks.join('; ')}.`);
+  console.log(`Measured browser performance: ${JSON.stringify(evidence.performance)}`);
+} catch (error) {
+  evidence.errors = failures; evidence.failure = error.stack;
+  for (const [index, page] of (browser?.contexts().flatMap(context => context.pages()) ?? []).entries()) {
+    await page.screenshot({ path: `artifacts/original/failure-${index}.png` }).catch(() => {});
+    evidence[`page${index}`] = await page.evaluate(() => ({ url: location.href, text: document.body.innerText })).catch(() => null);
+  }
+  await writeFile('artifacts/original/results.json', JSON.stringify(evidence, null, 2));
+  throw error;
+} finally {
+  await browser?.close();
+  await server.close();
+}

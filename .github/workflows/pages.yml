@@ -17,22 +17,32 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version: 22
-      - run: npm ci
-      - run: npx playwright-core install --with-deps chromium
-      - run: node test/original.mjs
-      - run: |
-          mkdir -p public/original
-          cp web/original/index.html web/original/city.mjs web/original/render.mjs public/original/
-          cp LICENSE public/LICENSE
-          cp web/menu.html public/menu.html
-          sed -i 's@<a href="./index.html">Classic GTA IV compatibility</a>@<p>Classic compatibility is available in the local repository only.</p>@' public/menu.html
-          cp public/menu.html public/index.html
-          test ! -e public/assets
-          test ! -e public/data
+          package-manager-cache: false
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Check JavaScript sources
+        run: npm run check
+      - name: Validate asset integrity and licensing
+        run: node tools/check-assets.mjs
+      - name: Audit dependencies
+        run: npm audit --audit-level=high
+      - name: Build the original game with its local runtime and assets
+        run: node tools/build-public.mjs
+      - name: Install test browser
+        run: npx playwright-core install --with-deps chromium
+      - name: Test the production build under a GitHub Pages subpath
+        run: node test/original.mjs
+      - name: Preserve browser verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pages-browser-evidence
+          path: artifacts/
+          if-no-files-found: ignore
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:

@@ -1,5 +1,20 @@
 # Liberty City browser map
 
+## UGN Original City and Windows edition
+
+This repository also includes **Port Meridian**, UGN's independently licensed
+browser sandbox. It runs without GTA IV files. Double-click `start-windows.cmd`
+in this checkout, or run `npm ci` and `npm run serve`, then visit
+<http://127.0.0.1:4174/>. Node.js 22+ is required. The same verified `public/`
+build is deployed to <https://universal-gaming.github.io/UGN-Grandtheftauto/>.
+
+See [Windows and GitHub synchronization](WINDOWS.md),
+[asset licenses](ASSET_LICENSES.md), and [development status](DEVELOPMENT_STATUS.md).
+The realistic-asset vertical slice is in development; the full master brief
+has not been completed. The upstream local viewer documentation follows.
+For that viewer, use `npm run serve:classic` after local extraction. Its
+proprietary game data remains ignored and is excluded from the public build.
+
 [![CI](https://github.com/luckeyfaraday/gta4-webmap/actions/workflows/ci.yml/badge.svg)](https://github.com/luckeyfaraday/gta4-webmap/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/code-MIT-7fffc4.svg)](LICENSE)
 
@@ -80,7 +95,7 @@ them locally, then start the static server:
 
 ```powershell
 npm run extract:world
-npm run serve
+npm run serve:classic
 ```
 
 Open <http://127.0.0.1:4174>.

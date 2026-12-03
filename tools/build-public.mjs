@@ -1,0 +1,72 @@
+import assert from 'node:assert/strict';
+import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { dirname, resolve, join, relative, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { validateAssets } from './check-assets.mjs';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const output = resolve(root, 'public');
+assert.equal(dirname(output), root, 'Build output must be directly inside the repository.');
+const manifest = await validateAssets();
+const threeRoot = resolve(root, 'node_modules/three');
+const threePackage = JSON.parse(await readFile(join(threeRoot, 'package.json'), 'utf8'));
+const project = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'));
+assert.equal(threePackage.version, project.dependencies.three, 'Run npm ci to install the pinned Three.js version.');
+await rm(output, { recursive: true, force: true });
+await mkdir(join(output, 'original/assets'), { recursive: true });
+
+// Only the original game's source and explicitly reviewed assets are publishable.
+// The classic viewer and extracted web/assets or web/data are never copied.
+const original = join(root, 'web/original');
+for (const entry of await readdir(original, { withFileTypes: true })) {
+  if (entry.isFile() && /\.(?:html|mjs|js|css|json)$/.test(entry.name)) {
+    let contents = await readFile(join(original, entry.name), 'utf8');
+    contents = contents.replaceAll(`https://cdn.jsdelivr.net/npm/three@${threePackage.version}/build/three.module.js`, '../vendor/three/build/three.module.js');
+    await writeFile(join(output, 'original', entry.name), contents);
+  }
+}
+for (const asset of manifest.assets) {
+  const target = resolve(output, 'original/assets', asset.path);
+  assert(!relative(join(output, 'original/assets'), target).startsWith(`..${sep}`), 'Invalid asset output.');
+  await mkdir(dirname(target), { recursive: true });
+  await cp(join(original, 'assets', asset.path), target);
+}
+await cp(join(original, 'assets/manifest.json'), join(output, 'original/assets/manifest.json'));
+await mkdir(join(output, 'vendor/three'), { recursive: true });
+await cp(join(threeRoot, 'build'), join(output, 'vendor/three/build'), { recursive: true });
+// Copy the addon import closure rather than redistributing unrelated editors,
+// physics engines, UI libraries and other example dependencies.
+const addonRoot = join(threeRoot, 'examples/jsm');
+const addons = new Set();
+async function copyAddon(path) {
+  if (addons.has(path)) return;
+  addons.add(path);
+  const contents = await readFile(join(addonRoot, path), 'utf8');
+  const target = join(output, 'vendor/three/examples/jsm', path);
+  await mkdir(dirname(target), { recursive: true });
+  await writeFile(target, contents);
+  for (const match of contents.matchAll(/(?:\bfrom\s*|\bimport\s*\()\s*['"]([^'"]+)['"]/g)) {
+    if (match[1].startsWith('.') && match[1].endsWith('.js')) {
+      const dependency = relative(addonRoot, resolve(addonRoot, dirname(path), match[1]));
+      assert(!dependency.startsWith('..'), 'Addon import escapes the runtime directory.');
+      await copyAddon(dependency);
+    }
+  }
+}
+for (const file of await readdir(original)) {
+  if (!/\.(?:mjs|js)$/.test(file)) continue;
+  const source = await readFile(join(original, file), 'utf8');
+  for (const match of source.matchAll(/from\s*['"]three\/addons\/([^'"]+)['"]/g)) await copyAddon(match[1]);
+}
+for (const decoder of ['basis', 'draco']) {
+  await cp(join(addonRoot, 'libs', decoder), join(output, 'vendor/three/examples/jsm/libs', decoder), { recursive: true });
+}
+await cp(join(threeRoot, 'LICENSE'), join(output, 'vendor/three/LICENSE'));
+await cp(join(root, 'THIRD_PARTY_LICENSES'), join(output, 'THIRD_PARTY_LICENSES'), { recursive: true });
+for (const file of ['LICENSE', 'ASSET_NOTICE.md', 'ASSET_LICENSES.md']) await cp(join(root, file), join(output, file));
+let menu = await readFile(join(root, 'web/menu.html'), 'utf8');
+menu = menu.replace(/<a\b(?=[^>]*(?:data-classic-link|href=["']\.\/index\.html["']))[^>]*>[\s\S]*?<\/a>/gi, '<p>Classic Map Viewer is available from the Windows checkout with your own legally installed game assets.</p>');
+await writeFile(join(output, 'menu.html'), menu);
+await writeFile(join(output, 'index.html'), menu);
+await writeFile(join(output, '.nojekyll'), '');
+console.log(`Built the licensed public game in ${output}; Three.js ${threePackage.version} is bundled locally.`);

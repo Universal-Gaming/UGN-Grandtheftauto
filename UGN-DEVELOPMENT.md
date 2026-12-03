@@ -3,7 +3,9 @@
 UGN's browser-first open-world project builds on [GTA IV WebMap](https://github.com/luckeyfaraday/gta4-webmap) by Luckey Faraday. Preserve LICENSE and ASSET_NOTICE.md.
 
 ## First milestone
-On Windows, clone this repository directly inside a legally installed GTA IV Complete Edition directory. Use Node.js 22+, .NET 8 and Chrome or Edge. Run setup.ps1, npm run check, npm run extract:world, and npm run serve. Open http://127.0.0.1:4174. Extract optional player, vehicles, peds and navigation data using the upstream README before testing gameplay.
+For the independently licensed original game, use Node.js 22+ and double-click `start-windows.cmd`. See [WINDOWS.md](WINDOWS.md) and [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md) for tested implementation and exact remaining milestones.
+
+For the preserved classic viewer only, clone directly inside a legally installed GTA IV Complete Edition directory. Use Node.js 22+, .NET 8 and Chrome or Edge. Run setup.ps1, npm run check, npm run extract:world, and npm run serve:classic. Extract optional player, vehicles, peds and navigation data using the upstream README before testing classic gameplay.
 
 ## Acceptance gates
 - Source checks pass.

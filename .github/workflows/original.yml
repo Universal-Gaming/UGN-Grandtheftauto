@@ -6,12 +6,22 @@ jobs:
   gameplay:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version: 22
+          package-manager-cache: false
       - run: npm ci
-      - run: node --check web/original/render.mjs
-      - run: node --check web/original/city.mjs
+      - run: npm run check
+      - run: node tools/check-assets.mjs
+      - run: npm audit --audit-level=high
+      - run: node tools/build-public.mjs
       - run: npx playwright-core install --with-deps chromium
       - run: node test/original.mjs
+      - name: Preserve browser verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: original-browser-evidence
+          path: artifacts/
+          if-no-files-found: ignore

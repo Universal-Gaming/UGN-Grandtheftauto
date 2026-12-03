@@ -11,6 +11,7 @@ artifacts/
 .claude/worktrees/
 *.log
 coverage/
+public/
 
 # Local configuration and editor/OS metadata
 .env

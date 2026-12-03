@@ -1,39 +1,12 @@
-name: Apply verified dependency repair
+name: Retired artifact dependency apply
 on:
-  push:
-    paths: ['.github/workflows/apply-dependency-repair.yml']
   workflow_dispatch:
-permissions:
-  contents: write
-  actions: read
+permissions: {}
 jobs:
-  apply:
+  retired:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
-        with:
-          ref: main
-      - uses: actions/setup-node@v6
-        with:
-          node-version: 22
-      - name: Recover exact tested artifact
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Refuse obsolete dependency artifact
         run: |
-          gh api repos/Universal-Gaming/UGN-Grandtheftauto/actions/artifacts/15710212246/zip > /tmp/repair.zip
-          echo '5a0593ddfae5a7014cee6d772686342a21d88bf4c059860ef9088668c55c6f14  /tmp/repair.zip' | sha256sum -c -
-          unzip -o /tmp/repair.zip package.json package-lock.json
-      - run: npm ci
-      - run: npm audit --audit-level=high
-      - run: npm run check
-      - run: npx playwright-core install --with-deps chromium
-      - run: node test/original.mjs
-      - name: Commit verified files
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add package.json package-lock.json
-          if ! git diff --cached --quiet; then
-            git commit -m 'Apply tested dependency security repair'
-            git push origin HEAD:main
-          fi
+          echo "::error::This one-off artifact apply workflow is retired. Run the Dependency repair workflow to generate a fresh tested artifact, review its dependency changes against current main, and commit them through the normal tested development process. No files were downloaded or changed."
+          exit 1

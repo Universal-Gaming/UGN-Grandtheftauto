@@ -15,6 +15,7 @@ jobs:
       - run: npm audit fix
         continue-on-error: true
       - run: npm run check
+      - run: node tools/build-public.mjs
       - run: npx playwright-core install --with-deps chromium
       - run: node test/original.mjs
       - uses: actions/upload-artifact@v4

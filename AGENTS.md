@@ -1,5 +1,25 @@
 # Agent development guide
 
+## UGN Original City in this Windows checkout
+
+The public original game is in `web/original/` and does not require GTA IV.
+Read `MASTER_DEVELOPMENT_PROMPT.md` and `DEVELOPMENT_STATUS.md` for the current
+brief, evidence and outstanding work. The requested Windows checkout and
+`Universal-Gaming/UGN-Grandtheftauto` share one Git history. At verified
+milestones, commit and push the tested changes, then verify the remote commit
+and Pages workflow. Never force-push or silently overwrite uncommitted work.
+
+Run `npm ci`, `npm run check`, `npm run check:assets`, `npm run build`, and
+`npm run test:original` for original-mode changes. Double-click
+`start-windows.cmd` to serve the same public build locally. `npm run serve`
+serves that build; `npm run serve:classic` retains the upstream viewer.
+Only independently licensed media in `web/original/assets/`, with SHA256 and
+source/author/license records, can enter the public build. Preserve all notices
+in `THIRD_PARTY_LICENSES/`. Do not commit generated screenshots or `public/`.
+
+The upstream classic-viewer guide follows. Its installation-directory and
+extraction requirements apply only to classic mode.
+
 This project is a local Three.js viewer and extraction pipeline for a legally
 installed copy of GTA IV: The Complete Edition. Agents must not commit game
 files, extracted assets, or generated test evidence. Runtime and visual
