@@ -1,0 +1,35 @@
+name: Gameplay development
+on:
+  push:
+    branches: [ugn-gameplay-ui]
+  pull_request:
+    paths:
+      - 'web/gameplay/**'
+      - 'test/gameplay*'
+      - 'tools/*gameplay*'
+      - '.github/workflows/gameplay.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run check
+      - run: node --test test/gameplay-core.test.mjs
+      - run: npm audit --audit-level=high
+      - run: node tools/build-gameplay.mjs
+      - run: npx playwright-core install --with-deps chromium
+      - run: node test/gameplay-browser.mjs
+      - run: node test/gameplay-baseline.mjs
+      - name: Preserve local gameplay verification
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gameplay-browser-evidence
+          path: artifacts/gameplay/
+          if-no-files-found: warn
