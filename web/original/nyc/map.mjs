@@ -55,7 +55,7 @@ export function drawNYCMap(ctx, settings, world) {
   if (expanded) {
     ctx.fillStyle = '#d9ece3'; ctx.font = '11px system-ui'; ctx.textAlign = 'center';
     for (const borough of world.boroughMap.boroughs) { const [x, z] = point({ x: (borough.bounds[0] + borough.bounds[2]) / 2, z: (borough.bounds[1] + borough.bounds[3]) / 2 }); ctx.fillText(borough.name, x, z); }
-    ctx.textAlign = 'left'; ctx.fillStyle = '#a9cabc'; ctx.fillText('Five borough boundaries · highlighted area contains generated tiles', 12, height - 12);
+    ctx.textAlign = 'left'; ctx.fillStyle = '#a9cabc'; ctx.fillText('Five borough boundaries', 12, height - 26); ctx.fillText('Highlight: generated tiles only', 12, height - 12);
   }
   ctx.restore();
 }
