@@ -5,7 +5,7 @@ shared Windows checkout. Base and latest pre-existing verified checkpoint:
 `1231757ae09d92d9e5b95cf6f7923886521492bf`. Main initially inspected at `664d7d2`;
 the separate graphics session subsequently committed through `e8e924f`.
 Latest locally verified gameplay implementation:
-`c94ee3fa9dd5e703a4fd71498f2c1dba521b1c0c` (64 source checks, 23 unit/integration
+`60fdd660da452799ec90b224c050c488cf0dd84a` (64 source checks, 24 unit/integration
 tests, complete Chromium gameplay suite, checkpoint baseline and security gate).
 Initial implementation: `e54fd9375615c4c64f1b61a2d20050dc2e0c5a50`.
 Later documentation-only commits do not change that verified implementation.
@@ -89,8 +89,9 @@ launch the classic viewer from the original checkout server.
 ## Actual checks on 2026-12-03
 
 - `npm run check`: passed (source file count recorded by the command).
-- `node --test test/gameplay-core.test.mjs`: 23 tests passing, including atomic
-  restoration of swapped bindings. The browser also verifies binding persistence.
+- `node --test test/gameplay-core.test.mjs`: 24 tests passing, including atomic
+  restoration of swapped bindings and repeat-purchase receipt handling. The
+  browser also verifies binding persistence and two successive shop purchases.
 - `node tools/build-gameplay.mjs`: passed, isolated output under ignored artifacts.
 - `node test/gameplay-browser.mjs`: passed using installed Chromium Edge
   `158.0.4370.45`, desktop 1440×900 and touch landscape 844×390. The same full
