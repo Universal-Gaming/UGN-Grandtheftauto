@@ -74,6 +74,29 @@ the current display tick, preventing a 60 FPS limit from becoming 50 FPS on a
 100 Hz display. The full hardware browser suite passed again after this fix;
 its evidence is preserved in `artifacts/hardware-renderer-results.json`.
 
+The next Linux run reached and passed screenshots, movement, driving and
+population checks, then exposed headless-shell scrolling timeouts when opening
+the pause menu. Pause now holds the rendered scene and redraws only when a
+setting or viewport changes. QA uses the documented full Chromium headless
+channel (matching normal Chrome/Edge behavior) and real pointer coordinates for
+the fixed pause button. Jobs are bounded to 15 minutes. Escape handles focused
+menu controls and resume returns focus to the game canvas. Full-map centering
+and the driving heading indicator were corrected as part of this input review.
+The browser mode is described in the [official Playwright browser documentation](https://playwright.dev/docs/browsers#chromium-new-headless-mode).
+
+Full Chromium 151 also exposed its documented no-store/stream reporting bug:
+model bodies parsed successfully but DevTools reported some as ERR_ABORTED.
+The static test server now sends explicit Content-Length and no-cache
+revalidation, rather than the test-only no-store policy. Network failures remain
+strict, including aborted requests; none are silently filtered. See the
+[upstream reproduction](https://github.com/microsoft/playwright/issues/42742).
+
+The final full Chromium 151 hardware suite passed all checks, including focused
+pause controls / Escape resume, without any browser or request errors after
+the cache-policy correction. Its 40-frame warm sample on RTX 4060 Laptop was
+16.60 ms mean / 20.10 ms p95 (about 60.3 FPS); startup was slower. Evidence is
+preserved separately in `artifacts/chromium151-hardware-results.json`.
+
 ## Known limits and next executable task
 
 The full master brief remains open. The driver is hidden while seated; there is no seated rig pose. Sprinting accelerates the walk clip, and jumping moves the model without an authored jump clip. Two imported buildings repeat across a simple grid. Bounds use a collision envelope, not mesh-accurate vehicle physics. All model media are CC0 with individually recorded source evidence; model copyrights, decoder licenses and upstream MIT attribution are preserved.
@@ -84,4 +107,6 @@ Next: author and verify realistic run/jump/enter/drive animation clips for this 
 
 - Baseline: [`664d7d26939c3c2114658a7dc8350e7c347ba64a`](https://github.com/Universal-Gaming/UGN-Grandtheftauto/commit/664d7d26939c3c2114658a7dc8350e7c347ba64a).
 - Verified implementation: [`ddafcd0d79e6f3abaf55e6bc90044315fe360313`](https://github.com/Universal-Gaming/UGN-Grandtheftauto/commit/ddafcd0d79e6f3abaf55e6bc90044315fe360313), including the tests and evidence described above.
+- Initial software GPU capture/frame timing correction: [`e8e924fe6f884f9dcae3872af8b7fd125d197241`](https://github.com/Universal-Gaming/UGN-Grandtheftauto/commit/e8e924fe6f884f9dcae3872af8b7fd125d197241). The remaining Linux menu issue from that revision is addressed by the pause/full-Chromium correction above; consult the latest workflow result before describing public deployment as verified.
+- Verified pause/input/full-Chromium and test-server correction: [`41853cd01c20b5a9b78803fd74a4d41ac34bc1e4`](https://github.com/Universal-Gaming/UGN-Grandtheftauto/commit/41853cd01c20b5a9b78803fd74a4d41ac34bc1e4). The public build retains every licensed asset and strict error checking; no gameplay assertions were skipped to make the gate pass.
 - The live deployment is gated by the [Original City Pages workflow](https://github.com/Universal-Gaming/UGN-Grandtheftauto/actions/workflows/pages.yml). Check its latest main-branch run when matching a commit to https://universal-gaming.github.io/UGN-Grandtheftauto/; a source push alone is not deployment success.
