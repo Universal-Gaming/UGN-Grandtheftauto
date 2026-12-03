@@ -97,6 +97,17 @@ the cache-policy correction. Its 40-frame warm sample on RTX 4060 Laptop was
 16.60 ms mean / 20.10 ms p95 (about 60.3 FPS); startup was slower. Evidence is
 preserved separately in `artifacts/chromium151-hardware-results.json`.
 
+The first Pages deployment succeeded at `a649a66ee7ff59be04c72f1b57f780bdaea8b037`.
+A separate Linux run still timed out measuring controls while its software GPU
+was saturated. Software-only gameplay QA now uses an explicit 800×450 viewport;
+hardware QA keeps 1280×720. The test holds the last rendered frame only while
+measuring UI, then sends real mouse/touch input and resumes simulation. Camera
+input coordinates scale with viewport size, and vehicle interaction has its own
+nearby starting position after the walking assertion. No gameplay assertion or
+licensed asset was removed. Tall pause menus align to the top of their scroll
+container. The complete hardware suite passed again; evidence is in
+`artifacts/final-hardware-results.json` (short warm sample about 59.3 FPS).
+
 ## Known limits and next executable task
 
 The full master brief remains open. The driver is hidden while seated; there is no seated rig pose. Sprinting accelerates the walk clip, and jumping moves the model without an authored jump clip. Two imported buildings repeat across a simple grid. Bounds use a collision envelope, not mesh-accurate vehicle physics. All model media are CC0 with individually recorded source evidence; model copyrights, decoder licenses and upstream MIT attribution are preserved.
@@ -109,4 +120,5 @@ Next: author and verify realistic run/jump/enter/drive animation clips for this 
 - Verified implementation: [`ddafcd0d79e6f3abaf55e6bc90044315fe360313`](https://github.com/Universal-Gaming/UGN-Grandtheftauto/commit/ddafcd0d79e6f3abaf55e6bc90044315fe360313), including the tests and evidence described above.
 - Initial software GPU capture/frame timing correction: [`e8e924fe6f884f9dcae3872af8b7fd125d197241`](https://github.com/Universal-Gaming/UGN-Grandtheftauto/commit/e8e924fe6f884f9dcae3872af8b7fd125d197241). The remaining Linux menu issue from that revision is addressed by the pause/full-Chromium correction above; consult the latest workflow result before describing public deployment as verified.
 - Verified pause/input/full-Chromium and test-server correction: [`41853cd01c20b5a9b78803fd74a4d41ac34bc1e4`](https://github.com/Universal-Gaming/UGN-Grandtheftauto/commit/41853cd01c20b5a9b78803fd74a4d41ac34bc1e4). The public build retains every licensed asset and strict error checking; no gameplay assertions were skipped to make the gate pass.
+- Verified bounded software-QA fixtures and menu alignment: [`4589f5d422403c5261c48a0f33999aba39e4f7da`](https://github.com/Universal-Gaming/UGN-Grandtheftauto/commit/4589f5d422403c5261c48a0f33999aba39e4f7da).
 - The live deployment is gated by the [Original City Pages workflow](https://github.com/Universal-Gaming/UGN-Grandtheftauto/actions/workflows/pages.yml). Check its latest main-branch run when matching a commit to https://universal-gaming.github.io/UGN-Grandtheftauto/; a source push alone is not deployment success.
