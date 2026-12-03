@@ -35,13 +35,38 @@ try {
     assert(result?.ok,`${control.name}: ${result?.message}`);
     const start=await page.evaluate(()=>ugnCity.metrics.renderedFrames);
     await page.waitForFunction(n=>ugnCity.metrics.renderedFrames>n+2,start,{timeout:120000});
-    const state=await page.evaluate(()=>({world:ugnCity.world.snapshot(),geometry:ugnCity.renderer.info.memory,position:{...ugnCity.state.player}}));
+    await page.waitForFunction(()=>{const s=ugnCity.world.snapshot();return s.activeRequests===0 && s.queuedTiles===0;},null,{timeout:120000});
+    await page.evaluate(()=>{ugnCity.metrics.frames.length=0;});
+    const sample=await page.evaluate(()=>({frames:ugnCity.metrics.renderedFrames,time:performance.now()}));
+    await page.waitForFunction(n=>ugnCity.metrics.renderedFrames>n+30,sample.frames,{timeout:120000});
+    const state=await page.evaluate(start=>({world:ugnCity.world.snapshot(),geometry:ugnCity.renderer.info.memory,position:{...ugnCity.state.player},metrics:{fps:ugnCity.metrics.fps,frameMs:ugnCity.metrics.frameMs,wallFps:(ugnCity.metrics.renderedFrames-start.frames)*1000/(performance.now()-start.time),drawCalls:ugnCity.metrics.drawCalls,triangles:ugnCity.metrics.triangles},gpu:ugnCity.gpuName,preset:ugnCity.settings.preset}),sample);
+    assert(state.metrics.wallFps<=66,'The configured60FPS cap must not over-render.');
     assert(state.world.residentBuildings>0 && state.world.directedRoadEdges>0);
     assert(state.world.residentTiles<=25 && !state.world.budgetExceeded);
     await page.evaluate(()=>{ugnCity.captureFrame=true;});
     await page.screenshot({path:`artifacts/citywide-browser/${control.name.replaceAll(' ','-')}.png`,timeout:60000});
     await page.evaluate(()=>{ugnCity.captureFrame=false;});
     evidence.checks.push({borough:control.name,sourceNode:selected.id,result,state});
+    if(control.name==='Bronx') {
+      const restored=await page.evaluate(async()=>{
+        ugnCity.setPaused(true); Object.assign(ugnCity.state,{money:0,health:72,stamina:23});
+        const expected={...ugnCity.state.player};ugnCity.save();Object.assign(ugnCity.state,{money:250,stamina:100});
+        const ok=await ugnCity.load(), result={ok,money:ugnCity.state.money,stamina:ugnCity.state.stamina,health:ugnCity.state.health,driving:ugnCity.state.driving,ground:ugnCity.world.groundHeight(ugnCity.state.player.x,ugnCity.state.player.z),error:Math.hypot(ugnCity.state.player.x-expected.x,ugnCity.state.player.z-expected.z)};
+        ugnCity.setPaused(false);return result;
+      });
+      assert(restored.ok && restored.money===0 && restored.stamina===23 && restored.health===72 && !restored.driving && restored.ground!==null && restored.error<.01);
+      evidence.onFootRestore=restored;
+    }
+    if(control.name==='Brooklyn') {
+      const restored=await page.evaluate(async()=>{
+        ugnCity.setPaused(true); const expected={...ugnCity.state.player},spawn=ugnCity.world.manifest.spawn;
+        ugnCity.state.car={x:expected.x,z:expected.z,yaw:expected.yaw};ugnCity.state.player={x:spawn.x,z:spawn.z,yaw:spawn.yaw,y:0,vy:0};ugnCity.state.driving=true;
+        ugnCity.save();ugnCity.state.driving=false;const ok=await ugnCity.load();
+        const result={ok,driving:ugnCity.state.driving,ground:ugnCity.world.groundHeight(ugnCity.state.car.x,ugnCity.state.car.z),error:Math.hypot(ugnCity.state.car.x-expected.x,ugnCity.state.car.z-expected.z)};
+        ugnCity.setPaused(false);return result;
+      });
+      assert(restored.ok && restored.driving && restored.ground!==null && restored.error<.01);evidence.drivingRestore=restored;
+    }
   }
   assert.deepEqual(errors,[]);evidence.status='passed';
 } catch(error) {evidence.status='failed';evidence.failure=error.stack;throw error;}

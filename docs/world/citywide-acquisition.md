@@ -6,6 +6,8 @@ the normal Git checkout contains the reproducible tools and the small public
 verification region. This work does not publish the large world or provision
 hosting. The development branch is `codex/nyc-world-foundation-20261203`, based on
 `e4cd763128e86329761704845f23296bd18b842d` before this implementation checkpoint.
+The pipeline code was committed and pushed in verified checkpoint
+`a3d427521745a99a22884c79b499e0f17f7225bc`; the generated city remains local.
 
 ## Verified acquisition, 3 December 2026
 
@@ -145,19 +147,70 @@ Remove-Item Env:UGN_WORLD_SOURCE_DIR
 ```
 
 This selects the local citywide assets for a Windows development build. The
-default build continues to use the small verified public foundation. The ignored
-compiled city, source exports, screenshots and `public/` must not enter normal
-Git commits. Public release and large-asset hosting require separate authorization.
+default build continues to use the small verified public foundation. The Windows
+launcher selects a completed local citywide manifest when available, while an
+explicit `UGN_WORLD_SOURCE_DIR` takes precedence. The ignored compiled city,
+source exports, screenshots and `public/` must not enter normal Git commits.
+Public release and large-asset hosting require separate authorization.
 
 ## Compilation checkpoint
 
-The completed full source download and complete citywide DEM are verified above.
-Full city compilation is running in this implementation session. Its expected
-rectangular tile extent is **33,672** base tiles; the authoritative source land
-area is **782.557571 km²** and municipal area including water is
-**1,212.840672 km²**. Rectangular tile area is not a land-area or completed-game
-measurement. Final generated counts, byte totals, validation and next executable
-task are recorded after the compilation checkpoint completes.
+All **144 chunks completed**, producing **33,672** base tiles with zero missing
+tiles in the acquired rectangle. Full validation passed on 3 December 2026;
+the exact JSON output is in `artifacts/nyc-citywide/validation.json`.
+
+| Borough | Source buildings | Retained source footprints | Excluded official placeholders |
+| --- | ---: | ---: | ---: |
+| Manhattan | 45,171 | 45,166 | 5 |
+| Bronx | 104,268 | 104,264 | 4 |
+| Brooklyn | 330,098 | 330,094 | 4 |
+| Queens | 460,940 | 460,925 | 15 |
+| Staten Island | 142,437 | 142,430 | 7 |
+| **Total** | **1,082,914** | **1,082,879** | **35** |
+
+The 35 omitted records are source feature-code `1003` placeholder triangles;
+they are not substituted with fictional buildings. All other source footprints
+were retained. The output has **136,909 road geometry parts**, of which
+**109,780** meet the current supported driving criteria, and **171,195** directed
+navigation edges. Geometry-part counts are distinct from source record counts.
+There are **1,082,188 Tier C** building parts and **691 Tier D** parts; Tier A/B
+models are not yet imported. All generated facades remain marked estimates.
+
+The authoritative source land area is **782.557571 km²**, with total municipal
+area including water of **1,212.840672 km²**. The complete bounding rectangle is
+**2,206.728192 km²**; that includes cells outside NYC land and is not a land-area
+or completed-game measurement. DCP land masking applies to every terrain tile.
+
+Master manifest:
+`artifacts/nyc-citywide/compiled/manifest.json`
+
+SHA256:
+`e7b45f0961db5a50a522e45ccffe9e871a211f0e617ebed11d974588553e4029`
+
+Asset receipts:
+
+- Canonical JSON assets, excluding the master manifest: **1,331,442,550 bytes**.
+- Checked gzip tile alternatives: **296,621,497 bytes**.
+- Canonical plus gzip alternatives: **1,628,064,047 bytes**.
+- Master manifest: **16,579,178 bytes**.
+- Total compiled files including that manifest: **1,644,643,225 bytes**.
+
+The complete validator read every canonical tile and its compressed alternative,
+verified their SHA256 and byte counts, checked every retained footprint ring and
+source street vertex, and found no repeated building or road-part IDs. It checked
+**602,793 shared terrain samples** and **10,622** deterministic independent land
+mask points. Maximum independent projection error was **0.155 mm**; maximum
+source-footprint serialization error was **0.707 mm**. The mesh contains
+2,727,432 tile vertices drawn from 2,157,945 unique acquired grid samples; shared
+tile-edge vertices explain the different counts.
+
+The next executable validation is the full Windows build above followed by
+`npm.cmd run test:citywide`, which opens a real source-backed location in each
+borough and checks streamed tile limits, geographic travel and browser errors.
+That browser result is separate from the completed geographic validation; see
+`DEVELOPMENT_STATUS.md` for the subsequent integration checkpoint. After browser
+validation, the next geographic implementation is verified bridge and tunnel
+elevation profiles and actual cross-borough road connections.
 
 Even a complete geometry import is a geographic foundation. Tier A/B landmark
 models, photoreal facades/interiors, traffic systems, precise bridge and tunnel

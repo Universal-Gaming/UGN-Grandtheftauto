@@ -43,8 +43,8 @@ export function createAtmosphere(scene, renderer, camera, sun, ambient, settings
     clock, sky, rain, puddle,
     get state() { return state; },
     configure(next) { clock.configure(next); },
-    update(dt, { position, renderPosition, world, quality, paused = false }) {
-      state = paused ? clock.snapshot() : clock.update(Math.min(1, Math.max(0, dt)));
+    update(dt, { position, renderPosition, world, quality, paused = false, advance = true }) {
+      state = paused || !advance ? clock.snapshot() : clock.update(Math.min(1, Math.max(0, dt)));
       const s = state, daylight = s.daylight;
       sky.position.copy(camera.position);
       skyUniforms.sunPosition.value.set(s.sun.x, s.sun.y, s.sun.z).multiplyScalar(1000);

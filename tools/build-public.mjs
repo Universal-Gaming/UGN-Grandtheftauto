@@ -105,6 +105,8 @@ assert.notEqual(embeddedPage, originalPage, 'The original page needs a head elem
 await writeFile(join(output, 'gameplay/world.html'), embeddedPage);
 await writeFile(join(output, 'version.json'), JSON.stringify({ commit, gameplayVersion: 2, builtAt: new Date().toISOString() }));
 let menu = await readFile(join(root, 'web/menu.html'), 'utf8');
+const selectedWorld=JSON.parse(await readFile(join(worldSource,'manifest.json'),'utf8'));
+if(selectedWorld.coverage.generatedBoroughs===5) menu=menu.replace('Explore the current Lower Manhattan build, with real footprints and terrain, changing weather, and a full five-borough overview.','Explore geographic tiles across all five boroughs, with real footprints and terrain, changing weather, and estimated façades. Detailed reconstruction and connected crossings are in development.');
 menu = menu.replace(/<a\b(?=[^>]*(?:data-classic-link|href=["']\.\/index\.html["']))[^>]*>[\s\S]*?<\/a>/gi, '<p>Classic Map Viewer is available from the Windows checkout with your own legally installed game assets.</p>');
 await writeFile(join(output, 'menu.html'), menu);
 await writeFile(join(output, 'index.html'), menu);

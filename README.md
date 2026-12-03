@@ -6,8 +6,12 @@ The NYC implementation follows [the full brief](NYC_IMPLEMENTATION_BRIEF.md).
 Run `npm.cmd run serve`, then open <http://127.0.0.1:4174/original/?world=nyc>.
 It uses actual NYC footprints, streets and USGS terrain at metre scale with
 256 m tiles. The committed playable region is Lower Manhattan; the overview
-contains all five boroughs. Full-city acquisition and compilation run locally
-into ignored artifacts, with separate source and generated coverage reports.
+contains all five boroughs. This Windows workspace also has a complete verified
+citywide geographic compilation in ignored `artifacts/nyc-citywide/compiled/`:
+33,672 tiles and 1,082,879 retained footprints. `start-windows.cmd` selects it
+automatically when available. Fresh clones can reproduce it with the documented
+acquisition/compiler commands. Source coverage is separate from completed
+gameplay and visual coverage.
 The image references set a visual target that this build has not yet reached.
 
 Port Meridian, its missions and saves remain at `/gameplay/`; the earlier

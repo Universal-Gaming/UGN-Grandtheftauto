@@ -69,6 +69,16 @@ const assetState = { character: false, vehicle: false, skinnedMeshes: 0, animati
 let player, car, actor, world, quality, loaded = false, cameraInitialized = false, doorTime = 0, sceneDirty = true;
 let atmosphere;
 let waypoint=null, geographicRoute=null;
+let transitionQueue=Promise.resolve();
+function resetNYCPopulation() { for(const entity of [...traffic,...pedestrians]) {entity.route=null;entity.model.visible=false;} }
+function worldTransition(work) {
+  const result=transitionQueue.then(async()=>{
+    api.transitioning=true; keys.clear();
+    try { return await work(); }
+    finally { api.transitioning=false; keys.clear(); sceneDirty=true; cameraInitialized=false; }
+  });
+  transitionQueue=result.catch(()=>{}); return result;
+}
 const assets = createAssets(renderer, ({ loaded, total }) => {
   if ($('#loading').classList.contains('error')) return;
   $('#loading-progress').value = loaded / total;
@@ -102,7 +112,7 @@ function applySettings(next = {}) {
 applySettings();
 function save() {
   if (embeddedGameplay) return false;
-  return storage.set(saveKey, { version: 1, world: nycMode ? 'nyc' : 'original', origin: world?.manifest?.origin, player: state.player, car: state.car, money: state.money, health: state.health, stamina: state.stamina, settings });
+  return storage.set(saveKey, { version: 1, world: nycMode ? 'nyc' : 'original', origin: world?.manifest?.origin, player: state.player, car: state.car, driving:state.driving, money: state.money, health: state.health, stamina: state.stamina, settings });
 }
 function load() {
   if (nycMode) return loadNYC();
@@ -115,16 +125,22 @@ function load() {
   applySettings(data.settings); cameraInitialized = false; return true;
 }
 async function loadNYC() {
+  return worldTransition(async()=>{
   const data = storage.get(saveKey);
   if (data?.version !== 1 || data.world !== 'nyc' || !world || JSON.stringify(data.origin) !== JSON.stringify(world.manifest.origin)) return false;
   if (![data.player,data.car].every(p => p && [p.x,p.z,p.yaw].every(Number.isFinite))) return false;
-  for (const p of [data.player,data.car]) {
+  const previous=world.worldToGeographic(state.driving?state.car:state.player);
+  for (const p of data.driving ? [data.player,data.car] : [data.car,data.player]) {
     const result = await world.teleport(world.worldToGeographic(p));
-    if (!result.ok || blocked(p.x,p.z,.4)) return false;
+    if (!result.ok || world.blocked(p.x,p.z,.4)) {await world.teleport(previous); return false;}
   }
-  state.player = {...data.player,y:0,vy:0}; state.car = {...data.car}; state.speed=0; state.driving=false;
-  state.money = Math.max(0,Number(data.money)||250); state.health=Math.max(1,Math.min(100,Number(data.health)||100));
+  state.player = {...data.player,y:0,vy:0}; state.car = {...data.car}; state.speed=0; state.driving=data.driving===true;
+  resetNYCPopulation();
+  state.money = Number.isFinite(data.money)?Math.max(0,data.money):250;
+  state.health=Number.isFinite(data.health)?Math.max(0,Math.min(100,data.health)):100;
+  state.stamina=Number.isFinite(data.stamina)?Math.max(0,Math.min(100,data.stamina)):100;
   applySettings(data.settings); cameraInitialized=false; sceneDirty=true; return true;
+  });
 }
 function interact() { if (loaded && !state.paused) { const before = state.driving; toggle(state); if (before !== state.driving) doorTime = .65; } }
 function pause(value) {
@@ -238,14 +254,14 @@ async function initialize() {
   ]);
   world = district; api.world = world;
   if (nycMode) {
-    configureWorldCollision(world);
+    configureWorldCollision({groundHeight:world.groundHeight,blocked:(x,z,r)=>world.blocked(x,z,r)||traffic.some(entity=>entity.route && entity.model.visible && Math.hypot(entity.x-x,entity.z-z)<r+2.25)});
     const spawn=world.getSpawn(); Object.assign(state.player,spawn.player); Object.assign(state.car,spawn.car); state.orbit=state.player.yaw;
     atmosphere=createAtmosphere(scene,renderer,camera,sun,ambient,settings); api.atmosphere=atmosphere;
-    api.teleport=async geographic => {
+    api.teleport=geographic => worldTransition(async()=>{
       const result=await world.teleport(geographic);
-      if(result.ok) { state.player={...result.position}; state.driving=false; state.speed=0; cameraInitialized=false; sceneDirty=true; }
+      if(result.ok) { resetNYCPopulation(); state.player={...result.position}; state.driving=false; state.speed=0; cameraInitialized=false; sceneDirty=true; }
       return result;
-    };
+    });
     api.routeTo=geographic=>{
       try {
         waypoint=world.geographicToWorld(Number(geographic.longitude),Number(geographic.latitude));
@@ -333,14 +349,16 @@ function frame(now) {
   requestAnimationFrame(frame);
   // QA can hold the last fully rendered frame while the browser captures it.
   // Pausing only simulation still floods software GPUs with render commands.
-  if (api.captureFrame) { last = now; return; }
+  if (api.captureFrame || api.transitioning) { last = now; return; }
   if (state.paused && !sceneDirty) { last = now; return; }
   const frameInterval = 1000 / settings.fpsLimit, sinceRender = now - lastRender;
   if (sinceRender < frameInterval - .5) return;
   const rawDt = (now - last) / 1000, dt = Math.min(.05, rawDt); last = now;
   // Carry fractional timing forward: resetting to now under-delivers 60 FPS
   // on displays whose refresh interval does not divide evenly into 60.
-  lastRender = now - sinceRender % frameInterval;
+  // A frame accepted inside the timing tolerance must still consume one whole
+  // interval; leaving that interval unconsumed renders again on the next RAF.
+  lastRender += frameInterval * Math.max(1,Math.floor(sinceRender/frameInterval));
   if (!loaded) return;
   const beforeX = state.player.x, beforeZ = state.player.z;
   if (!state.paused && !document.hidden) {
@@ -354,9 +372,20 @@ function frame(now) {
       const a = traffic[i]; a.model.visible = i < quality.traffic;
       if (!a.model.visible) continue;
       if (nycMode) {
-        const position = world.stepPopulation(a,dt,i,'vehicle');
-        a.model.visible=!!position;
-        if(position) { Object.assign(a,position); a.model.rotation.y=position.heading; wheels(a.model,a.speed*dt,0,a.speed); }
+        const seeded=!!a.route;
+        let position=world.stepPopulation(a,0,i,'vehicle');
+        a.model.visible=!!position && Number.isFinite(position.y);
+        if(!a.model.visible) {a.route=null;continue;}
+        if(position) {
+          Object.assign(a,position);
+          if(!seeded && (Math.hypot(a.x-state.car.x,a.z-state.car.z)<6 || Math.hypot(a.x-state.player.x,a.z-state.player.z)<3 || traffic.some(b=>b!==a&&b.route&&b.model.visible&&Math.hypot(a.x-b.x,a.z-b.z)<6))) {a.route=null;a.model.visible=false;continue;}
+          const ahead=b=>{const dx=b.x-a.x,dz=b.z-a.z; const along=dx*Math.sin(a.heading)+dz*Math.cos(a.heading),side=dx*Math.cos(a.heading)-dz*Math.sin(a.heading);return along> -1&&along<8&&Math.abs(side)<2.8;};
+          const occupied=ahead(state.car)||!state.driving&&ahead(state.player)||traffic.some(b=>b!==a&&b.route&&b.model.visible&&ahead(b));
+          const before={x:a.x,z:a.z};
+          if(!occupied)position=world.stepPopulation(a,dt,i,'vehicle');
+          Object.assign(a,position,{stopped:occupied||position.stopped});a.model.rotation.y=a.heading;
+          const travel=Math.hypot(a.x-before.x,a.z-before.z);wheels(a.model,travel,0,travel/Math.max(dt,.001));
+        }
         continue;
       }
       const leader = traffic.some((b, j) => j < quality.traffic && b !== a && Math.abs(b.x - a.x) < 2 && b.z > a.z && b.z - a.z < 8);
@@ -371,7 +400,7 @@ function frame(now) {
       const p = pedestrians[i]; p.model.visible = i < quality.pedestrians;
       if (!p.model.visible) continue;
       if (nycMode) {
-        const position=world.stepPopulation(p,dt,i,'pedestrian'); p.model.visible=!!position;
+        const position=world.stepPopulation(p,dt,i,'pedestrian'); p.model.visible=!!position && Number.isFinite(position.y);
         if(position) { Object.assign(p,position); p.model.rotation.y=position.heading; p.actor.update(dt,position.stopped?0:1.25); }
         continue;
       }
@@ -387,16 +416,19 @@ function frame(now) {
   const carGround = nycMode ? groundHeight(state.car.x,state.car.z) ?? 0 : 0;
   let night = settings.hour < 6 || settings.hour > 19, wet = settings.weather === 'rain';
   if(nycMode) {
-    const weather=atmosphere.update(state.paused?0:rawDt,{position:p,renderPosition:world.toRender({...p,y:state.driving?carGround:playerGround}),world,quality,paused:state.paused});
+    const weather=state.paused?atmosphere.clock.snapshot():atmosphere.clock.update(Math.min(1,Math.max(0,rawDt)));
+    settings.hour=weather.hour; settings.weather=weather.type;
     night=weather.night; wet=weather.wetness;
   }
   const rebase=world.update(p,quality.drawDistance,night,wet);
   if(nycMode && rebase) camera.position.add(new T.Vector3(rebase.delta.x,rebase.delta.y,rebase.delta.z));
+  if(nycMode)atmosphere.update(0,{position:p,renderPosition:world.toRender({...p,y:state.driving?carGround:playerGround}),world,quality,paused:state.paused,advance:false});
   const local = position => nycMode ? world.toRender(position) : position;
   const playerPosition=local({...state.player,y:state.player.y+playerGround}), carPosition=local({...state.car,y:carGround});
   player.position.set(playerPosition.x,playerPosition.y,playerPosition.z); player.rotation.y = state.player.yaw;
   player.visible = !state.driving && !settings.firstPerson;
   car.position.set(carPosition.x,carPosition.y,carPosition.z); car.rotation.y = state.car.yaw;
+  car.visible=!nycMode || world.groundHeight(state.car.x,state.car.z)!==null;
   if(nycMode) for(const entity of [...traffic,...pedestrians]) { if(!entity.model.visible)continue; const q=local(entity); entity.model.position.set(q.x,q.y ?? 0,q.z); }
   const door = car.getObjectByName('door_FL'); if (door) door.rotation.y = Math.sin(doorTime / .65 * Math.PI) * .85;
   if(!nycMode) {

@@ -25,6 +25,15 @@ try {
   assert.equal(evidence.initial.mode,'nyc');
   evidence.checks.push('actual manifest, worker geometry, measured buildings and terrain loaded');
   await capture('day');
+  const carStart=await page.evaluate(()=>({...ugnCity.state.car}));
+  await page.keyboard.press('e');assert.equal(await page.evaluate(()=>ugnCity.state.driving),true);
+  await page.keyboard.down('w');
+  await page.waitForFunction(p=>Math.hypot(ugnCity.state.car.x-p.x,ugnCity.state.car.z-p.z)>1,carStart,{timeout:30000});
+  await page.keyboard.up('w');await page.keyboard.down(' ');
+  await page.waitForFunction(()=>Math.abs(ugnCity.state.speed)<.5,null,{timeout:30000});
+  await page.keyboard.up(' ');await page.keyboard.press('e');
+  assert.equal(await page.evaluate(()=>ugnCity.state.driving),false);
+  evidence.checks.push('vehicle entry, actual source-road driving, braking and safe exit');
   const before=await page.evaluate(()=>({...ugnCity.state.player}));
   await page.keyboard.down('w');
   await page.waitForFunction(p=>Math.hypot(ugnCity.state.player.x-p.x,ugnCity.state.player.z-p.z)>.6,before,{timeout:30000});
@@ -82,13 +91,17 @@ try {
   await capture('geographic-inspector');
   evidence.checks.push('night lighting, all-five-borough map and accessible geographic inspector');
   await page.locator('#settings-close').click();
-  await page.evaluate(()=>ugnCity.applySettings({preset:'medium',weather:'clear',hour:16,dayCycle:false,weatherCycle:false}));
+  const software=await page.evaluate(()=>ugnCity.softwareRenderer);
+  await page.evaluate(software=>ugnCity.applySettings({preset:software?'low':'medium',weather:'clear',hour:16,dayCycle:false,weatherCycle:false}),software);
+  // Software coverage verifies functioning frames; it is not a smooth-FPS claim.
+  const warmCount=software?3:20,sampleCount=software?6:30;
   const warm=await page.evaluate(()=>ugnCity.metrics.renderedFrames);
-  await page.waitForFunction(n=>ugnCity.metrics.renderedFrames>n+20,warm,{timeout:120000});
+  await page.waitForFunction(({n,count})=>ugnCity.metrics.renderedFrames>n+count,{n:warm,count:warmCount},{timeout:120000});
   await page.evaluate(()=>{ugnCity.metrics.frames.length=0;});
-  const sampleStart=await page.evaluate(()=>ugnCity.metrics.renderedFrames);
-  await page.waitForFunction(n=>ugnCity.metrics.renderedFrames>n+30,sampleStart,{timeout:180000});
-  evidence.performance=await page.evaluate(()=>({metrics:ugnCity.metrics,world:ugnCity.world.snapshot(),memory:ugnCity.renderer.info.memory,viewport:{width:innerWidth,height:innerHeight},preset:ugnCity.settings.preset}));
+  const sampleStart=await page.evaluate(()=>({frames:ugnCity.metrics.renderedFrames,time:performance.now()}));
+  await page.waitForFunction(({n,count})=>ugnCity.metrics.renderedFrames>n+count,{n:sampleStart.frames,count:sampleCount},{timeout:180000});
+  evidence.performance=await page.evaluate(start=>({metrics:ugnCity.metrics,wallFps:(ugnCity.metrics.renderedFrames-start.frames)*1000/(performance.now()-start.time),world:ugnCity.world.snapshot(),memory:ugnCity.renderer.info.memory,viewport:{width:innerWidth,height:innerHeight},preset:ugnCity.settings.preset}),sampleStart);
+  assert(evidence.performance.wallFps<=66,'The configured60FPS cap must not over-render.');
   assert.deepEqual(evidence.errors,[]);
   evidence.status='passed';
 } catch(error) { evidence.status='failed'; evidence.failure=error.stack; throw error; }

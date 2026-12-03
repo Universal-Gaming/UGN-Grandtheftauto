@@ -1,5 +1,59 @@
 # NYC implementation checkpoint — 2026-12-03
 
+## Completed local citywide foundation
+
+The complete local compilation and five-borough browser verification pass:
+33,672 tiles, 1,082,879 retained real footprints, 136,909 road parts and 171,195
+directed navigation edges. Exactly 35 official placeholder footprints were
+excluded. Accuracy tiers: C=1,082,188; D=691; A/B=0. Verified connected bridges,
+tunnels and completed landmark models remain zero.
+
+`artifacts/nyc-citywide/compiled/` is 1,644,643,225 bytes including its manifest.
+Master SHA256: `e7b45f0961db5a50a522e45ccffe9e871a211f0e617ebed11d974588553e4029`.
+Full validation covers canonical/gzip hashes, every retained footprint/road,
+heights/units and 602,793 shared DEM samples. Large-world coastline checks sample
+1/257 vertices deterministically; mask generation also passed 4,096 independent
+polygon controls. All 2,157,945 source elevation samples exist.
+
+The actual browser loaded source streets/buildings in all five boroughs with
+at most 25 resident tiles, no budget excess and zero browser/network errors.
+It preserved zero cash, health and stamina, restored on-foot saves with a distant
+parked car, and restored driving saves whose entry point was in another borough.
+Transitions freeze rendering while residency changes. Failed destinations restore
+the original tiles; weather placement follows origin shifts in the same frame.
+Traffic yields to vehicles/player and collides with the player mover. Populations
+reseed after coordinate relocation/load to avoid overlap with restored positions.
+
+Verified source-road positions (pause → Geographic inspector → load position):
+
+| Borough | Latitude | Longitude |
+| --- | ---: | ---: |
+| Manhattan |40.780658815|-73.976417986|
+| Bronx |40.849344838|-73.849434665|
+| Brooklyn |40.653394464|-73.937357706|
+| Queens |40.669912201|-73.835514394|
+| Staten Island |40.569986265|-74.151768979|
+
+NYC browser checks also cover actual vehicle entry, source-road driving, braking
+and exit, local directed routes, saves, geographic rejection, floating origin,
+rain/reflections, night and map. Wall-clock checks guard the configured frame cap.
+Full-city Medium/1280×720 diagnostic samples under concurrent software-GPU test
+load ranged about 7–57 FPS on the RTX 4060 Laptop; performance acceptance remains
+open. These short stationary samples do not establish full-city smoothness.
+
+The Windows launcher selects this complete local city when present and reuses an
+unchanged verified build. `npm run build` always performs full validation.
+GitHub has source, tools, branding and the verified 25-tile region; large exports
+stay local. No new public release or large-data hosting has been performed.
+
+Next visual work: authoritative planimetric road/sidewalk junction surfaces,
+architectural assets/landmarks, water/land-use surfaces, detailed streetscape and
+verified crossings. Reference-quality graphics and inter-borough driving remain
+incomplete. The earlier code checkpoint below is retained as an implementation
+record.
+
+## First code checkpoint
+
 Work is on `codex/nyc-world-foundation-20261203`, based on `e4cd763`.
 This section describes the new NYC work; the existing main/public release below
 remains available. No workflow definitions, public deployments, scheduled

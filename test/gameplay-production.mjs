@@ -23,15 +23,20 @@ function observe(page, logs) {
   });
 }
 
-async function screenshot(page, name) {
-  await page.evaluate(() => { const host = document.querySelector('#world')?.contentWindow?.ugnCity; if (host) host.captureFrame = true; }).catch(() => {});
+async function withHeldFrame(page, action) {
+  const previous = await page.evaluate(() => {
+    const host = document.querySelector('#world')?.contentWindow?.ugnCity;
+    if (!host) return null;
+    const previous = host.captureFrame; host.captureFrame = true; return { value: previous };
+  });
   try {
     await page.evaluate(() => Promise.race([new Promise(resolve => requestAnimationFrame(resolve)), new Promise(resolve => setTimeout(resolve, 250))]));
-    await page.screenshot({ path: `${output}/${name}.png` });
+    return await action();
   } finally {
-    await page.evaluate(() => { const host = document.querySelector('#world')?.contentWindow?.ugnCity; if (host) host.captureFrame = false; }).catch(() => {});
+    if (previous) await page.evaluate(previous => { document.querySelector('#world').contentWindow.ugnCity.captureFrame = previous.value; }, previous);
   }
 }
+const screenshot = (page, name) => withHeldFrame(page, () => page.screenshot({ path: `${output}/${name}.png` }));
 
 async function pad(page, changes) {
   await page.evaluate(changes => {
@@ -88,12 +93,12 @@ try {
     return { embedded: host.embeddedGameplay, character: host.assets.character, vehicle: host.assets.vehicle, skinnedMeshes: host.assets.skinnedMeshes, animations: [...host.assets.animations], renderedFrames: host.metrics.renderedFrames, gpu: host.gpuName, softwareRenderer:host.softwareRenderer, sharedPad: navigator.getGamepads() === world.navigator.getGamepads() };
   });
   assert(evidence.renderer.embedded && evidence.renderer.character && evidence.renderer.vehicle && evidence.renderer.skinnedMeshes > 0 && evidence.renderer.animations.length > 0 && evidence.renderer.renderedFrames > 0 && evidence.renderer.sharedPad);
-  if(evidence.renderer.softwareRenderer)await page.setViewportSize({width:800,height:450});
+  if(evidence.renderer.softwareRenderer)await page.setViewportSize({width:640,height:360});
   evidence.viewport=page.viewportSize();
   await screenshot(page, 'main-menu');
   evidence.checks.push('public primary link, actual rig and embedded renderer with shared gamepad');
 
-  await page.getByRole('button', { name: 'Free roam', exact: true }).click();
+  await withHeldFrame(page, () => page.getByRole('button', { name: 'Free roam', exact: true }).click());
   await page.waitForFunction(() => !ugnGameplay.game.state.paused);
   await pad(page, { buttons: { 3: 1 } });
   await page.waitForFunction(() => document.querySelector('#world').contentWindow.ugnCity.state.driving);
@@ -128,10 +133,10 @@ try {
   for (const name of ['walk', 'slow']) assert(evidence.movement[name].distance > 0 && evidence.movement[name].distance < evidence.movement.regular.distance * .8, `${name} modifier must reach the renderer and slow movement.`);
   evidence.checks.push('V view, Alt walk and Control slow movement retain native behavior');
 
-  await page.keyboard.press('Escape');
+  await withHeldFrame(page, () => page.keyboard.press('Escape'));
   await page.waitForFunction(() => ugnGameplay.game.state.paused);
   await page.evaluate(() => ugnGameplay.adapter.request('settings', { preset: 'medium' }));
-  await page.getByRole('button', { name: 'Settings', exact: true }).click();
+  await withHeldFrame(page, () => page.getByRole('button', { name: 'Settings', exact: true }).click());
   await page.getByRole('combobox', { name: 'Graphics preset', exact: true }).selectOption('low');
   await page.getByRole('combobox', { name: 'Weather', exact: true }).selectOption('rain');
   await page.getByRole('slider', { name: 'Time of day', exact: true }).fill('7');

@@ -2,10 +2,13 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import { Scene, Texture } from 'three';
 import { createNYCWorld } from '../web/original/nyc/index.mjs';
+import { projectedToWorld } from '../web/original/nyc/coordinates.mjs';
+import { pointInPolygon } from '../web/original/nyc/navigation.mjs';
 
-const scene = new Scene(), requested = [];
+const scene = new Scene(), requested = []; let failTileId = null;
 const fetcher = async input => {
   const url = new URL(String(input)), path = url.pathname.replace('/world/', 'assets/world/'); requested.push(path);
+  if (failTileId && path.includes(`/${failTileId}.json`)) return new Response('intentional fetch failure', { status: 404 });
   try { return new Response(await fs.readFile(path)); } catch { return new Response('missing', { status: 404 }); }
 };
 const world = await createNYCWorld(scene, { texture: async () => new Texture() }, { workers: 0, manifestUrl: 'http://localhost/world/manifest.json', fetcher });
@@ -20,6 +23,31 @@ assert.ok(world.boroughMap.boroughs.length === 5); assert.equal(world.boroughMap
 const valid = await world.teleport({ longitude: world.initialSpawn.longitude, latitude: world.initialSpawn.latitude }); assert.equal(valid.ok, true);
 assert.equal((await world.teleport({ longitude: -73.9857, latitude: 40.7484 })).code, 'unavailable-coverage');
 assert.equal((await world.teleport({ longitude: 200, latitude: 100 })).code, 'invalid-coordinate');
+// Use an actual distant source building so the rejected trial load must evict
+// and then restore the current terrain tile, rather than a mocked collision.
+let blockedDestination = null;
+for (const metadata of world.manifest.tiles) {
+  if (Math.hypot((metadata.bounds[0] + metadata.bounds[2]) / 2 - world.initialSpawn.x, (metadata.bounds[1] + metadata.bounds[3]) / 2 - world.initialSpawn.z) < 600) continue;
+  const tile = JSON.parse(await fs.readFile(`assets/world/${metadata.url}`));
+  for (const building of tile.buildings) {
+    const rings = building.polygon.map(ring => ring.map(([easting, northing]) => projectedToWorld({ easting, northing }, world.manifest.origin))), outer = rings[0];
+    const minX = Math.min(...outer.map(p => p.x)), maxX = Math.max(...outer.map(p => p.x)), minZ = Math.min(...outer.map(p => p.z)), maxZ = Math.max(...outer.map(p => p.z));
+    for (let x = minX + .5; x < maxX; x += 2) for (let z = minZ + .5; z < maxZ; z += 2) if (!blockedDestination && pointInPolygon({ x, z }, rings)) blockedDestination = { position: { x, z }, tileId: metadata.id };
+    if (blockedDestination) break;
+  }
+  if (blockedDestination) break;
+}
+assert.ok(blockedDestination, 'Pilot must contain a distant source building for residency failure checks.');
+const sourceGround = world.groundHeight(world.initialSpawn.x, world.initialSpawn.z), sourceTile = world.inspectAt(world.initialSpawn).tile.id;
+const sourceRequestsBefore = requested.filter(path => path.includes(`/${sourceTile}.json`)).length;
+assert.equal((await world.teleport(world.worldToGeographic(blockedDestination.position))).code, 'blocked');
+assert.equal(world.groundHeight(world.initialSpawn.x, world.initialSpawn.z), sourceGround);
+assert.equal(world.blocked(world.initialSpawn.x, world.initialSpawn.z), false);
+assert.ok(requested.filter(path => path.includes(`/${sourceTile}.json`)).length > sourceRequestsBefore, 'Rejected distant teleport must reload the source terrain after actual eviction.');
+failTileId = blockedDestination.tileId;
+assert.equal((await world.teleport(world.worldToGeographic(blockedDestination.position))).code, 'tile-error');
+assert.equal(world.groundHeight(world.initialSpawn.x, world.initialSpawn.z), sourceGround);
+assert.equal(world.blocked(world.initialSpawn.x, world.initialSpawn.z), false); failTileId = null;
 const residentBuilding = [...world.collisionMeshes][0].userData.featureRanges[0]; assert.equal(residentBuilding.estimatedFacade, true);
 let population = 0;
 for (let i = 0; i < 16; i++) { const p = world.stepPopulation({}, .016, i, i % 2 ? 'pedestrian' : 'vehicle'); if (p) { assert.ok(Number.isFinite(p.y)); population++; } }

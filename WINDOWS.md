@@ -16,6 +16,12 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\sync-windows.ps1 -Branch c
 
 The tracked world is a small verified region. Larger source downloads and
 compiled citywide files are local under ignored `artifacts/nyc-citywide/`.
+`start-windows.cmd` automatically selects the completed local
+`artifacts/nyc-citywide/compiled/manifest.json` when it exists and no explicit
+world override is set. It validates the full dataset before replacing the build.
+An existing build from the same commit is reused when the checkout is clean,
+the selected world manifest matches, and the renderer source is unchanged.
+`npm.cmd run build` always performs the complete validation and rebuild.
 To build an already compiled local world, set its directory before building:
 
 ```powershell

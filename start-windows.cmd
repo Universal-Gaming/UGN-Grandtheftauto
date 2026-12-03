@@ -13,7 +13,9 @@ if not exist "node_modules\three\package.json" (
   call npm.cmd ci
   if errorlevel 1 goto :failed
 )
-node tools\build-public.mjs
+if not defined UGN_WORLD_SOURCE_DIR if exist "artifacts\nyc-citywide\compiled\manifest.json" set "UGN_WORLD_SOURCE_DIR=artifacts/nyc-citywide/compiled"
+if defined UGN_WORLD_SOURCE_DIR echo Validating and building the selected local world.
+node tools\windows-build.mjs
 if errorlevel 1 goto :failed
 echo Open http://127.0.0.1:4174/ in your browser.
 echo Keep this window open while playing. Press Ctrl+C to stop the server.

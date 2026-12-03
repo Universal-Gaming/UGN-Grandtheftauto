@@ -123,8 +123,19 @@ export async function createNYCWorld(scene, assets, options = {}) {
       let p;
       try { p = geographicToWorld(Number(longitude), Number(latitude), manifest.origin); } catch (error) { return { ok: false, code: 'invalid-coordinate', message: error.message }; }
       if (!stream.tileAt(p)) return { ok: false, code: 'unavailable-coverage', message: 'This coordinate has borough boundary data but no generated playable tile.' };
-      try { await stream.ensure(p, 256); } catch (error) { return { ok: false, code: 'tile-error', message: error.message }; }
-      if (blocked(p.x, p.z, .4)) return { ok: false, code: 'blocked', message: 'This coordinate intersects a building, water, or terrain without verified coverage.' };
+      const previousPosition = stream.lastPosition ? { ...stream.lastPosition } : null;
+      const fail = async (code, message) => {
+        // A rejected destination must not leave the active player standing in
+        // terrain that the trial load evicted. Only residency changes here;
+        // the caller retains ownership of player, car and camera state.
+        if (previousPosition && !disposed) {
+          try { await stream.ensure(previousPosition, 256); }
+          catch (error) { message += ` Previous location could not be reloaded: ${error.message}`; }
+        }
+        return { ok: false, code, message };
+      };
+      try { await stream.ensure(p, 256); } catch (error) { return fail('tile-error', error.message); }
+      if (blocked(p.x, p.z, .4)) return fail('blocked', 'This coordinate intersects a building, water, or terrain without verified coverage.');
       return { ok: true, position: { x: p.x, z: p.z, y: 0, vy: 0, yaw: network.nearest(p)?.heading ?? 0 }, groundHeight: groundHeight(p), geographic: worldToGeographic({ ...p, y: groundHeight(p) }, manifest.origin) };
     },
     drawMap(ctx, settings) { drawNYCMap(ctx, settings, world); },
