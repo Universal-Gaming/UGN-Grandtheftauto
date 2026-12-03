@@ -60,7 +60,7 @@ Generated Rockstar-derived data is gitignored:
    `npm run test:walk`, and so on). Inspect `artifacts/` for screenshots and
    JSON. Do not commit those files.
 
-The viewer is served at <http://127.0.0.1:4174> with `npm run serve`.
+The classic viewer is served at <http://127.0.0.1:4174> with `npm run serve:classic`.
 
 ## Runtime automation
 

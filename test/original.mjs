@@ -12,7 +12,11 @@ const evidence = { capturedAt: new Date().toISOString(), deploymentSubpath: '/UG
 function observe(page, label) {
   page.on('pageerror', error => failures.push(`${label}: ${error.message}`));
   page.on('console', message => { if (message.type() === 'error') failures.push(`${label}: ${message.text()}`); });
-  page.on('requestfailed', request => failures.push(`${label}: ${request.url()} ${request.failure()?.errorText}`));
+  page.on('requestfailed', request => {
+    const error = request.failure()?.errorText;
+    (evidence.requestFailures ??= []).push({ page: label, url: request.url(), error, phase: evidence.checks.at(-1), requestStartedAt: request.timing().startTime, occurredAt: Date.now() });
+    failures.push(`${label}: ${request.url()} ${error}`);
+  });
   page.on('response', response => { if (response.status() >= 400) failures.push(`${label}: HTTP ${response.status()} ${response.url()}`); });
   page.on('request', request => {
     if (!request.url().startsWith(server.url) && !/^(?:data:|blob:)/.test(request.url())) failures.push(`${label}: nonlocal runtime dependency ${request.url()}`);
@@ -21,13 +25,14 @@ function observe(page, label) {
 
 async function ready(page) {
   await page.waitForFunction(() => window.ugnCity?.ready === true && ugnCity.renderer.info.render.calls > 0, null, { timeout: 120000 });
+  await page.waitForLoadState('networkidle');
 }
 
 async function screenshot(page, name) {
   await page.evaluate(async () => {
     if (!window.ugnCity?.ready) return;
     ugnCity.captureFrame = true;
-    await new Promise(resolve => requestAnimationFrame(resolve));
+    await Promise.race([new Promise(resolve => requestAnimationFrame(resolve)), new Promise(resolve => setTimeout(resolve, 250))]);
   });
   try { return await page.screenshot({ path: `artifacts/original/${name}.png`, timeout: 60000 }); }
   finally { await page.evaluate(() => { if (window.ugnCity) ugnCity.captureFrame = false; }).catch(() => {}); }
@@ -119,7 +124,11 @@ try {
     return { samples: intervals.length, meanFrameMs: +mean.toFixed(2), p50FrameMs: +sorted[Math.floor(sorted.length * .5)].toFixed(2), p95FrameMs: +sorted[Math.floor(sorted.length * .95)].toFixed(2), measuredFps: +(1000 / mean).toFixed(1), gameFrameMs: +ugnCity.metrics.frameMs.toFixed(2), preset: ugnCity.settings.preset, gpu: ugnCity.gpuName, softwareRenderer: ugnCity.softwareRenderer, drawCalls: ugnCity.renderer.info.render.calls, triangles: ugnCity.renderer.info.render.triangles, userAgent: navigator.userAgent };
   });
 
-  await page.getByRole('button', { name: 'Open settings', exact: true }).click();
+  // The fixed pause button requires no scrolling; actual coordinate input
+  // avoids headless-shell scroll-into-view waiting on software GPU frames.
+  const pauseButton = await page.getByRole('button', { name: 'Open settings', exact: true }).boundingBox();
+  await page.mouse.click(pauseButton.x + pauseButton.width / 2, pauseButton.y + pauseButton.height / 2);
+  await page.locator('#settings').waitFor({ state: 'visible' });
   await page.getByLabel('Graphics preset').selectOption('low');
   assert.equal(await page.evaluate(() => ugnCity.settings.preset), 'low');
   assert.equal(await page.evaluate(() => ugnCity.renderer.shadowMap.enabled), false);
@@ -129,9 +138,9 @@ try {
   // GPUs; the normal menu/gameplay/mobile captures retain their full viewport.
   await page.setViewportSize({ width: 640, height: 360 });
   for (const preset of ['high', 'ultra']) {
-    await page.getByLabel('Graphics preset').selectOption(preset);
     const before = await page.evaluate(() => ugnCity.metrics.renderedFrames);
-    await page.waitForFunction(before => ugnCity.metrics.renderedFrames > before + 1, before);
+    await page.getByLabel('Graphics preset').selectOption(preset);
+    await page.waitForFunction(before => ugnCity.metrics.renderedFrames > before, before);
   }
   await page.getByLabel('Graphics preset').selectOption('medium');
   await page.setViewportSize({ width: 1280, height: 720 });
@@ -145,6 +154,11 @@ try {
   await screenshot(page, 'night');
   await page.evaluate(() => ugnCity.applySettings({ weather: 'clear', hour: 16 }));
   evidence.checks.push('graphics settings, resolution scale, shadow toggle, rain and night lighting');
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'Save game', exact: true }).focus();
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('#settings').isHidden(), true, 'Escape must resume even when a pause-menu control owns focus.');
+  evidence.checks.push('pause menu focus and Escape resume');
 
   assert.equal(await page.evaluate(() => ugnCity.save()), true);
   const saved = await position(page);
