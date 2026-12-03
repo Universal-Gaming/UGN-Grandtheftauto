@@ -6,7 +6,7 @@ Updated 2026-12-03. This is a verified first playable vertical slice, **not comp
 
 Source: https://github.com/Universal-Gaming/UGN-Grandtheftauto
 
-Cloned the complete main-branch repository, including its Git history, into the requested Windows folder. Starting revision: `664d7d2` (Apply tested dependency security repair). The implementation milestone commit is recorded below after validation. Local generated dependencies, public build and test screenshots remain ignored; source and licensed assets are versioned together.
+Cloned the complete main-branch repository, including its Git history, into the requested Windows folder. Starting revision: `664d7d26939c3c2114658a7dc8350e7c347ba64a` (Apply tested dependency security repair). The implementation milestone commit is recorded below. Local generated dependencies, public build and test screenshots remain ignored; source and licensed assets are versioned together.
 
 Double-click `start-windows.cmd` to build and serve the original game at http://127.0.0.1:4174/. `sync-windows.ps1` checks the target repository and performs a clean, fast-forward-only fetch/merge. `-Push` additionally installs, checks, audits, builds and browser-tests before pushing committed changes. It never commits changes automatically, resolves conflicts, or force-pushes. See [WINDOWS.md](WINDOWS.md).
 
@@ -46,6 +46,7 @@ The classic extraction setup requires GTAIV.exe in the parent folder and cannot 
 - Desktop final sample: 40 **actual rendered-frame** intervals, Medium, 1280×720 headless Edge 158: mean 19.56 ms, p50 20.0 ms, p95 20.2 ms, about 51.1 FPS. Initial compilation/loading frames and mobile were slower; this brief sample is not a hardware benchmark or guarantee. Raw requestAnimationFrame callbacks are excluded when no game frame rendered.
 - `npm audit`: zero vulnerabilities after the narrowly scoped glob 15.0.0 / minimatch 11.0.10 override. Real glTF CLI inspect and bench optimization passed without downgrading CLI 4.5.0. Evidence is in ignored `artifacts/security-*`; rationale in [SECURITY.md](SECURITY.md).
 - Windows launcher smoke: menu, original game page, sedan GLB, bundled Three.js and Basis WASM returned HTTP 200. Safe sync refused a dirty checkout as intended. The temporary test server was stopped.
+- Real `sync-windows.ps1` run passed repository/remote/upstream validation and safe fast-forward handling against GitHub; it correctly retained and reported the verified local commit while it was ahead of remote main.
 
 ## Known limits and next executable task
 
@@ -55,5 +56,6 @@ Next: author and verify realistic run/jump/enter/drive animation clips for this 
 
 ## Verified commits and deployment
 
-- Baseline: `664d7d2`.
-- Implementation and public deployment: pending final commit/push verification in this session.
+- Baseline: [`664d7d26939c3c2114658a7dc8350e7c347ba64a`](https://github.com/Universal-Gaming/UGN-Grandtheftauto/commit/664d7d26939c3c2114658a7dc8350e7c347ba64a).
+- Verified implementation: [`ddafcd0d79e6f3abaf55e6bc90044315fe360313`](https://github.com/Universal-Gaming/UGN-Grandtheftauto/commit/ddafcd0d79e6f3abaf55e6bc90044315fe360313), including the tests and evidence described above.
+- The live deployment is gated by the [Original City Pages workflow](https://github.com/Universal-Gaming/UGN-Grandtheftauto/actions/workflows/pages.yml). Check its latest main-branch run when matching a commit to https://universal-gaming.github.io/UGN-Grandtheftauto/; a source push alone is not deployment success.
