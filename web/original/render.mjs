@@ -9,6 +9,9 @@ import { createWorld } from './world.mjs';
 import { buildings, blocked, groundHeight, step, toggle } from './city.mjs';
 
 const $ = selector => document.querySelector(selector);
+// The gameplay entry owns input and structured saves; standalone mode retains
+// its existing behavior. All movement still uses this renderer's physics.
+const embeddedGameplay = new URLSearchParams(location.search).get('gameplay') === '1';
 const storage = {
   get(key) { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } },
   set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; } }
@@ -25,6 +28,7 @@ let renderer;
 try {
   renderer = new T.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
 } catch {
+  window.ugnRendererError = 'WebGL 2 unavailable';
   $('#loading').innerHTML = '<h1>WebGL 2 is unavailable</h1><p>Enable hardware acceleration or try another browser.</p><a href="../menu.html">Return to menu</a>';
   throw new Error('WebGL 2 unavailable');
 }
@@ -37,7 +41,7 @@ const softwareRenderer = /swiftshader|llvmpipe|software|microsoft basic render|m
 if (softwareRenderer && !storage.get('ugn-settings')) { settings.preset = 'low'; settings.fpsLimit = 30; }
 renderer.domElement.setAttribute('aria-label', 'Port Meridian game world');
 renderer.domElement.tabIndex = 0;
-renderer.domElement.addEventListener('webglcontextlost', event => { event.preventDefault(); $('#loading').hidden = false; $('#loading-message').textContent = 'Graphics context lost. Reload to restore your last saved game.'; });
+renderer.domElement.addEventListener('webglcontextlost', event => { event.preventDefault(); $('#loading').hidden = false; $('#loading-message').textContent = 'Graphics context lost. Reload to restore your last saved game.'; if(window.ugnCity)window.ugnCity.error='Graphics context lost. Reload to restore your last saved game.'; });
 const scene = new T.Scene(); scene.background = new T.Color(0x9eaeb9); scene.fog = new T.FogExp2(0x9eaeb9, .004);
 const camera = new T.PerspectiveCamera(62, innerWidth / innerHeight, .08, 350);
 const ambient = new T.HemisphereLight(0xbfcddd, 0x51483e, 1.4); scene.add(ambient);
@@ -83,6 +87,7 @@ function applySettings(next = {}) {
 }
 applySettings();
 function save() {
+  if (embeddedGameplay) return false;
   return storage.set('ugn-save', { version: 1, player: state.player, car: state.car, money: state.money, health: state.health, stamina: state.stamina, settings });
 }
 function load() {
@@ -97,7 +102,7 @@ function load() {
 function interact() { if (loaded && !state.paused) { const before = state.driving; toggle(state); if (before !== state.driving) doorTime = .65; } }
 function pause(value) {
   state.paused = value; sceneDirty = true; keys.clear(); $('#settings').hidden = !value;
-  (value ? $('#settings-close') : renderer.domElement).focus({ preventScroll: true });
+  if (!embeddedGameplay) (value ? $('#settings-close') : renderer.domElement).focus({ preventScroll: true });
 }
 function notify(text) { $('#notice').textContent = text; clearTimeout(notify.timer); notify.timer = setTimeout(() => $('#notice').textContent = '', 3000); }
 function handleKey(event) {
@@ -112,7 +117,7 @@ function handleKey(event) {
   if (key === 'm') $('#map').classList.toggle('expanded');
   if (!state.paused) keys.add(key);
 }
-addEventListener('keydown', handleKey); addEventListener('keyup', handleKey);
+if (!embeddedGameplay) { addEventListener('keydown', handleKey); addEventListener('keyup', handleKey); }
 addEventListener('blur', () => keys.clear()); document.addEventListener('visibilitychange', () => { keys.clear(); });
 let pointer;
 renderer.domElement.addEventListener('pointerdown', e => { pointer = { id: e.pointerId, x: e.clientX, y: e.clientY }; renderer.domElement.setPointerCapture(e.pointerId); });
@@ -157,6 +162,41 @@ function pollGamepad(dt) {
   if (Math.abs(pad.axes[3] || 0) > .12) state.pitch = Math.max(-.2, Math.min(.9, state.pitch + pad.axes[3] * dt));
 }
 const api = window.ugnCity = { state, renderer, scene, camera, traffic, pedestrians, settings, assets: assetState, metrics, gpuName, softwareRenderer, save, load, applySettings, setPaused: pause, captureFrame: false };
+let gameplayAxes = { moveX: 0, moveY: 0, lookX: 0, lookY: 0, accelerate: 0, brake: 0 };
+if (embeddedGameplay) {
+  const keyNames = { forward:'w', backward:'s', left:'a', right:'d', sprint:'shift', jump:' ', walk:'alt', crouch:'control' };
+  api.embeddedGameplay = true;
+  api.gameplayControls = ({ held = [], axes = {} } = {}) => {
+    if (!Array.isArray(held) || held.some(key => !Object.hasOwn(keyNames,key)) || !axes || typeof axes !== 'object' || Object.entries(axes).some(([key,value]) => !Object.hasOwn(gameplayAxes,key) || !Number.isFinite(value) || Math.abs(value)>1 || ['accelerate','brake'].includes(key) && value<0)) return { ok:false,code:'invalid',message:'Invalid gameplay controls.' };
+    keys.clear(); gameplayAxes = { moveX:0,moveY:0,lookX:0,lookY:0,accelerate:0,brake:0,...axes };
+    if (state.paused) { gameplayAxes = { moveX:0,moveY:0,lookX:0,lookY:0,accelerate:0,brake:0 }; return {ok:true}; }
+    for (const key of held) keys.add(keyNames[key]);
+    return {ok:true};
+  };
+  api.gameplayInteract = () => {
+    if (!loaded || state.paused) return {ok:false,code:'unavailable',message:'Resume the game to interact.'};
+    const before=state.driving; interact();
+    return state.driving!==before ? {ok:true,value:{driving:state.driving}} : {ok:false,code:'not-near',message:'Move beside the sedan, or stop before exiting.'};
+  };
+  api.gameplayRestore = ({ position,heading=0 } = {}) => {
+    if (!position || ![position.x,position.y,position.z,heading].every(Number.isFinite) || blocked(position.x,position.z,.4)) return {ok:false,code:'invalid',message:'Saved position is blocked or invalid.'};
+    if (state.driving) return {ok:false,code:'unavailable',message:'Exit the vehicle before starting or loading a game.'};
+    state.player={x:position.x,y:Math.max(0,position.y),z:position.z,yaw:heading,vy:0}; state.speed=0;
+    keys.clear(); gameplayAxes={moveX:0,moveY:0,lookX:0,lookY:0,accelerate:0,brake:0}; cameraInitialized=false; sceneDirty=true;
+    return {ok:true};
+  };
+}
+const gameplayKeys = {
+  has(key) {
+    const a=gameplayAxes;
+    if (key==='w') return Math.max(Number(keys.has(key)), -a.moveY, a.accelerate, 0);
+    if (key==='s') return Math.max(Number(keys.has(key)), a.moveY, a.brake, 0);
+    if (key==='a') return Math.max(Number(keys.has(key)), -a.moveX, 0);
+    if (key==='d') return Math.max(Number(keys.has(key)), a.moveX, 0);
+    return keys.has(key);
+  },
+  delete(key) { return keys.delete(key); }
+};
 async function initialize() {
   const [human, vehicle, humanLod, carLod, taxi, environment, district] = await Promise.all([
     assets.gltf('player.glb'), assets.gltf('car.glb'), assets.gltf('player-lod1.glb'), assets.gltf('car-lod1.glb'), assets.gltf('taxi.glb'), assets.hdr('environment.hdr'), createWorld(scene, assets)
@@ -237,7 +277,11 @@ function frame(now) {
   if (!loaded) return;
   const beforeX = state.player.x, beforeZ = state.player.z;
   if (!state.paused && !document.hidden) {
-    pollGamepad(dt); step(state, keys, dt, settings.weather === 'rain'); elapsed += dt;
+    if (embeddedGameplay) {
+      state.orbit -= gameplayAxes.lookX * dt * 2 * settings.sensitivity;
+      state.pitch = Math.max(-.2,Math.min(.9,state.pitch+gameplayAxes.lookY*dt));
+    } else pollGamepad(dt);
+    step(state, embeddedGameplay ? gameplayKeys : keys, dt, settings.weather === 'rain'); elapsed += dt;
     doorTime = Math.max(0, doorTime - dt);
     for (let i = 0; i < traffic.length; i++) {
       const a = traffic[i]; a.model.visible = i < quality.traffic;
@@ -307,6 +351,6 @@ function frame(now) {
     $('#performance').textContent = `${Math.round(metrics.fps)} FPS · ${metrics.frameMs.toFixed(1)} ms`;
     $('#stamina').value = state.stamina;
   }
-  if (now - lastSave > 30000 && !state.paused) { lastSave = now; save(); }
+  if (!embeddedGameplay && now - lastSave > 30000 && !state.paused) { lastSave = now; save(); }
 }
 requestAnimationFrame(frame);

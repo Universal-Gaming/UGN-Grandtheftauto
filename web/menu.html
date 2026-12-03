@@ -5,18 +5,18 @@
 </style></head>
 <body><main>
   <div class="logo">UGN<span>UNIVERSAL GAMING NETWORK</span></div>
-  <section><span class="eyebrow">AN ORIGINAL URBAN SANDBOX</span><h1>Port<br><em>Meridian.</em></h1><p>A new city. A different pace. Explore the neighborhood on foot or take the wheel and find your own way.</p><span class="tag">PLAYABLE DEVELOPMENT BUILD</span></section>
+  <section><span class="eyebrow">AN ORIGINAL URBAN SANDBOX</span><h1>Port<br><em>Meridian.</em></h1><p>Fifteen original missions, courier work, and a neighborhood to explore. Meet the locals, earn your place, or take the wheel and find your own way.</p><span class="tag">PLAYABLE DEVELOPMENT BUILD</span></section>
   <section><div id="platform">BROWSER EDITION · NO INSTALL REQUIRED</div><nav aria-label="Main menu">
-    <a id="continue" href="./original/?continue=1" hidden>Continue game</a>
-    <a class="primary" href="./original/">Original City — Play</a>
-    <a href="./original/?new=1">New game / Free roam</a>
+    <a id="continue" href="./original/?continue=1" hidden>Continue Original City</a>
+    <a class="primary" href="./gameplay/">Play Port Meridian</a><a href="./original/">Original City — Play</a>
+    <a href="./gameplay/">New game / Free roam</a>
     <button data-dialog="controls">Controls & settings</button>
     <button data-dialog="credits">Credits & asset licenses</button>
     <a data-classic-link class="small" href="./index.html">Classic GTA IV compatibility</a>
   </nav><p class="small">Keyboard, mouse, gamepad and touch. Progress is saved on this device. Graphics settings, camera options, and accessibility information are available in the pause menu.</p></section>
   <footer><span>ORIGINAL WORLD. INDEPENDENTLY LICENSED ASSETS.</span><span>Built on MIT code by <a href="https://github.com/luckeyfaraday/gta4-webmap">Luckey Faraday</a>.</span></footer>
 </main>
-<dialog id="controls"><h2>Make yourself at home.</h2><p>WASD move · Shift sprint · Alt walk · Space jump or handbrake · E enter and exit a stopped vehicle. Drag to look, scroll to zoom, V switches view, M opens the map, Escape pauses.</p><p>On touchscreens, use the movement and action buttons and drag the world to look. Gamepads use the left stick to move, right stick to look, Y to interact and A to jump or brake.</p><p>Pause in game to adjust graphics, weather, time, camera sensitivity and distance, or save and load. City audio and dedicated running/jumping animations are still in development.</p><button data-close>Close</button></dialog>
+<dialog id="controls"><h2>Make yourself at home.</h2><p>WASD move · Shift sprint · Alt walk · Space jump or handbrake · E enter and exit a stopped vehicle. Drag to look, scroll to zoom, V switches view, M opens the map, Escape pauses. In gameplay, F opens nearby services, Up opens your phone, and Tab opens inventory.</p><p>On touchscreens, use the movement and action buttons and drag the world to look. Gamepads use the left stick to move, right stick to look, Y to interact and A to jump or brake.</p><p>Pause in game to adjust graphics, weather, time, camera sensitivity and distance, or save and load. City audio and dedicated running/jumping animations are still in development.</p><button data-close>Close</button></dialog>
 <dialog id="credits"><h2>A city built in the open.</h2><p>UGN Original City builds on the MIT-licensed GTA IV WebMap code by Luckey Faraday. The original license is preserved.</p><p>Human, vehicles, buildings and street furniture: Tevy open model library, CC0. Materials and HDR: Poly Haven, CC0. Three.js: MIT.</p><p><a href="./ASSET_LICENSES.md">Asset sources, authors and modifications</a> · <a href="./LICENSE">MIT license</a></p><p>Classic mode requires a legally installed copy of GTA IV and locally extracted files. Rockstar assets are excluded from the public build.</p><button data-close>Close</button></dialog>
 <script>
 try { document.querySelector('#continue').hidden = !localStorage.getItem('ugn-save'); } catch {}

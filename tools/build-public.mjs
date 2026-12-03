@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { dirname, resolve, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
 import { validateAssets } from './check-assets.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -64,6 +65,22 @@ for (const decoder of ['basis', 'draco']) {
 await cp(join(threeRoot, 'LICENSE'), join(output, 'vendor/three/LICENSE'));
 await cp(join(root, 'THIRD_PARTY_LICENSES'), join(output, 'THIRD_PARTY_LICENSES'), { recursive: true });
 for (const file of ['LICENSE', 'ASSET_NOTICE.md', 'ASSET_LICENSES.md']) await cp(join(root, file), join(output, file));
+// Gameplay uses the same reviewed world, runtime and licenses as original mode.
+// Test adapters and local evidence never enter the published package.
+async function copyGameplay(directory, destination) {
+  await mkdir(destination, { recursive: true });
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    if (entry.isDirectory()) await copyGameplay(join(directory, entry.name), join(destination, entry.name));
+    else if (entry.isFile() && /\.(?:html|mjs|js|css)$/.test(entry.name) && entry.name !== 'test-adapter.mjs') await cp(join(directory, entry.name), join(destination, entry.name));
+  }
+}
+await copyGameplay(join(root, 'web/gameplay'), join(output, 'gameplay'));
+const originalPage = await readFile(join(output, 'original/index.html'), 'utf8');
+const embeddedPage = originalPage.replace('<head>', '<head><base href="../original/"><script src="../gameplay/bridge.js"></script><style>body #hud,body #touch-controls,body #settings{display:none!important}</style>');
+assert.notEqual(embeddedPage, originalPage, 'The original page needs a head element for gameplay integration.');
+await writeFile(join(output, 'gameplay/world.html'), embeddedPage);
+const commit = process.env.GITHUB_SHA || execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();
+await writeFile(join(output, 'version.json'), JSON.stringify({ commit, gameplayVersion: 2, builtAt: new Date().toISOString() }));
 let menu = await readFile(join(root, 'web/menu.html'), 'utf8');
 menu = menu.replace(/<a\b(?=[^>]*(?:data-classic-link|href=["']\.\/index\.html["']))[^>]*>[\s\S]*?<\/a>/gi, '<p>Classic Map Viewer is available from the Windows checkout with your own legally installed game assets.</p>');
 await writeFile(join(output, 'menu.html'), menu);

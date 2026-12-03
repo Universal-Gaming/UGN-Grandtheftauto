@@ -2,6 +2,10 @@ import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { launchBrowser, servePublic } from './browser-support.mjs';
 import './original-physics.mjs';
+import { spawnSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 await mkdir('artifacts/original', { recursive: true });
 const server = await servePublic();
@@ -223,4 +227,13 @@ try {
 } finally {
   await browser?.close();
   await server.close();
+}
+
+// The existing Pages gate tests the actual public gameplay package too. Keep
+// existing workflow permissions, deploy protections and original regressions.
+if (resolve(process.argv[1] ?? '') === fileURLToPath(import.meta.url) && existsSync('public/gameplay/index.html')) {
+  for (const args of [['--test', 'test/gameplay-core.test.mjs'], ['test/gameplay-browser.mjs'], ['test/gameplay-production.mjs']]) {
+    const result = spawnSync(process.execPath, args, { stdio: 'inherit' });
+    if (result.status !== 0) throw new Error(`Gameplay release gate failed: ${args.join(' ')}`);
+  }
 }
