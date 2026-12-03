@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-labelledby="title desc">
+  <title id="title">UGN loading emblem</title>
+  <desc id="desc">The original UGN avenue insignia and orbital loading ring. This image is static; optional motion is controlled by the surrounding interface.</desc>
+  <defs><linearGradient id="signal" x1="12" y1="12" x2="148" y2="148" gradientUnits="userSpaceOnUse"><stop stop-color="#72eff4"/><stop offset="1" stop-color="#a48bfa"/></linearGradient></defs>
+  <circle cx="80" cy="80" r="71" fill="none" stroke="#263c51" stroke-width="1"/>
+  <g fill="none" stroke="url(#signal)" stroke-width="3"><path d="M80 9a71 71 0 0 1 61.5 35.5"/><path d="M80 151a71 71 0 0 1-61.5-35.5"/></g>
+  <g transform="translate(16 16)"><ellipse cx="64" cy="64" rx="55" ry="40" transform="rotate(-32 64 64)" fill="none" stroke="url(#signal)" opacity=".6"/><path d="M31 16H16v15m81-15h15v15m0 66v15H97m-66 0H16V97" fill="none" stroke="url(#signal)" stroke-width="3"/><path d="M37 91V37l54 54V37" fill="none" stroke="#eef7ff" stroke-width="12" stroke-linejoin="miter"/><path d="M37 57v12m18-14 10 10m14 14 12 12" fill="none" stroke="#0b1727" stroke-width="3"/></g>
+</svg>

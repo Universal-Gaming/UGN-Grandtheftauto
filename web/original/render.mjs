@@ -6,12 +6,18 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { createAssets, animateActor } from './assets.mjs';
 import { createWorld } from './world.mjs';
-import { buildings, blocked, groundHeight, step, toggle } from './city.mjs';
+import { buildings, blocked, groundHeight, step, toggle, configureWorldCollision } from './city.mjs';
+import { createAtmosphere } from './atmosphere.mjs';
 
 const $ = selector => document.querySelector(selector);
 // The gameplay entry owns input and structured saves; standalone mode retains
 // its existing behavior. All movement still uses this renderer's physics.
 const embeddedGameplay = new URLSearchParams(location.search).get('gameplay') === '1';
+const nycMode = !embeddedGameplay && new URLSearchParams(location.search).get('world') === 'nyc';
+document.body.classList.toggle('nyc-mode', nycMode);
+if(nycMode) { document.title='UGN · New York City'; $('#loading h1').textContent='New York City'; $('#loading .muted').textContent='Real NYC geography · Generated coverage in progress'; $('.wordmark span').textContent='NEW YORK CITY'; }
+const settingsKey = nycMode ? 'ugn-nyc-settings' : 'ugn-settings';
+const saveKey = nycMode ? 'ugn-nyc-save' : 'ugn-save';
 const storage = {
   get(key) { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } },
   set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; } }
@@ -23,7 +29,11 @@ const presets = {
   high: { resolution: 1.25, shadows: true, shadowSize: 2048, drawDistance: 170, ao: true, bloom: false, traffic: 8, pedestrians: 12 },
   ultra: { resolution: 1.5, shadows: true, shadowSize: 2048, drawDistance: 240, ao: true, bloom: true, traffic: 12, pedestrians: 18 }
 };
-const settings = { preset: coarse || navigator.deviceMemory && navigator.deviceMemory <= 4 ? 'low' : 'medium', sensitivity: 1, distance: 5.8, weather: 'clear', hour: 16, firstPerson: false, fpsLimit: 60, ...storage.get('ugn-settings') };
+presets.cinematic = { ...presets.ultra, resolution: 1.75, shadowSize: 4096, drawDistance: 768, reflections: true };
+if (nycMode) {
+  for (const [name, distance] of Object.entries({low:256,medium:384,high:512,ultra:640})) presets[name] = { ...presets[name], drawDistance: distance, reflections: ['high','ultra'].includes(name) };
+}
+const settings = { preset: coarse || navigator.deviceMemory && navigator.deviceMemory <= 4 ? 'low' : 'medium', sensitivity: 1, distance: 5.8, weather: 'clear', hour: 16, firstPerson: false, fpsLimit: 60, dayCycle: true, weatherCycle: true, dayLengthMinutes: 48, customDistance: 512, customResolution: 1, customShadows: true, customAO: false, customReflections: false, ...storage.get(settingsKey) };
 let renderer;
 try {
   renderer = new T.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
@@ -38,8 +48,8 @@ renderer.outputColorSpace = T.SRGBColorSpace; document.body.prepend(renderer.dom
 const gl = renderer.getContext(), debugRenderer = gl.getExtension('WEBGL_debug_renderer_info');
 const gpuName = debugRenderer ? gl.getParameter(debugRenderer.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
 const softwareRenderer = /swiftshader|llvmpipe|software|microsoft basic render|mesa offscreen/i.test(gpuName);
-if (softwareRenderer && !storage.get('ugn-settings')) { settings.preset = 'low'; settings.fpsLimit = 30; }
-renderer.domElement.setAttribute('aria-label', 'Port Meridian game world');
+if (softwareRenderer && !storage.get(settingsKey)) { settings.preset = 'low'; settings.fpsLimit = 30; }
+renderer.domElement.setAttribute('aria-label', nycMode ? 'Real New York City development world' : 'Port Meridian game world');
 renderer.domElement.tabIndex = 0;
 renderer.domElement.addEventListener('webglcontextlost', event => { event.preventDefault(); $('#loading').hidden = false; $('#loading-message').textContent = 'Graphics context lost. Reload to restore your last saved game.'; if(window.ugnCity)window.ugnCity.error='Graphics context lost. Reload to restore your last saved game.'; });
 const scene = new T.Scene(); scene.background = new T.Color(0x9eaeb9); scene.fog = new T.FogExp2(0x9eaeb9, .004);
@@ -57,6 +67,8 @@ const state = { player: { x: 0, z: 0, yaw: 0, y: 0, vy: 0 }, car: { x: 3, z: 0, 
 const keys = new Set(), traffic = [], pedestrians = [], metrics = { fps: 0, frameMs: 0, frames: [], renderedFrames: 0, drawCalls: 0, triangles: 0 };
 const assetState = { character: false, vehicle: false, skinnedMeshes: 0, animations: [] };
 let player, car, actor, world, quality, loaded = false, cameraInitialized = false, doorTime = 0, sceneDirty = true;
+let atmosphere;
+let waypoint=null, geographicRoute=null;
 const assets = createAssets(renderer, ({ loaded, total }) => {
   if ($('#loading').classList.contains('error')) return;
   $('#loading-progress').value = loaded / total;
@@ -65,11 +77,12 @@ const assets = createAssets(renderer, ({ loaded, total }) => {
 function applySettings(next = {}) {
   sceneDirty = true;
   Object.assign(settings, next);
-  if (!presets[settings.preset]) settings.preset = 'medium';
+  if (!presets[settings.preset] && settings.preset !== 'custom') settings.preset = 'medium';
   settings.hour = Math.max(0, Math.min(24, Number(settings.hour) || 0));
   settings.distance = Math.max(2, Math.min(12, Number(settings.distance) || 5.8));
   settings.sensitivity = Math.max(.2, Math.min(3, Number(settings.sensitivity) || 1));
-  quality = presets[settings.preset];
+  quality = settings.preset === 'custom' ? { ...presets.medium, drawDistance: Math.max(256,Math.min(1024,Number(settings.customDistance)||512)), resolution: Math.max(.5,Math.min(2,Number(settings.customResolution)||1)), shadows: !!settings.customShadows, ao: !!settings.customAO, reflections: !!settings.customReflections } : presets[settings.preset];
+  settings.fpsLimit = [30,60,120].includes(Number(settings.fpsLimit)) ? Number(settings.fpsLimit) : 60;
   renderer.setPixelRatio(Math.min(devicePixelRatio, quality.resolution));
   renderer.shadowMap.enabled = quality.shadows;
   if (sun.shadow.mapSize.x !== quality.shadowSize) {
@@ -79,7 +92,8 @@ function applySettings(next = {}) {
   camera.far = quality.drawDistance + 80; camera.updateProjectionMatrix();
   ao.enabled = quality.ao; bloom.enabled = quality.bloom;
   composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(innerWidth, innerHeight);
-  storage.set('ugn-settings', settings);
+  storage.set(settingsKey, settings);
+  atmosphere?.configure(next);
   for (const input of document.querySelectorAll('[data-setting]')) {
     const value = settings[input.dataset.setting];
     if (input.type === 'checkbox') input.checked = !!value; else input.value = value;
@@ -88,10 +102,11 @@ function applySettings(next = {}) {
 applySettings();
 function save() {
   if (embeddedGameplay) return false;
-  return storage.set('ugn-save', { version: 1, player: state.player, car: state.car, money: state.money, health: state.health, stamina: state.stamina, settings });
+  return storage.set(saveKey, { version: 1, world: nycMode ? 'nyc' : 'original', origin: world?.manifest?.origin, player: state.player, car: state.car, money: state.money, health: state.health, stamina: state.stamina, settings });
 }
 function load() {
-  const data = storage.get('ugn-save');
+  if (nycMode) return loadNYC();
+  const data = storage.get(saveKey);
   if (data?.version !== 1 || !data.player || !data.car) return false;
   for (const p of [data.player, data.car]) if (!Number.isFinite(p.x) || !Number.isFinite(p.z) || !Number.isFinite(p.yaw) || blocked(p.x, p.z, .4)) return false;
   state.player = { ...data.player, y: 0, vy: 0 }; state.car = { ...data.car }; state.driving = false; state.speed = 0;
@@ -99,11 +114,31 @@ function load() {
   state.health = Math.min(100, Math.max(0, data.health || 100)); state.stamina = 100;
   applySettings(data.settings); cameraInitialized = false; return true;
 }
+async function loadNYC() {
+  const data = storage.get(saveKey);
+  if (data?.version !== 1 || data.world !== 'nyc' || !world || JSON.stringify(data.origin) !== JSON.stringify(world.manifest.origin)) return false;
+  if (![data.player,data.car].every(p => p && [p.x,p.z,p.yaw].every(Number.isFinite))) return false;
+  for (const p of [data.player,data.car]) {
+    const result = await world.teleport(world.worldToGeographic(p));
+    if (!result.ok || blocked(p.x,p.z,.4)) return false;
+  }
+  state.player = {...data.player,y:0,vy:0}; state.car = {...data.car}; state.speed=0; state.driving=false;
+  state.money = Math.max(0,Number(data.money)||250); state.health=Math.max(1,Math.min(100,Number(data.health)||100));
+  applySettings(data.settings); cameraInitialized=false; sceneDirty=true; return true;
+}
 function interact() { if (loaded && !state.paused) { const before = state.driving; toggle(state); if (before !== state.driving) doorTime = .65; } }
 function pause(value) {
   state.paused = value; sceneDirty = true; keys.clear(); $('#settings').hidden = !value;
+  $('#hud').inert=value; $('#touch-controls').inert=value;
   if (!embeddedGameplay) (value ? $('#settings-close') : renderer.domElement).focus({ preventScroll: true });
 }
+document.addEventListener('keydown',event=>{
+  if(!state.paused || embeddedGameplay || event.key!=='Tab')return;
+  const controls=[...$('#settings').querySelectorAll('button,a,input,select,summary')].filter(control=>!control.disabled && control.getClientRects().length);
+  if(!controls.length)return;
+  const index=controls.indexOf(document.activeElement), next=controls[(index+(event.shiftKey?-1:1)+controls.length)%controls.length];
+  event.preventDefault(); event.stopPropagation(); next.focus();
+},true);
 function notify(text) { $('#notice').textContent = text; clearTimeout(notify.timer); notify.timer = setTimeout(() => $('#notice').textContent = '', 3000); }
 function handleKey(event) {
   const key = event.key.toLowerCase();
@@ -144,7 +179,7 @@ for (const button of document.querySelectorAll('[data-key]')) {
 $('#settings-open').onclick = () => pause(!state.paused);
 $('#settings-close').onclick = () => pause(false);
 $('#save').onclick = () => notify(save() ? 'Game saved on this device' : 'Storage unavailable');
-$('#load').onclick = () => notify(load() ? 'Saved game restored' : 'No compatible save on this device');
+$('#load').onclick = async () => notify(await load() ? 'Saved game restored' : 'No compatible save in available coverage');
 $('#map').onclick = () => { $('#map').classList.toggle('expanded'); renderer.domElement.focus({ preventScroll: true }); };
 for (const input of document.querySelectorAll('[data-setting]')) input.addEventListener('change', () => applySettings({ [input.dataset.setting]: input.type === 'checkbox' ? input.checked : input.type === 'range' ? Number(input.value) : input.value }));
 addEventListener('resize', () => { sceneDirty = true; camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight); });
@@ -161,7 +196,7 @@ function pollGamepad(dt) {
   if (Math.abs(pad.axes[2] || 0) > .12) state.orbit -= pad.axes[2] * dt * 2 * settings.sensitivity;
   if (Math.abs(pad.axes[3] || 0) > .12) state.pitch = Math.max(-.2, Math.min(.9, state.pitch + pad.axes[3] * dt));
 }
-const api = window.ugnCity = { state, renderer, scene, camera, traffic, pedestrians, settings, assets: assetState, metrics, gpuName, softwareRenderer, save, load, applySettings, setPaused: pause, captureFrame: false };
+const api = window.ugnCity = { state, renderer, scene, camera, traffic, pedestrians, settings, assets: assetState, metrics, gpuName, softwareRenderer, save, load, applySettings, setPaused: pause, captureFrame: false, mode: nycMode ? 'nyc' : 'original' };
 let gameplayAxes = { moveX: 0, moveY: 0, lookX: 0, lookY: 0, accelerate: 0, brake: 0 };
 if (embeddedGameplay) {
   const keyNames = { forward:'w', backward:'s', left:'a', right:'d', sprint:'shift', jump:' ', walk:'alt', crouch:'control' };
@@ -199,9 +234,28 @@ const gameplayKeys = {
 };
 async function initialize() {
   const [human, vehicle, humanLod, carLod, taxi, environment, district] = await Promise.all([
-    assets.gltf('player.glb'), assets.gltf('car.glb'), assets.gltf('player-lod1.glb'), assets.gltf('car-lod1.glb'), assets.gltf('taxi.glb'), assets.hdr('environment.hdr'), createWorld(scene, assets)
+    assets.gltf('player.glb'), assets.gltf('car.glb'), assets.gltf('player-lod1.glb'), assets.gltf('car-lod1.glb'), assets.gltf('taxi.glb'), assets.hdr('environment.hdr'), nycMode ? import('./nyc/index.mjs').then(({createNYCWorld})=>createNYCWorld(scene,assets)) : createWorld(scene, assets)
   ]);
   world = district; api.world = world;
+  if (nycMode) {
+    configureWorldCollision(world);
+    const spawn=world.getSpawn(); Object.assign(state.player,spawn.player); Object.assign(state.car,spawn.car); state.orbit=state.player.yaw;
+    atmosphere=createAtmosphere(scene,renderer,camera,sun,ambient,settings); api.atmosphere=atmosphere;
+    api.teleport=async geographic => {
+      const result=await world.teleport(geographic);
+      if(result.ok) { state.player={...result.position}; state.driving=false; state.speed=0; cameraInitialized=false; sceneDirty=true; }
+      return result;
+    };
+    api.routeTo=geographic=>{
+      try {
+        waypoint=world.geographicToWorld(Number(geographic.longitude),Number(geographic.latitude));
+        geographicRoute=world.navigation.route(state.driving?state.car:state.player,waypoint);
+        $('#geo-result').textContent=geographicRoute.ok?`Route length ${Math.round(geographicRoute.meters)} m · resident directed roads only`:geographicRoute.reason;
+        sceneDirty=true; drawMap(state.driving?state.car:state.player); return geographicRoute;
+      } catch(error) { return {ok:false,reason:error.message}; }
+    };
+    document.title='UGN · New York City'; $('#loading h1').textContent='New York City'; $('#map span').textContent='NYC · M';
+  }
   const pmrem = new T.PMREMGenerator(renderer), environmentTarget = pmrem.fromEquirectangular(environment);
   scene.environment = environmentTarget.texture; scene.environmentIntensity = .7; environment.dispose(); pmrem.dispose();
   player = assets.instance(human, 1.79); player.name = 'Player'; scene.add(player); api.playerModel = player;
@@ -220,7 +274,7 @@ async function initialize() {
     const model = assets.instance(humanLod, 1.65 + i % 4 * .05); scene.add(model);
     pedestrians.push({ model, x: (i % 4 - 2) * 40 + 6.5, z: -85 + i * 9, dir: i % 2 ? 1 : -1, actor: animateActor(model, humanLod.animations) });
   }
-  if (new URLSearchParams(location.search).has('continue')) load();
+  if (new URLSearchParams(location.search).has('continue')) await load();
   loaded = true; $('#loading').hidden = true; $('#hud').hidden = false;
   api.ready = true; return true;
 }
@@ -240,6 +294,7 @@ const rain = new T.LineSegments(rainGeometry, new T.LineBasicMaterial({ color: 0
 const target = new T.Vector3(), desired = new T.Vector3(), direction = new T.Vector3(), ray = new T.Raycaster();
 const mapContext = $('#minimap').getContext('2d');
 function drawMap(position) {
+  if(nycMode) { const expanded=$('#map').classList.contains('expanded'); const size=expanded?Math.round($('#map').getBoundingClientRect().width):180; if(mapContext.canvas.width!==size)mapContext.canvas.width=mapContext.canvas.height=size; world.drawMap(mapContext,{player:state.player,car:state.car,expanded,driving:state.driving,waypoint,route:geographicRoute?.ok?geographicRoute.points:null}); return; }
   const ctx = mapContext, width = 180; ctx.fillStyle = '#0b1420'; ctx.fillRect(0, 0, width, width);
   const expanded = $('#map').classList.contains('expanded');
   ctx.save(); ctx.translate(90, 90); ctx.scale(.8, .8); ctx.translate(expanded ? 0 : -position.x, expanded ? 0 : -position.z);
@@ -249,6 +304,18 @@ function drawMap(position) {
   ctx.fillStyle = '#b6a4f5'; ctx.fillRect(state.car.x - 2, state.car.z - 2, 4, 4);
   ctx.translate(position.x, position.z); ctx.rotate(-(state.driving ? state.car.yaw : state.player.yaw)); ctx.fillStyle = '#68e4ec'; ctx.beginPath(); ctx.moveTo(0, 5); ctx.lineTo(-3.5, -3); ctx.lineTo(3.5, -3); ctx.fill(); ctx.restore();
 }
+function updateInspector(position) {
+  const output=$('#geo-readout'); if(!output || !nycMode || !output.closest('details').open)return;
+  const geo=world.worldToGeographic(position), info=world.snapshot(), feature=world.inspectAt(position).building;
+  output.textContent=`${geo.latitude.toFixed(6)}, ${geo.longitude.toFixed(6)}\nElevation ${(groundHeight(position.x,position.z)??0).toFixed(2)} m NAVD88 · EPSG:32618\n${JSON.stringify(info,null,2)}\n${feature ? `Nearest building ${feature.sourceId || feature.id} · Tier ${feature.tier}\nHeight ${feature.height} m · façade estimated` : 'No imported building near this position'}`;
+}
+$('#geo-teleport')?.addEventListener('submit',async event=>{
+  event.preventDefault(); if(!nycMode || !api.ready)return;
+  const result=await api.teleport({longitude:Number($('#geo-longitude').value),latitude:Number($('#geo-latitude').value)});
+  $('#geo-result').textContent=result.ok?'Position loaded from geographic data.':result.message;
+});
+$('#geo-readout')?.closest('details').addEventListener('toggle',()=>{if(api.ready && nycMode)updateInspector(state.driving?state.car:state.player);});
+$('#geo-route')?.addEventListener('click',()=>{if(api.ready && nycMode)api.routeTo({longitude:Number($('#geo-longitude').value),latitude:Number($('#geo-latitude').value)});});
 const wheelSets = new WeakMap();
 function wheels(model, distance, steering, speed) {
   if (!wheelSets.has(model)) {
@@ -281,11 +348,17 @@ function frame(now) {
       state.orbit -= gameplayAxes.lookX * dt * 2 * settings.sensitivity;
       state.pitch = Math.max(-.2,Math.min(.9,state.pitch+gameplayAxes.lookY*dt));
     } else pollGamepad(dt);
-    step(state, embeddedGameplay ? gameplayKeys : keys, dt, settings.weather === 'rain'); elapsed += dt;
+    step(state, embeddedGameplay ? gameplayKeys : keys, dt, nycMode ? atmosphere.state.wetness > .2 : settings.weather === 'rain'); elapsed += dt;
     doorTime = Math.max(0, doorTime - dt);
     for (let i = 0; i < traffic.length; i++) {
       const a = traffic[i]; a.model.visible = i < quality.traffic;
       if (!a.model.visible) continue;
+      if (nycMode) {
+        const position = world.stepPopulation(a,dt,i,'vehicle');
+        a.model.visible=!!position;
+        if(position) { Object.assign(a,position); a.model.rotation.y=position.heading; wheels(a.model,a.speed*dt,0,a.speed); }
+        continue;
+      }
       const leader = traffic.some((b, j) => j < quality.traffic && b !== a && Math.abs(b.x - a.x) < 2 && b.z > a.z && b.z - a.z < 8);
       const occupied = Math.abs(state.car.x - a.x) < 2.8 && state.car.z > a.z && state.car.z - a.z < 8;
       const signal = Math.abs(a.z % 40) < 8 && Math.floor(elapsed / 10) % 2 === 1;
@@ -297,6 +370,11 @@ function frame(now) {
     for (let i = 0; i < pedestrians.length; i++) {
       const p = pedestrians[i]; p.model.visible = i < quality.pedestrians;
       if (!p.model.visible) continue;
+      if (nycMode) {
+        const position=world.stepPopulation(p,dt,i,'pedestrian'); p.model.visible=!!position;
+        if(position) { Object.assign(p,position); p.model.rotation.y=position.heading; p.actor.update(dt,position.stopped?0:1.25); }
+        continue;
+      }
       p.z += p.dir * dt * 1.25;
       if (Math.abs(p.z) > 91) { p.z = Math.sign(p.z) * 91; p.dir *= -1; }
       p.model.position.set(p.x, .16, p.z); p.model.rotation.y = p.dir > 0 ? 0 : Math.PI; p.actor.update(dt, 1.25);
@@ -304,31 +382,42 @@ function frame(now) {
     actor.update(dt, Math.hypot(state.player.x - beforeX, state.player.z - beforeZ) / Math.max(dt, .001), state.player.y > .05);
     wheels(car, state.speed * dt, state.steer || 0, state.speed);
   }
-  const playerGround = groundHeight(state.player.x, state.player.z);
-  player.position.set(state.player.x, state.player.y + playerGround, state.player.z); player.rotation.y = state.player.yaw;
-  player.visible = !state.driving && !settings.firstPerson;
-  car.position.set(state.car.x, 0, state.car.z); car.rotation.y = state.car.yaw;
-  const door = car.getObjectByName('door_FL'); if (door) door.rotation.y = Math.sin(doorTime / .65 * Math.PI) * .85;
   const p = state.driving ? state.car : state.player;
-  const night = settings.hour < 6 || settings.hour > 19;
-  const wet = settings.weather === 'rain';
+  const playerGround = groundHeight(state.player.x, state.player.z) ?? 0;
+  const carGround = nycMode ? groundHeight(state.car.x,state.car.z) ?? 0 : 0;
+  let night = settings.hour < 6 || settings.hour > 19, wet = settings.weather === 'rain';
+  if(nycMode) {
+    const weather=atmosphere.update(state.paused?0:rawDt,{position:p,renderPosition:world.toRender({...p,y:state.driving?carGround:playerGround}),world,quality,paused:state.paused});
+    night=weather.night; wet=weather.wetness;
+  }
+  const rebase=world.update(p,quality.drawDistance,night,wet);
+  if(nycMode && rebase) camera.position.add(new T.Vector3(rebase.delta.x,rebase.delta.y,rebase.delta.z));
+  const local = position => nycMode ? world.toRender(position) : position;
+  const playerPosition=local({...state.player,y:state.player.y+playerGround}), carPosition=local({...state.car,y:carGround});
+  player.position.set(playerPosition.x,playerPosition.y,playerPosition.z); player.rotation.y = state.player.yaw;
+  player.visible = !state.driving && !settings.firstPerson;
+  car.position.set(carPosition.x,carPosition.y,carPosition.z); car.rotation.y = state.car.yaw;
+  if(nycMode) for(const entity of [...traffic,...pedestrians]) { if(!entity.model.visible)continue; const q=local(entity); entity.model.position.set(q.x,q.y ?? 0,q.z); }
+  const door = car.getObjectByName('door_FL'); if (door) door.rotation.y = Math.sin(doorTime / .65 * Math.PI) * .85;
+  if(!nycMode) {
   scene.background.setHex(night ? 0x101c2c : wet ? 0x78848b : 0xa6b8c5); scene.fog.color.copy(scene.background);
   scene.fog.density = wet ? .009 : night ? .007 : .0038;
   sun.intensity = night ? .13 : wet ? 1 : 3;
   ambient.intensity = night ? .4 : wet ? 1.3 : 1.4; scene.environmentIntensity = night ? .25 : .65;
   sun.position.set(p.x - 35, 65, p.z - 30); sun.target.position.set(p.x, 0, p.z);
-  world.update(p, quality.drawDistance, night, wet);
-  rain.visible = wet;
-  if (wet) {
+  }
+  rain.visible = !nycMode && wet;
+  if (!nycMode && wet) {
     rain.position.set(p.x, 0, p.z);
     if (!state.paused) for (let i = 1; i < rainPositions.length; i += 6) { rainPositions[i] -= dt * 18; if (rainPositions[i] < 0) rainPositions[i] += 25; rainPositions[i + 3] = rainPositions[i] + .65; }
     rainGeometry.attributes.position.needsUpdate = true;
   }
+  const renderP=local(p);
   const yaw = state.driving ? state.car.yaw + state.orbit * .25 : state.orbit;
-  target.set(p.x, (state.driving ? 1.1 : 1.35 + playerGround) + (state.player.y || 0) * Number(!state.driving), p.z);
+  target.set(renderP.x, (state.driving ? 1.1+carGround : 1.35 + playerGround) + (state.player.y || 0) * Number(!state.driving), renderP.z);
   const distance = state.driving ? settings.distance + 2 + Math.abs(state.speed) * .055 : settings.distance;
   desired.copy(target).add(direction.set(-Math.sin(yaw) * distance, 1.25 + state.pitch * distance, -Math.cos(yaw) * distance));
-  if (settings.firstPerson) { desired.set(p.x, state.driving ? 1.35 : 1.67 + state.player.y + playerGround, p.z); target.copy(desired).add(direction.set(Math.sin(yaw), -.07, Math.cos(yaw))); }
+  if (settings.firstPerson) { desired.set(renderP.x, state.driving ? 1.35+carGround : 1.67 + state.player.y + playerGround, renderP.z); target.copy(desired).add(direction.set(Math.sin(yaw), -.07, Math.cos(yaw))); }
   else {
     direction.copy(desired).sub(target).normalize(); ray.set(target, direction); ray.far = target.distanceTo(desired);
     scene.updateMatrixWorld(); const hit = ray.intersectObjects(world.collisionMeshes, false)[0];
@@ -347,7 +436,8 @@ function frame(now) {
   if (now - lastHud > 200) {
     lastHud = now; drawMap(p);
     $('#status').textContent = state.driving ? `${Math.round(Math.abs(state.speed) * 3.6)} km/h · ${state.gear} · E to exit when stopped` : Math.hypot(state.player.x - state.car.x, state.player.z - state.car.z) < 4.5 ? 'E · Enter sedan' : 'Port Meridian · On foot';
-    $('#district').textContent = p.z < 0 ? 'FOUNDRY QUARTER' : 'HARBOR RESIDENTIAL';
+    $('#district').textContent = nycMode ? world.nearestRoad(p)?.name || 'NEW YORK CITY' : p.z < 0 ? 'FOUNDRY QUARTER' : 'HARBOR RESIDENTIAL';
+    if(nycMode) { if(!state.driving) $('#status').textContent=Math.hypot(state.player.x-state.car.x,state.player.z-state.car.z)<4.5?'E · Enter sedan':'New York City · On foot'; updateInspector(p); }
     $('#performance').textContent = `${Math.round(metrics.fps)} FPS · ${metrics.frameMs.toFixed(1)} ms`;
     $('#stamina').value = state.stamina;
   }

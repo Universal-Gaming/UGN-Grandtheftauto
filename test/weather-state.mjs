@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import { WeatherClock, solarDirection } from '../web/original/weather-state.mjs';
+
+const clock = new WeatherClock({ dayCycle: false, weatherCycle: false });
+clock.transitionTo('rain', 10);
+clock.update(5);
+assert(clock.current.rain > .2 && clock.current.rain < .6, 'Rain intensity must transition gradually.');
+clock.update(5); assert.equal(clock.current.rain, .72);
+clock.update(20); assert(clock.current.wetness > .8, 'Rain must wet road surfaces.');
+clock.transitionTo('clear', 0); clock.update(1);
+assert(clock.current.wetness > .7, 'Roads must stay wet after rain stops.');
+clock.update(100); assert.equal(clock.current.wetness, 0);
+const day = new WeatherClock({ hour: 23, dayLengthMinutes: 24, weatherCycle: false });
+day.update(60); assert(Math.abs(day.hour) < 1e-10, 'Clock must cross midnight without changing world scale.');
+assert(solarDirection(12).y > solarDirection(6).y);
+assert(solarDirection(0).y < 0);
+assert(Math.abs(Math.hypot(...Object.values(solarDirection(16))) - 1) < 1e-12);
+assert.throws(() => clock.transitionTo('unsupported'), RangeError);
+assert.throws(() => clock.update(NaN), RangeError);
+console.log('PASS weather transitions, retained wetness, midnight clock and solar direction.');

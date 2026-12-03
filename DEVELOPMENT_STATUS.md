@@ -1,3 +1,84 @@
+# NYC implementation checkpoint — 2026-12-03
+
+Work is on `codex/nyc-world-foundation-20261203`, based on `e4cd763`.
+This section describes the new NYC work; the existing main/public release below
+remains available. No workflow definitions, public deployments, scheduled
+automations or paid infrastructure were changed for this checkpoint.
+
+The full [NYC brief](NYC_IMPLEMENTATION_BRIEF.md) remains the final scope.
+Five real borough boundaries measure 782.557571 km² land and 1212.840672 km²
+including water, using WGS84 ellipsoidal area. Runtime coordinates use projected
+metres (EPSG:32618), 256 m cells, double precision state and a floating origin.
+The projection implementation matches independent ArcGIS controls within
+0.000155 m; this arithmetic check does not imply survey accuracy.
+
+The tracked region is 25 Lower Manhattan tiles, 529 measured-source footprint
+parts (524 Tier C, 5 missing-height Tier D), 754 street parts, 559 directed edges,
+and USGS terrain. All façades remain estimated. Its canonical assets are
+7,159,293 bytes plus 333,018 bytes of gzip tile alternatives. Manifest SHA256:
+`84ed76cd10d0db2f582f9749de84d2ceeb55df054be1eaa8964223201e9c3965`.
+The importer preserves original coordinates, polygon holes, multipart IDs,
+source heights/units and cross-tile owners. SHA/size, source shape, elevation,
+coastline membership and shared DEM seam checks pass. A repeated cached import
+produces the same manifest hash and preserves unchanged files.
+
+Full-city source acquisition is complete and verified locally: 1,082,914 unique
+building records and 122,353 street OBJECTIDs, totalling 201,233,080 gzip bytes.
+A separate citywide 32 m output DEM contains 2,157,945 actual elevation samples;
+it uses coarser underlying 1-arcsecond products, not citywide 1 m LiDAR.
+At the first code checkpoint, 92/144 bounded chunks had compiled into 22,656
+tiles. Compilation continues toward 33,672 grid cells. Raw sources and large
+compiled artifacts stay ignored under `artifacts/nyc-citywide/`. See the exact
+resume commands and source receipts in [citywide acquisition](docs/world/citywide-acquisition.md).
+Downloaded records and generated coarse geometry are separate from finished
+playable/visual coverage.
+
+NYC runs at `/original/?world=nyc` with its own settings and saves. It streams
+hash-verified compressed tiles, builds geometry in two workers, unloads unused
+resources, budgets residency, collides against actual footprint rings, and uses
+real directed streets for local traffic, pedestrians and coordinate routes.
+Missing tiles/water/unsupported grades block traversal rather than inventing a
+city. The inspector shows source tiers/IDs, geographic coordinates, elevation,
+tile state, memory estimates and coverage. The map displays all five source
+boroughs; coordinate routes use the resident graph only.
+
+Original UGN SVG branding, estimated facade atlases, concrete maps, frames and
+checked street props are included. Continuous weather transitions, wind-driven
+rain, wetness accumulation/drying, a seasonal solar approximation, day/night
+lighting, moving sky clouds and a bounded actual-scene puddle reflection are
+implemented. Six preset/custom graphics choices are available. This is
+simulated weather, not a live weather feed.
+
+Verification: source syntax, geographic/hash/license checks, weather tests,
+projection/holes/road-grade tests, streaming corruption/retry/disposal tests,
+and actual NYC browser tests pass. Browser checks cover walking, separate
+saves, coordinate rejection/loading, real-road routes, floating-origin travel
+with zero player/car displacement error, rain/reflections, night and map.
+Normal runtime errors/failed requests: zero. The pre-existing Original City,
+25 gameplay tests, gameplay browser and production input/save regressions pass.
+Independent 844×390 touch, pause focus/inert/Escape, form and brand checks pass.
+
+A warmed 32-frame NYC Medium sample at 1280×720 on this RTX 4060 Laptop measured
+60.37 FPS / 16.57 ms, 724 draw calls and 1,146,488 triangles. This short stationary
+sample is not a full-city or worst-case performance guarantee. Forced SwiftShader
+Low compatibility worked, but the mixed UI run was about 0.95 FPS; CPU rendering
+is not a playable performance result. Local evidence is ignored in `artifacts/`.
+
+Open acceptance work: reference-level architecture/material variety, original
+landmarks, verified bridge/tunnel decks and connectivity, detailed sidewalks,
+land-use surfaces/parks, citywide fine terrain/shoreline clipping, population
+behavior, expanded animation/audio and full-route/performance traversal.
+The references are quality targets, not redistributed licensed production art.
+Neither image-quality parity nor a finished full-scale NYC game is claimed.
+
+Run `npm.cmd run build`, `npm.cmd run test:original` and
+`npm.cmd run test:nyc-ui`. For a completed local citywide compilation set
+`UGN_WORLD_SOURCE_DIR=artifacts/nyc-citywide/compiled`, build, then run
+`npm.cmd run test:citywide`. The Windows sync helper supports the explicit
+feature branch; no new mode is published by that branch.
+
+---
+
 # Integrated gameplay release
 
 The user authorized publication to the existing GitHub Pages site on 2026-12-03.

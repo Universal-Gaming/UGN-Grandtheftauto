@@ -79,7 +79,7 @@ try {
   page.setDefaultTimeout(30000);
   observe(page, evidence.normalLogs);
   await page.goto(rootURL);
-  const primary = page.locator('a.primary');
+  const primary = page.locator('a[href="./gameplay/"]').first();
   assert.equal(await primary.getAttribute('href'), './gameplay/');
   await primary.click();
   await page.waitForFunction(() => globalThis.ugnGameplay?.ready, null, { timeout: 120000 });

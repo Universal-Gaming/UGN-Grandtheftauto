@@ -1,5 +1,20 @@
 # Agent development guide
 
+## Current NYC implementation directive
+
+Read `NYC_IMPLEMENTATION_BRIEF.md` before work on the new city mode. It replaces
+the fictional-city scope for NYC development: real WGS84/source coordinates,
+one engine metre per real metre, all five boroughs as the final scope, and
+256-metre base tiles. Preserve the existing Original City, gameplay and classic
+modes. Never fill missing NYC coverage with fictional streets or buildings, or
+describe borough outlines as generated playable area.
+
+Keep existing workflow/automation definitions intact. Develop and push verified
+NYC checkpoints on `codex/nyc-world-foundation-20261203`; a main-branch push
+automatically publishes Pages, and this new brief requires authorization for
+public releases. Do not purchase or provision infrastructure. Record actual
+coverage, source licenses, exact commits, tests and the next executable task.
+
 ## UGN Original City in this Windows checkout
 
 The public original game is in `web/original/` and does not require GTA IV.

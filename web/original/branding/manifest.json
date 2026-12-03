@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "createdOn": "2026-12-03",
+  "policy": "Original UGN vector brand artwork; reference images are not redistributed.",
+  "assets": [
+    {
+      "path": "branding.css",
+      "sha256": "1868e4dfecec39c4ff3b4d49716d739db716a4f7fcbfa1d64475be72c7c98019",
+      "bytes": 623,
+      "source": "https://github.com/Universal-Gaming/UGN-Grandtheftauto",
+      "sourcePath": "web/original/branding/branding.css",
+      "author": "Universal Gaming Network",
+      "license": "MIT",
+      "licenseUrl": "https://opensource.org/license/mit",
+      "licensePath": "web/original/branding/LICENSE",
+      "modifications": "Original code-native UGN brand artwork and supporting CSS authored for this project; no third-party artwork incorporated.",
+      "origin": "original-project-artwork"
+    },
+    {
+      "path": "game-icon.svg",
+      "sha256": "3dfa1790d05ef84468a2cada882f87a06c784d2515ea3d2e4aae2f99c5094234",
+      "bytes": 1421,
+      "source": "https://github.com/Universal-Gaming/UGN-Grandtheftauto",
+      "sourcePath": "web/original/branding/game-icon.svg",
+      "author": "Universal Gaming Network",
+      "license": "MIT",
+      "licenseUrl": "https://opensource.org/license/mit",
+      "licensePath": "web/original/branding/LICENSE",
+      "modifications": "Original code-native UGN brand artwork and supporting CSS authored for this project; no third-party artwork incorporated.",
+      "origin": "original-project-artwork"
+    },
+    {
+      "path": "loading-emblem.svg",
+      "sha256": "fa1925ffb173527059f34a0ba6774bf16b93d83afc02c10c0b318cf8aa082c77",
+      "bytes": 1198,
+      "source": "https://github.com/Universal-Gaming/UGN-Grandtheftauto",
+      "sourcePath": "web/original/branding/loading-emblem.svg",
+      "author": "Universal Gaming Network",
+      "license": "MIT",
+      "licenseUrl": "https://opensource.org/license/mit",
+      "licensePath": "web/original/branding/LICENSE",
+      "modifications": "Original code-native UGN brand artwork and supporting CSS authored for this project; no third-party artwork incorporated.",
+      "origin": "original-project-artwork"
+    },
+    {
+      "path": "ugn-billboard.svg",
+      "sha256": "73a681093355858430b4829e28dfd9f83d16fc6866cccd7272eaf73f90d4d735",
+      "bytes": 2491,
+      "source": "https://github.com/Universal-Gaming/UGN-Grandtheftauto",
+      "sourcePath": "web/original/branding/ugn-billboard.svg",
+      "author": "Universal Gaming Network",
+      "license": "MIT",
+      "licenseUrl": "https://opensource.org/license/mit",
+      "licensePath": "web/original/branding/LICENSE",
+      "modifications": "Original code-native UGN brand artwork and supporting CSS authored for this project; no third-party artwork incorporated.",
+      "origin": "original-project-artwork"
+    },
+    {
+      "path": "ugn-street-banner.svg",
+      "sha256": "cfe4f535881fa8127506662f9c3b5064873d4da062503ad1295359b4c12cd6ed",
+      "bytes": 2045,
+      "source": "https://github.com/Universal-Gaming/UGN-Grandtheftauto",
+      "sourcePath": "web/original/branding/ugn-street-banner.svg",
+      "author": "Universal Gaming Network",
+      "license": "MIT",
+      "licenseUrl": "https://opensource.org/license/mit",
+      "licensePath": "web/original/branding/LICENSE",
+      "modifications": "Original code-native UGN brand artwork and supporting CSS authored for this project; no third-party artwork incorporated.",
+      "origin": "original-project-artwork"
+    },
+    {
+      "path": "ugn-symbol.svg",
+      "sha256": "ef11e66801545216739120b2aa0e57360066226bee98d32b56ceab86bf1b3ae8",
+      "bytes": 1187,
+      "source": "https://github.com/Universal-Gaming/UGN-Grandtheftauto",
+      "sourcePath": "web/original/branding/ugn-symbol.svg",
+      "author": "Universal Gaming Network",
+      "license": "MIT",
+      "licenseUrl": "https://opensource.org/license/mit",
+      "licensePath": "web/original/branding/LICENSE",
+      "modifications": "Original code-native UGN brand artwork and supporting CSS authored for this project; no third-party artwork incorporated.",
+      "origin": "original-project-artwork"
+    },
+    {
+      "path": "ugn-wordmark.svg",
+      "sha256": "42a433375acc80658e82e181982836466c93625da0e4b2638617aece5e87471d",
+      "bytes": 1943,
+      "source": "https://github.com/Universal-Gaming/UGN-Grandtheftauto",
+      "sourcePath": "web/original/branding/ugn-wordmark.svg",
+      "author": "Universal Gaming Network",
+      "license": "MIT",
+      "licenseUrl": "https://opensource.org/license/mit",
+      "licensePath": "web/original/branding/LICENSE",
+      "modifications": "Original code-native UGN brand artwork and supporting CSS authored for this project; no third-party artwork incorporated.",
+      "origin": "original-project-artwork"
+    }
+  ]
+}

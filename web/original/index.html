@@ -5,12 +5,14 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#091321">
   <title>Port Meridian · UGN Original City</title>
-  <link rel="icon" href="data:,">
+  <link rel="icon" href="./branding/game-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./branding/branding.css">
   <link rel="stylesheet" href="./style.css">
   <script type="importmap">{"imports":{"three":"../vendor/three/build/three.module.js","three/addons/":"../vendor/three/examples/jsm/"}}</script>
 </head>
 <body>
   <section id="loading" role="status" aria-live="polite">
+    <img class="loading-brand" src="./branding/loading-emblem.svg" width="100" height="100" alt="UGN">
     <span class="eyebrow">UNIVERSAL GAMING NETWORK</span>
     <h1>Port Meridian</h1><p id="loading-message">Preparing your district</p>
     <progress id="loading-progress" max="1" value="0" aria-label="Asset loading progress"></progress>
@@ -18,23 +20,25 @@
     <a href="../menu.html">Return to menu</a>
   </section>
   <div id="hud" hidden>
-    <header><a href="../menu.html" class="wordmark">UGN<span>ORIGINAL CITY</span></a><span id="district">FOUNDRY QUARTER</span><button id="settings-open" aria-label="Open settings">Pause / Settings</button></header>
+    <header><a href="../menu.html" class="wordmark"><img src="./branding/ugn-symbol.svg" alt="UGN" width="44" height="44"><span>ORIGINAL CITY</span></a><span id="district">FOUNDRY QUARTER</span><button id="settings-open" aria-label="Open settings">Pause / Settings</button></header>
     <button id="map" aria-label="Toggle full map"><canvas id="minimap" width="180" height="180" aria-label="Street map with player and sedan positions"></canvas><span>PORT MERIDIAN · M</span></button>
     <div id="readout"><p id="status">On foot</p><progress id="stamina" max="100" value="100" aria-label="Stamina"></progress><p class="control-hint">WASD move · Shift sprint · Space jump / brake · E vehicle · Drag camera · V view</p></div>
     <small id="performance"></small><p id="notice" role="status" aria-live="polite"></p>
   </div>
-  <section id="settings" hidden aria-labelledby="settings-title">
+  <section id="settings" hidden role="dialog" aria-modal="true" aria-labelledby="settings-title">
     <div class="settings-panel">
       <span class="eyebrow">UNIVERSAL GAMING NETWORK</span><h1 id="settings-title">Take a breath.</h1>
       <p class="muted">Settings are saved on this device.</p>
-      <label>Graphics <select aria-label="Graphics preset" data-setting="preset"><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option><option value="ultra">Ultra</option></select></label>
-      <label>Weather <select aria-label="Weather" data-setting="weather"><option value="clear">Clear</option><option value="rain">Rain</option></select></label>
+      <label>Graphics <select aria-label="Graphics preset" data-setting="preset"><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option><option value="ultra">Ultra</option><option value="cinematic">Cinematic</option><option value="custom">Custom</option></select></label>
+      <label>Weather <select aria-label="Weather" data-setting="weather"><option value="clear">Clear</option><option value="overcast">Overcast</option><option value="rain">Rain</option><option value="storm">Storm</option><option value="fog">Fog</option></select></label>
+      <div class="nyc-only"><label>Advance time <input aria-label="Advance time" data-setting="dayCycle" type="checkbox" checked></label><label>Weather cycle <input aria-label="Weather cycle" data-setting="weatherCycle" type="checkbox" checked></label><label>Minutes per day <input aria-label="Minutes per day" data-setting="dayLengthMinutes" type="range" min="2" max="120" value="48"></label><details><summary>Custom graphics</summary><label>Draw distance (m) <input data-setting="customDistance" type="range" min="256" max="1024" step="128"></label><label>Resolution scale <input data-setting="customResolution" type="range" min=".5" max="2" step=".25"></label><label>Shadows <input data-setting="customShadows" type="checkbox"></label><label>Ambient occlusion <input data-setting="customAO" type="checkbox"></label><label>Road reflections <input data-setting="customReflections" type="checkbox"></label></details><label>Frame limit <select aria-label="Frame limit" data-setting="fpsLimit"><option value="30">30</option><option value="60">60</option><option value="120">120</option></select></label></div>
       <label>Time of day <input aria-label="Time of day" data-setting="hour" type="range" min="0" max="24" step="1" value="16"></label>
       <label>Camera distance <input aria-label="Camera distance" data-setting="distance" type="range" min="2" max="12" step=".2" value="5.8"></label>
       <label>Camera sensitivity <input aria-label="Camera sensitivity" data-setting="sensitivity" type="range" min=".2" max="3" step=".1" value="1"></label>
       <label>First person <input aria-label="First person" data-setting="firstPerson" type="checkbox"></label>
       <div class="actions"><button id="save">Save game</button><button id="load">Load game</button><button id="settings-close" class="primary">Resume game</button></div>
       <details><summary>Controls & accessibility</summary><p>WASD move, Shift sprint, Alt walk, Space jump or handbrake, E enter/exit when stopped. Drag to look, scroll to zoom, V first person, M map, Escape pause. Touch: movement pad and action buttons; drag the world to look. Gamepad: left stick move, right stick look, Y interact, A jump/brake, triggers throttle/reverse.</p><p>No flashing effects or camera shake. Menus support keyboard focus. Frame rate shown in game is measured on your device.</p></details>
+      <details class="nyc-only"><summary>Geographic inspector & coverage</summary><p>1 metre per world unit · 256 m streaming tiles. Borough outlines cover all five boroughs; playable coverage follows the generated tile manifest. Building façades and street widths are estimated. Unavailable areas stop movement.</p><pre id="geo-readout"></pre><form id="geo-teleport"><label>Latitude <input id="geo-latitude" type="number" step="any" value="40.706706" required></label><label>Longitude <input id="geo-longitude" type="number" step="any" value="-74.010934" required></label><button type="submit">Load geographic position</button><button id="geo-route" type="button">Route to coordinate</button><p id="geo-result" role="status"></p></form></details>
       <p class="muted">Playable vertical slice. Driving uses an arcade handling model. Additional missions, vehicle classes, and bespoke sprint/jump animation are in development.</p>
       <a href="../menu.html">Main menu</a>
     </div>

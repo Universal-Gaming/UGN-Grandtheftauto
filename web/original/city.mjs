@@ -3,8 +3,11 @@ export const buildings = Array.from({ length: 16 }, (_, i) => ({
   x: (i % 4 - 2) * 40 + 20, z: (Math.floor(i / 4) - 2) * 40 + 20,
   w: 24, d: 24, h: 16 + (i * 7 % 12), district: i < 8 ? 'Foundry Quarter' : 'Harbor Residential'
 }));
-export const groundHeight = (x, z) => buildings.some(b => Math.abs(x - b.x) <= 15 && Math.abs(z - b.z) <= 15) ? .16 : 0;
+let geographicCollision = null;
+export function configureWorldCollision(world = null) { geographicCollision = world; }
+export const groundHeight = (x, z) => geographicCollision ? geographicCollision.groundHeight(x, z) : buildings.some(b => Math.abs(x - b.x) <= 15 && Math.abs(z - b.z) <= 15) ? .16 : 0;
 export function blocked(x, z, r = .6) {
+  if (geographicCollision) return geographicCollision.blocked(x, z, r);
   return !Number.isFinite(x + z) || Math.abs(x) > 96 - r || Math.abs(z) > 96 - r || buildings.some(b => Math.abs(x - b.x) < b.w / 2 + r && Math.abs(z - b.z) < b.d / 2 + r);
 }
 export function move(p, dx, dz, r) {

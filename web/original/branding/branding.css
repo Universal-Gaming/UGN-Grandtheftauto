@@ -1,0 +1,6 @@
+.ugn-loading{position:relative;display:grid;place-items:center;width:10rem;max-width:100%;aspect-ratio:1}
+.ugn-loading img{display:block;width:100%;height:auto}
+.ugn-loading::after{content:"";position:absolute;inset:2px;border:2px solid transparent;border-top-color:#72eff4;border-bottom-color:#a48bfa;border-radius:50%;pointer-events:none;animation:ugn-loading-orbit 16s linear infinite}
+@keyframes ugn-loading-orbit{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.ugn-loading::after{animation:none}}
+.reduced-motion .ugn-loading::after,.ugn-loading[data-reduced-motion="true"]::after{animation:none}

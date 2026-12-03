@@ -30,4 +30,20 @@ The tevy models embed a CC0 copyright declaration and use Meshopt geometry compr
 
 ## Code and decoder notices
 
+Original UGN branding is authored SVG/CSS under MIT, copyright Universal Gaming
+Network. [Brand manifest](web/original/branding/manifest.json) records every
+SHA256, author and source path; the [license](web/original/branding/LICENSE)
+ships with it. The shared reference photographs/renderings are visual targets
+only, kept outside the production package and Git. They grant no production
+asset rights.
+
+NYC geography is separate from the CC0 media list above. NYC Building Footprints,
+Citywide Street Centerline and Department of City Planning borough boundaries
+retain their NYC Open Data terms and source notices. USGS 3DEP terrain uses the
+USGS public-domain policy. Exact queries, access times, versions, original units,
+transformations, source licenses and hashes are recorded in
+[world provenance](assets/world/provenance.json) and the
+[geographic pipeline documentation](docs/world/README.md). Estimated façades and
+street widths are original generated artwork, not surveyed architectural detail.
+
 The original project code remains under the upstream [MIT license](LICENSE), including Luckey Faraday's attribution. The public build vendors Three.js from the locked npm dependency and preserves its MIT license. The required addon dependency closure, Basis and Draco decoders are bundled with the full notices in [THIRD_PARTY_LICENSES](THIRD_PARTY_LICENSES/README.md). These software licenses do not replace the media licenses above.

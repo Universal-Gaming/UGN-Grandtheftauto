@@ -259,3 +259,7 @@ if (resolve(process.argv[1] ?? '') === fileURLToPath(import.meta.url) && existsS
     if (result.status !== 0) throw new Error(`Gameplay release gate failed: ${args.join(' ')}`);
   }
 }
+if (resolve(process.argv[1] ?? '') === fileURLToPath(import.meta.url) && existsSync('public/world/manifest.json')) {
+  const result = spawnSync(process.execPath, ['test/nyc.mjs'], { stdio: 'inherit' });
+  if (result.status !== 0) throw new Error('NYC geographic/runtime/browser validation failed.');
+}

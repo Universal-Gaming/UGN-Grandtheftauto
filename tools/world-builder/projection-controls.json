@@ -1,0 +1,13 @@
+{
+  "authority": "Independent Esri ArcGIS GeometryServer projection, queried 2026-12-03",
+  "url": "https://utility.arcgisonline.com/ArcGIS/rest/services/Geometry/GeometryServer/project",
+  "inputCrs": "EPSG:4326",
+  "outputCrs": "EPSG:32618",
+  "request": {"inSR":"4326","outSR":"32618","geometries":{"geometryType":"esriGeometryPoint","geometries":[{"x":-73.9857,"y":40.7484},{"x":-74.0114,"y":40.7075},{"x":-74.2,"y":40.55}]},"f":"json"},
+  "toleranceMeters": 0.001,
+  "points": [
+    {"longitude":-73.9857,"latitude":40.7484,"easting":585628.40908778354,"northing":4511322.4474961348},
+    {"longitude":-74.0114,"latitude":40.7075,"easting":583509.86981910153,"northing":4506757.5164117049},
+    {"longitude":-74.2,"latitude":40.55,"easting":567737.0772443451,"northing":4489112.1924483106}
+  ]
+}

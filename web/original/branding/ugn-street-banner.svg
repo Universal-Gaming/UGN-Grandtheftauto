@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 1000" role="img" aria-labelledby="title desc">
+  <title id="title">UGN New York City street banner</title>
+  <desc id="desc">Original navy UGN lamp-post banner with a cyan-purple connection motif.</desc>
+  <defs><linearGradient id="signal" x1="24" y1="24" x2="376" y2="976" gradientUnits="userSpaceOnUse"><stop stop-color="#72eff4"/><stop offset="1" stop-color="#a48bfa"/></linearGradient></defs>
+  <path d="M0 0h400v1000H0z" fill="#0b1727"/><path d="M16 16h368v968H16z" fill="none" stroke="#375068" stroke-width="2"/>
+  <path d="M0 0h400v14H0zM0 986h400v14H0z" fill="url(#signal)"/>
+  <g transform="translate(72 96) scale(2)"><ellipse cx="64" cy="64" rx="59" ry="43" transform="rotate(-32 64 64)" fill="none" stroke="url(#signal)" stroke-width="1.5" opacity=".7"/><path d="M31 16H16v15m81-15h15v15m0 66v15H97m-66 0H16V97" fill="none" stroke="url(#signal)" stroke-width="4"/><path d="M37 91V37l54 54V37" fill="none" stroke="#eef7ff" stroke-width="13" stroke-linejoin="miter"/></g>
+  <g transform="translate(84 445)" fill="#eef7ff"><path d="M0 0h16v48c0 7 4 11 11 11h12c7 0 11-4 11-11V0h16v49c0 16-10 26-26 26H26C10 75 0 65 0 49Z"/><path transform="translate(82)" d="M0 25C0 9 10 0 26 0h41v16H28c-8 0-12 4-12 12v19c0 8 4 12 12 12h23V45H34V30h33v45H26C10 75 0 65 0 49Z"/><path transform="translate(165)" d="M0 75V0h16l36 48V0h16v75H52L16 27v48Z"/></g>
+  <text x="200" y="620" text-anchor="middle" fill="#8fe3ed" font-family="system-ui,sans-serif" font-size="30" font-weight="650" letter-spacing="5">NEW YORK</text><text x="200" y="669" text-anchor="middle" fill="#8fe3ed" font-family="system-ui,sans-serif" font-size="30" font-weight="650" letter-spacing="5">CITY</text>
+  <path d="M70 747h260" stroke="url(#signal)" stroke-width="2"/>
+  <g fill="#9fb6ca" font-family="system-ui,sans-serif" font-size="17" letter-spacing="3" text-anchor="middle"><text x="200" y="818">UNIVERSAL</text><text x="200" y="851">GAMING NETWORK</text></g>
+  <circle cx="200" cy="925" r="4" fill="#97a6f0"/>
+</svg>

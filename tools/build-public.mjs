@@ -4,11 +4,16 @@ import { dirname, resolve, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { validateAssets } from './check-assets.mjs';
+import { validateBranding } from './check-branding.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const output = resolve(root, 'public');
 assert.equal(dirname(output), root, 'Build output must be directly inside the repository.');
 const manifest = await validateAssets();
+await validateBranding();
+const worldSource = resolve(root, process.env.UGN_WORLD_SOURCE_DIR || 'assets/world');
+assert(worldSource.startsWith(root + sep), 'World source must stay inside this checkout.');
+execFileSync(process.execPath, [join(root, 'tools/world-builder/validate-world.mjs'), '--world', worldSource, ...(process.env.UGN_WORLD_SOURCE_DIR ? ['--allow-large'] : [])], { stdio: 'inherit' });
 const threeRoot = resolve(root, 'node_modules/three');
 const threePackage = JSON.parse(await readFile(join(threeRoot, 'package.json'), 'utf8'));
 const project = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'));
@@ -26,6 +31,14 @@ for (const entry of await readdir(original, { withFileTypes: true })) {
     await writeFile(join(output, 'original', entry.name), contents);
   }
 }
+await cp(join(original, 'nyc'), join(output, 'original/nyc'), { recursive: true });
+await cp(join(original, 'branding'), join(output, 'original/branding'), { recursive: true });
+await cp(worldSource, join(output, 'world'), { recursive: true, filter: source => !source.split(sep).includes('.cache') });
+await cp(join(root,'docs/world'), join(output,'docs/world'), {recursive:true});
+const geographicDocs=join(output,'docs/world/README.md');
+await writeFile(geographicDocs,(await readFile(geographicDocs,'utf8')).replaceAll('../../assets/world/','../../world/'));
+await mkdir(join(output,'assets/world'), {recursive:true});
+await cp(join(worldSource,'provenance.json'),join(output,'assets/world/provenance.json'));
 for (const asset of manifest.assets) {
   const target = resolve(output, 'original/assets', asset.path);
   assert(!relative(join(output, 'original/assets'), target).startsWith(`..${sep}`), 'Invalid asset output.');
@@ -54,17 +67,25 @@ async function copyAddon(path) {
     }
   }
 }
-for (const file of await readdir(original)) {
-  if (!/\.(?:mjs|js)$/.test(file)) continue;
-  const source = await readFile(join(original, file), 'utf8');
-  for (const match of source.matchAll(/from\s*['"]three\/addons\/([^'"]+)['"]/g)) await copyAddon(match[1]);
+async function scanAddons(directory) {
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    if (entry.isDirectory() && entry.name !== 'assets') await scanAddons(join(directory, entry.name));
+    else if (entry.isFile() && /\.(?:mjs|js)$/.test(entry.name)) {
+      const source = await readFile(join(directory, entry.name), 'utf8');
+      for (const match of source.matchAll(/from\s*['"]three\/addons\/([^'"]+)['"]/g)) await copyAddon(match[1]);
+    }
+  }
 }
+await scanAddons(original);
 for (const decoder of ['basis', 'draco']) {
   await cp(join(addonRoot, 'libs', decoder), join(output, 'vendor/three/examples/jsm/libs', decoder), { recursive: true });
 }
 await cp(join(threeRoot, 'LICENSE'), join(output, 'vendor/three/LICENSE'));
 await cp(join(root, 'THIRD_PARTY_LICENSES'), join(output, 'THIRD_PARTY_LICENSES'), { recursive: true });
-for (const file of ['LICENSE', 'ASSET_NOTICE.md', 'ASSET_LICENSES.md']) await cp(join(root, file), join(output, file));
+for (const file of ['LICENSE', 'ASSET_NOTICE.md', 'ASSET_LICENSES.md']) {
+  const contents=await readFile(join(root,file),'utf8');
+  await writeFile(join(output,file),contents.replaceAll('](web/original/','](original/').replaceAll('](assets/world/','](world/'));
+}
 // Gameplay uses the same reviewed world, runtime and licenses as original mode.
 // Test adapters and local evidence never enter the published package.
 async function copyGameplay(directory, destination) {

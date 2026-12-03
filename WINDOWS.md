@@ -1,5 +1,35 @@
 # Windows and GitHub
 
+NYC development: use branch `codex/nyc-world-foundation-20261203` and open
+<http://127.0.0.1:4174/original/?world=nyc> after starting the server. This mode
+keeps its own `ugn-nyc-save` and settings. It streams verified geographic tiles;
+movement and coordinate teleport stop at missing coverage. Expand the map for
+the five-borough overview. Pause → Geographic inspector shows coordinates,
+source/accuracy details, actual residency and coverage.
+
+Sync this development branch using the explicit branch argument. Add `-Push`
+only after committing local work; the same validation gates run before push:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\sync-windows.ps1 -Branch codex/nyc-world-foundation-20261203
+```
+
+The tracked world is a small verified region. Larger source downloads and
+compiled citywide files are local under ignored `artifacts/nyc-citywide/`.
+To build an already compiled local world, set its directory before building:
+
+```powershell
+$env:UGN_WORLD_SOURCE_DIR = 'artifacts/nyc-citywide/compiled'
+npm.cmd run build
+```
+
+That directory must contain a complete validated `manifest.json` and its files;
+the build checks hashes, coordinates, topology and source coverage first. Clear
+the variable to return to the tracked region. Source pipeline and resume commands
+are documented in [docs/world](docs/world/README.md). GitHub receives source,
+tools and the reviewed small dataset; large artifacts require a separately
+authorized hosting decision. No new public release or paid services are enabled.
+
 This folder is the working Git checkout of
 [Universal-Gaming/UGN-Grandtheftauto](https://github.com/Universal-Gaming/UGN-Grandtheftauto).
 The Windows and GitHub versions use the same source, assets and commits. Windows

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">Universal Gaming Network insignia</title>
+  <desc id="desc">An original avenue-shaped N inside an orbital network with five connection points.</desc>
+  <defs><linearGradient id="signal" x1="16" y1="16" x2="112" y2="112" gradientUnits="userSpaceOnUse"><stop stop-color="#72eff4"/><stop offset=".52" stop-color="#6dbfe8"/><stop offset="1" stop-color="#a48bfa"/></linearGradient></defs>
+  <ellipse cx="64" cy="64" rx="59" ry="43" transform="rotate(-32 64 64)" fill="none" stroke="url(#signal)" stroke-width="1.5" opacity=".7"/>
+  <path d="M31 16H16v15m81-15h15v15m0 66v15H97m-66 0H16V97" fill="none" stroke="url(#signal)" stroke-width="4"/>
+  <path d="M37 91V37l54 54V37" fill="none" stroke="#eef7ff" stroke-width="13" stroke-linejoin="miter"/>
+  <path d="M37 57v12m18-14 10 10m14 14 12 12" fill="none" stroke="#0b1727" stroke-width="3"/>
+  <g fill="#0b1727" stroke="url(#signal)" stroke-width="3"><circle cx="34" cy="20" r="4"/><circle cx="94" cy="26" r="4"/><circle cx="111" cy="68" r="4"/><circle cx="82" cy="106" r="4"/><circle cx="24" cy="90" r="4"/></g>
+</svg>

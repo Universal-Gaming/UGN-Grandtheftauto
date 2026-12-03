@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 144" role="img" aria-labelledby="title desc">
+  <title id="title">UGN — Universal Gaming Network</title>
+  <desc id="desc">Original UGN network insignia and custom geometric UGN lettering, New York City edition.</desc>
+  <defs><linearGradient id="signal" x1="12" y1="12" x2="128" y2="128" gradientUnits="userSpaceOnUse"><stop stop-color="#72eff4"/><stop offset="1" stop-color="#a48bfa"/></linearGradient></defs>
+  <g transform="translate(8 8)"><ellipse cx="64" cy="64" rx="59" ry="43" transform="rotate(-32 64 64)" fill="none" stroke="url(#signal)" stroke-width="1.5" opacity=".7"/><path d="M31 16H16v15m81-15h15v15m0 66v15H97m-66 0H16V97" fill="none" stroke="url(#signal)" stroke-width="4"/><path d="M37 91V37l54 54V37" fill="none" stroke="#eef7ff" stroke-width="13" stroke-linejoin="miter"/><path d="M37 57v12m18-14 10 10m14 14 12 12" fill="none" stroke="#0b1727" stroke-width="3"/><g fill="#0b1727" stroke="url(#signal)" stroke-width="3"><circle cx="34" cy="20" r="4"/><circle cx="94" cy="26" r="4"/><circle cx="111" cy="68" r="4"/><circle cx="82" cy="106" r="4"/><circle cx="24" cy="90" r="4"/></g></g>
+  <g transform="translate(171 23)" fill="#eef7ff"><path d="M0 0h16v48c0 7 4 11 11 11h12c7 0 11-4 11-11V0h16v49c0 16-10 26-26 26H26C10 75 0 65 0 49Z"/><path transform="translate(82)" d="M0 25C0 9 10 0 26 0h41v16H28c-8 0-12 4-12 12v19c0 8 4 12 12 12h23V45H34V30h33v45H26C10 75 0 65 0 49Z"/><path transform="translate(165)" d="M0 75V0h16l36 48V0h16v75H52L16 27v48Z"/></g>
+  <path d="M435 24v74" stroke="#63839c" opacity=".55"/>
+  <g fill="#89e6ee" font-family="system-ui,sans-serif" font-size="18" font-weight="650" letter-spacing="3"><text x="464" y="49">NEW YORK</text><text x="464" y="82">CITY MODE</text></g>
+  <text x="171" y="124" fill="#b9cddd" font-family="system-ui,sans-serif" font-size="12" font-weight="550" letter-spacing="2.8">UNIVERSAL GAMING NETWORK</text>
+</svg>

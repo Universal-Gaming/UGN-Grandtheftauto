@@ -2,6 +2,8 @@
 
 *.js text eol=lf
 *.mjs text eol=lf
+*.css text eol=lf
+*.svg text eol=lf
 *.json text eol=lf
 *.md text eol=lf
 *.yml text eol=lf
@@ -14,4 +16,5 @@
 *.jpg binary
 *.glb binary
 *.bin binary
+*.gz binary
 *.dds binary

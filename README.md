@@ -1,5 +1,23 @@
 # Liberty City browser map
 
+## NYC world development branch
+
+The NYC implementation follows [the full brief](NYC_IMPLEMENTATION_BRIEF.md).
+Run `npm.cmd run serve`, then open <http://127.0.0.1:4174/original/?world=nyc>.
+It uses actual NYC footprints, streets and USGS terrain at metre scale with
+256 m tiles. The committed playable region is Lower Manhattan; the overview
+contains all five boroughs. Full-city acquisition and compilation run locally
+into ignored artifacts, with separate source and generated coverage reports.
+The image references set a visual target that this build has not yet reached.
+
+Port Meridian, its missions and saves remain at `/gameplay/`; the earlier
+Original City remains at `/original/`. NYC has separate settings and saves.
+Use `npm.cmd run check:world`, `npm.cmd run check:branding`,
+`npm.cmd run test:weather`, and `npm.cmd run test:nyc` for the new checks.
+See [geographic pipeline documentation](docs/world/README.md) and
+[Windows instructions](WINDOWS.md). This branch does not publish the new mode
+to the existing public site.
+
 ## UGN Original City and Windows edition
 
 This repository also includes **Port Meridian**, UGN's independently licensed
