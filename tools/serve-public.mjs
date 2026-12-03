@@ -7,22 +7,23 @@ import { fileURLToPath } from 'node:url';
 import { withinDirectory, samePath } from './path-boundary.mjs';
 const project=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
-export async function selectedWorldDirectory(directory='public') {
+async function selectedWorld(directory='public') {
   const root=resolve(directory);
   let marker;
   try { marker=JSON.parse(await readFile(resolve(root,'local-world.json'),'utf8')); }
-  catch(error) { if(error.code==='ENOENT')return resolve(root,'world');throw error; }
+  catch(error) { if(error.code==='ENOENT')return {directory:resolve(root,'world'),manifestSha256:null};throw error; }
   const world=resolve(project,marker.directory);
   assert(withinDirectory(project,world),'Local world must stay inside this checkout.');
   const [source,built]=await Promise.all([readFile(resolve(world,'manifest.json')),readFile(resolve(root,'world/manifest.json'))]);
   assert.equal(hash(source),marker.manifestSha256,'Local world changed; rebuild before serving it.');
   assert.equal(hash(built),marker.manifestSha256,'Local build world manifest changed; rebuild.');
-  return world;
+  return {directory:world,manifestSha256:marker.manifestSha256};
 }
+export async function selectedWorldDirectory(directory='public') {return (await selectedWorld(directory)).directory;}
 export async function servePublicDirectory(directory='public',{prefix='/',port=0}={}) {
   assert(prefix.startsWith('/')&&prefix.endsWith('/'));
-  const root=resolve(directory),world=await selectedWorldDirectory(directory);
-  const mappedWorld=!samePath(world,resolve(root,'world')),pinnedManifest=mappedWorld?hash(await readFile(resolve(world,'manifest.json'))):null;
+  const root=resolve(directory),selected=await selectedWorld(directory),world=selected.directory;
+  const pinnedManifest=selected.manifestSha256,mappedWorld=pinnedManifest!==null;
   const mime={'.html':'text/html','.js':'application/javascript','.mjs':'application/javascript','.css':'text/css','.json':'application/json','.glb':'model/gltf-binary','.gltf':'model/gltf+json','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.wasm':'application/wasm','.gz':'application/gzip'};
   const server=createServer(async(request,response)=>{
     try {
