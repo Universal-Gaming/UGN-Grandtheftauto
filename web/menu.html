@@ -21,10 +21,11 @@
   <meta name="twitter:image" content="https://projects.universalgaming.us/social-preview-v3.png">
   <meta name="twitter:image:alt" content="Universal Gaming Network project banner">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Port Meridian","url":"https://city.universalgaming.us/","description":"Explore Port Meridian, an original urban sandbox game project and browser development preview from UGN Studios."}</script>
+<style>#ugn-visit-counter{display:inline-flex;align-items:center;vertical-align:middle;width:max-content;max-width:100%;padding:4px 7px;border:1px solid #514373;border-radius:6px;background:#10162a;color:#e6edff;font:600 11px/1.2 system-ui,sans-serif;letter-spacing:0;white-space:nowrap;pointer-events:none;box-sizing:border-box}#ugn-visit-counter img{display:block;height:20px;width:auto;max-width:100%;object-fit:contain}#ugn-visit-counter[hidden],#ugn-visit-counter [hidden]{display:none!important}</style>
 </head>
 <body><main>
   <div class="logo">UGN<span>UNIVERSAL GAMING NETWORK</span></div>
-  <section><span class="eyebrow">AN ORIGINAL URBAN SANDBOX</span><h1>Port<br><em>Meridian.</em></h1><p>Fifteen original missions, courier work, and a neighborhood to explore. Meet the locals, earn your place, or take the wheel and find your own way.</p><span class="tag">PLAYABLE DEVELOPMENT BUILD</span></section>
+  <section><span class="eyebrow">AN ORIGINAL URBAN SANDBOX</span><span id="ugn-visit-counter" title="Total page visits, including repeat visits" hidden><span id="ugn-visit-fallback" role="status">Visits: …</span><img id="ugn-visit-badge" alt="Total page visits, including repeat visits" height="20" referrerpolicy="no-referrer" hidden></span><h1>Port<br><em>Meridian.</em></h1><p>Fifteen original missions, courier work, and a neighborhood to explore. Meet the locals, earn your place, or take the wheel and find your own way.</p><span class="tag">PLAYABLE DEVELOPMENT BUILD</span></section>
   <section><div id="platform">BROWSER EDITION · NO INSTALL REQUIRED</div><nav aria-label="Main menu">
     <a id="continue" href="./original/?continue=1" hidden>Continue Original City</a>
     <a class="primary" href="./gameplay/">Play Port Meridian</a><a href="./original/">Original City — Play</a>
@@ -41,4 +42,20 @@
 try { document.querySelector('#continue').hidden = !localStorage.getItem('ugn-save'); } catch {}
 for (const button of document.querySelectorAll('[data-dialog]')) button.onclick = () => document.getElementById(button.dataset.dialog).showModal();
 for (const button of document.querySelectorAll('[data-close]')) button.onclick = () => button.closest('dialog').close();
-</script></body></html>
+</script><script>
+/* UGN public page-visit counter; no requests on local previews. */
+(function(){
+ const official=location.hostname==="city.universalgaming.us";
+ const legacy=location.hostname==='universal-gaming.github.io'&&(location.pathname==="/UGN-Grandtheftauto"||location.pathname.startsWith("/UGN-Grandtheftauto/"));
+ if(location.protocol!=='https:'||(!official&&!legacy))return;
+ const counter=document.getElementById('ugn-visit-counter'),fallback=document.getElementById('ugn-visit-fallback'),badge=document.getElementById('ugn-visit-badge');
+ if(!counter||!fallback||!badge||badge.hasAttribute('src'))return;
+ counter.hidden=false;
+ const unavailable=()=>{badge.hidden=true;fallback.hidden=false;fallback.textContent='Visits: —';counter.title='Visit counter unavailable';};
+ const timeout=setTimeout(unavailable,10000);
+ badge.onload=()=>{clearTimeout(timeout);badge.hidden=false;fallback.hidden=true;counter.title='Total page visits, including repeat visits';};
+ badge.onerror=()=>{clearTimeout(timeout);unavailable();};
+ badge.src="https://hits.sh/universal-gaming.github.io/UGN-Grandtheftauto.svg?view=total&style=flat-square&label=Visits&color=4b367f&labelColor=10162a";
+})();
+</script>
+</body></html>
